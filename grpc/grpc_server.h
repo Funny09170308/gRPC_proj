@@ -249,6 +249,9 @@ public: // QA function
     Status SetVerifyAtten(ServerContext *context,
                           const SetVerifyAttenRequest *request,
                           ParamResponse *response) override;
+    Status SetInternelDelayTick(ServerContext *context,
+                                const SetInternelDelayTickRequest *request,
+                                ParamResponse *response) override;
 };
 
 #ifdef __cplusplus

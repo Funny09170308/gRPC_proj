@@ -13,6 +13,9 @@ void QAConfigRegisterInit(void)
     s_QAUserRegs.m_soft_trig = C_USER_SPACE_CONFIG_OFFSET + 0 * 4;
     s_QAUserRegs.m_trigger_mode = C_USER_SPACE_CONFIG_OFFSET + 1 * 4;
     s_QAUserRegs.m_trigger_source = C_USER_SPACE_CONFIG_OFFSET + 3 * 4;
+    s_QAUserRegs.m_adc_trig_delay_tick = C_USER_SPACE_CONFIG_OFFSET + 4 * 4;
+    s_QAUserRegs.m_dac_trig_delay_tick = C_USER_SPACE_CONFIG_OFFSET + 5 * 4;
+    s_QAUserRegs.m_digital_atten = C_USER_SPACE_CONFIG_OFFSET + 6 * 4;
     uint8_t index = 0;
     for (uint8_t u8ChIndex = 0; u8ChIndex < CARD_LOCAL_CH_NUM; ++u8ChIndex)
     {
@@ -672,32 +675,48 @@ void qa_set_digital_atten(uint32_t logical_ch, uint8_t attenVal)
     uint32_t regVal = C_FIELD_PACK(phych, C_DIGITAL_ATTEN_CH_START_BIT, C_DIGITAL_ATTEN_CH_BIT_WIDTH) |
                       C_FIELD_PACK(attenVal, C_DIGITAL_ATTEN_VALUE_START_BIT, C_DIGITAL_ATTEN_VALUE_BIT_WIDTH) |
                       C_FIELD_PACK(0, C_DIGITAL_ATTEN_LATCH_START_BIT, C_DIGITAL_ATTEN_LATCH_BIT_WIDTH);
-    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x", attenVal, phych, regVal);
-    xdma_write_user_space(chip_id, C_USER_SPACE_CONFIG_OFFSET + (4 * 4), regVal);
+    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x, phych:%d", attenVal, phych, phych, regVal);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_digital_atten, regVal);
     regVal = C_FIELD_PACK(phych, C_DIGITAL_ATTEN_CH_START_BIT, C_DIGITAL_ATTEN_CH_BIT_WIDTH) |
              C_FIELD_PACK(attenVal, C_DIGITAL_ATTEN_VALUE_START_BIT, C_DIGITAL_ATTEN_VALUE_BIT_WIDTH) |
              C_FIELD_PACK(1, C_DIGITAL_ATTEN_LATCH_START_BIT, C_DIGITAL_ATTEN_LATCH_BIT_WIDTH);
-    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x", attenVal, phych, regVal);
-    xdma_write_user_space(chip_id, C_USER_SPACE_CONFIG_OFFSET + (4 * 4), regVal);
+    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x, phych:%d", attenVal, attenVal, phych,, phych, regVal);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_digital_atten, regVal);
     regVal = C_FIELD_PACK(phych, C_DIGITAL_ATTEN_CH_START_BIT, C_DIGITAL_ATTEN_CH_BIT_WIDTH) |
              C_FIELD_PACK(attenVal, C_DIGITAL_ATTEN_VALUE_START_BIT, C_DIGITAL_ATTEN_VALUE_BIT_WIDTH) |
              C_FIELD_PACK(0, C_DIGITAL_ATTEN_LATCH_START_BIT, C_DIGITAL_ATTEN_LATCH_BIT_WIDTH);
-    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x", attenVal, phych, regVal);
-    xdma_write_user_space(chip_id, C_USER_SPACE_CONFIG_OFFSET + (4 * 4), regVal);
+    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x, phych:%d", attenVal, phych, phych, phych, regVal);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_digital_atten, regVal);
     usleep(1);
     regVal = C_FIELD_PACK(phych, C_DIGITAL_ATTEN_CH_START_BIT, C_DIGITAL_ATTEN_CH_BIT_WIDTH) |
              C_FIELD_PACK(attenVal, C_DIGITAL_ATTEN_VALUE_START_BIT, C_DIGITAL_ATTEN_VALUE_BIT_WIDTH) |
              C_FIELD_PACK(0, C_DIGITAL_ATTEN_LATCH_START_BIT, C_DIGITAL_ATTEN_LATCH_BIT_WIDTH);
-    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x", attenVal, phych, regVal);
-    xdma_write_user_space(chip_id, C_USER_SPACE_CONFIG_OFFSET + (4 * 4), regVal);
+    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x, phych:%d", attenVal, phych, phych, phych, regVal);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_digital_atten, regVal);
     regVal = C_FIELD_PACK(phych, C_DIGITAL_ATTEN_CH_START_BIT, C_DIGITAL_ATTEN_CH_BIT_WIDTH) |
              C_FIELD_PACK(attenVal, C_DIGITAL_ATTEN_VALUE_START_BIT, C_DIGITAL_ATTEN_VALUE_BIT_WIDTH) |
              C_FIELD_PACK(1, C_DIGITAL_ATTEN_LATCH_START_BIT, C_DIGITAL_ATTEN_LATCH_BIT_WIDTH);
-    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x", attenVal, phych, regVal);
-    xdma_write_user_space(chip_id, C_USER_SPACE_CONFIG_OFFSET + (4 * 4), regVal);
+    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x, phych:%d", attenVal, phych, phych, phych, regVal);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_digital_atten, regVal);
     regVal = C_FIELD_PACK(phych, C_DIGITAL_ATTEN_CH_START_BIT, C_DIGITAL_ATTEN_CH_BIT_WIDTH) |
              C_FIELD_PACK(attenVal, C_DIGITAL_ATTEN_VALUE_START_BIT, C_DIGITAL_ATTEN_VALUE_BIT_WIDTH) |
              C_FIELD_PACK(0, C_DIGITAL_ATTEN_LATCH_START_BIT, C_DIGITAL_ATTEN_LATCH_BIT_WIDTH);
-    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x", attenVal, phych, regVal);
-    xdma_write_user_space(chip_id, C_USER_SPACE_CONFIG_OFFSET + (4 * 4), regVal);
+    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x, phych:%d", attenVal, phych, phych, phych, regVal);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_digital_atten, regVal);
+}
+void qa_set_internel_delay(uint32_t logical_ch, uint32_t ad_delay_tick, uint32_t da_delay_tick)
+{
+#define C_MAX_DAC_DELAY_TICK 70
+    uint8_t chip_id, local_ch;
+    get_qa_in_route(logical_ch, &chip_id, &local_ch);
+    P_LOG_DEBUG("Analize physcial ch: %d, to chip: %d, local ch:%d", logical_ch, chip_id, local_ch);
+    int phych;
+    phych = adc_localch_to_phych(local_ch) + 4;
+    if (da_delay_tick > C_MAX_DAC_DELAY_TICK)
+    {
+        da_delay_tick = C_MAX_DAC_DELAY_TICK;
+    }
+    P_LOG_DEBUG("Write chip %d channel %d internel ADC delay tick:%d, DAC delay tick:%d", chip_id, phych, ad_delay_tick, da_delay_tick);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_adc_trig_delay_tick, ad_delay_tick);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_dac_trig_delay_tick, da_delay_tick);
 }
