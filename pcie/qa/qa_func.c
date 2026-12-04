@@ -680,7 +680,7 @@ void qa_set_digital_atten(uint32_t logical_ch, uint8_t attenVal)
     regVal = C_FIELD_PACK(phych, C_DIGITAL_ATTEN_CH_START_BIT, C_DIGITAL_ATTEN_CH_BIT_WIDTH) |
              C_FIELD_PACK(attenVal, C_DIGITAL_ATTEN_VALUE_START_BIT, C_DIGITAL_ATTEN_VALUE_BIT_WIDTH) |
              C_FIELD_PACK(1, C_DIGITAL_ATTEN_LATCH_START_BIT, C_DIGITAL_ATTEN_LATCH_BIT_WIDTH);
-    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x, phych:%d", attenVal, attenVal, phych,, phych, regVal);
+    P_LOG_DEBUG("Write digital atten value: %d to channel %d, reg value%#x, phych:%d", attenVal, attenVal, phych, phych, regVal);
     xdma_write_user_space(chip_id, s_QAUserRegs.m_digital_atten, regVal);
     regVal = C_FIELD_PACK(phych, C_DIGITAL_ATTEN_CH_START_BIT, C_DIGITAL_ATTEN_CH_BIT_WIDTH) |
              C_FIELD_PACK(attenVal, C_DIGITAL_ATTEN_VALUE_START_BIT, C_DIGITAL_ATTEN_VALUE_BIT_WIDTH) |
