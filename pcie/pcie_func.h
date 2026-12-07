@@ -8,7 +8,6 @@ extern "C"
 {
 #endif
 
-#define DEV_TYPE_REG_ADDR 0x10000
 #define XDMA_MAP_SIZE 0x40000
 
 #define BOARD_NUM_MAX 4

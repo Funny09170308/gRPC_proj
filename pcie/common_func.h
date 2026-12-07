@@ -5,8 +5,6 @@
 #include "../param_mgr/param_mgr.h"
 #include "../axi_device/axi_dev_drv.h"
 
-#define C_USER_SPACE_CONFIG_OFFSET 0x10000
-
 typedef enum
 {
     PCIE_CHIP_ID = 0x0,

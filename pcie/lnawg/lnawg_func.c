@@ -1,33 +1,139 @@
 #include "lnawg_func.h"
 #include "../pcie_func.h"
 #include "../common_func.h"
+#include "./awg_2ch_regmap.h"
 #include "../../device_info.h"
 #include "../../i2c/i2c_func.h"
 #include "../../i2c/io_expand/max7300.h"
 #include "../../lib/include/platform_log/platform_log.h"
 
-static DDSAddrMap_t s_ddsAddrMapCtx[C_LNAWG_CHANNEL_NUM] = {
-	[0] = {
-		.m_en = DDS_0_EN,
-		.m_mode = CHANNEL_0_MODE,
-		.m_len_addr = {DDS_0_PART_1_LEN, DDS_0_PART_2_LEN, DDS_0_PART_3_LEN, DDS_0_PART_4_LEN},
-		.m_trig_delay_addr = {DDS_0_PART_1_TRIG_DELAY, DDS_0_PART_2_TRIG_DELAY, DDS_0_PART_3_TRIG_DELAY, DDS_0_PART_4_TRIG_DELAY},
-		.m_freq_addr = {DDS_0_PART_1_FREQUENCE, DDS_0_PART_2_FREQUENCE, DDS_0_PART_3_FREQUENCE, DDS_0_PART_4_FREQUENCE},
-		.m_phase_addr = {DDS_0_PART_1_PHASE, DDS_0_PART_2_PHASE, DDS_0_PART_3_PHASE, DDS_0_PART_4_PHASE},
-		.m_amp_addr = {DDS_0_PART_1_AMP, DDS_0_PART_2_AMP, DDS_0_PART_3_AMP, DDS_0_PART_4_AMP},
-		.m_delt_x_addr = {DDS_0_PART_1_DELT_X, DDS_0_PART_2_DELT_X, DDS_0_PART_3_DELT_X, DDS_0_PART_4_DELT_X},
-	},
-	[1] = {
-		.m_en = DDS_1_EN,
-		.m_mode = CHANNEL_1_MODE,
-		.m_len_addr = {DDS_1_PART_1_LEN, DDS_1_PART_2_LEN, DDS_1_PART_3_LEN, DDS_1_PART_4_LEN},
-		.m_trig_delay_addr = {DDS_1_PART_1_TRIG_DELAY, DDS_1_PART_2_TRIG_DELAY, DDS_1_PART_3_TRIG_DELAY, DDS_1_PART_4_TRIG_DELAY},
-		.m_freq_addr = {DDS_1_PART_1_FREQUENCE, DDS_1_PART_2_FREQUENCE, DDS_1_PART_3_FREQUENCE, DDS_1_PART_4_FREQUENCE},
-		.m_phase_addr = {DDS_1_PART_1_PHASE, DDS_1_PART_2_PHASE, DDS_1_PART_3_PHASE, DDS_1_PART_4_PHASE},
-		.m_amp_addr = {DDS_1_PART_1_AMP, DDS_1_PART_2_AMP, DDS_1_PART_3_AMP, DDS_1_PART_4_AMP},
-		.m_delt_x_addr = {DDS_1_PART_1_DELT_X, DDS_1_PART_2_DELT_X, DDS_1_PART_3_DELT_X, DDS_1_PART_4_DELT_X},
-	},
-};
+static AWGUserReg_t s_ddsAddrMapCtx;
+
+void AWGConfigRegisterInit(void)
+{
+	P_LOG_INITIAL("This Version support AWG channel num = %d, using %dch regisger map!", DEVICE_AWG_CH_NUM, DEVICE_AWG_CH_NUM);
+#if (DEVICE_AWG_CH_NUM == BOARD_AWG_4CH_CHANNEL_NUM)
+	uint8_t chIndex = 0, DDSConfigIndex = 0;
+	s_ddsAddrMapCtx.m_device_id = C_SLAVE_CARD_PCIE_BASEADDR + (C_SYSTEM_BASE_ADDR + 0x0) * 4;
+	s_ddsAddrMapCtx.m_start_sync = C_SLAVE_CARD_PCIE_BASEADDR + (C_SYSTEM_BASE_ADDR + 0x1) * 4;
+	s_ddsAddrMapCtx.m_start_dac_config = C_SLAVE_CARD_PCIE_BASEADDR + (C_SYSTEM_BASE_ADDR + 0x2) * 4;
+	s_ddsAddrMapCtx.m_dac_output_rst = C_SLAVE_CARD_PCIE_BASEADDR + (C_SYSTEM_BASE_ADDR + 0x3) * 4;
+	s_ddsAddrMapCtx.m_temp = C_SLAVE_CARD_PCIE_BASEADDR + (C_SYSTEM_BASE_ADDR + 0x7) * 4;
+	for (chIndex = 0; chIndex < C_LNAWG_CHANNEL_NUM; ++chIndex)
+	{
+		// AWG波形参数
+		s_ddsAddrMapCtx.m_ch_mode[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x0) * 4;
+		P_LOG_DEBUG("Channel %d addr-m_ch_mode = %#x", chIndex, s_ddsAddrMapCtx.m_ch_mode[chIndex]);
+		s_ddsAddrMapCtx.m_ch_en[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x1) * 4;
+		P_LOG_DEBUG("Channel %d addr-m_ch_en = %#x", chIndex, s_ddsAddrMapCtx.m_ch_en[chIndex]);
+		s_ddsAddrMapCtx.m_ch_seq_cnt[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x2) * 4;
+		P_LOG_DEBUG("Channel %d addr-m_ch_seq_cnt = %#x", chIndex, s_ddsAddrMapCtx.m_ch_seq_cnt[chIndex]);
+		s_ddsAddrMapCtx.m_ch_loop_cnt[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x3) * 4;
+		P_LOG_DEBUG("Channel %d addr-m_ch_loop_cnt = %#x", chIndex, s_ddsAddrMapCtx.m_ch_loop_cnt[chIndex]);
+		s_ddsAddrMapCtx.m_switch_flag[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x4) * 4;
+		P_LOG_DEBUG("Channel %d addr-m_switch_flag = %#x", chIndex, s_ddsAddrMapCtx.m_switch_flag[chIndex]);
+		s_ddsAddrMapCtx.m_ch_range[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x5) * 4;
+		P_LOG_DEBUG("Channel %d addr-m_ch_range = %#x", chIndex, s_ddsAddrMapCtx.m_ch_range[chIndex]);
+		s_ddsAddrMapCtx.m_ch_offset[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x8) * 4;
+		P_LOG_DEBUG("Channel %d addr-m_ch_offset = %#x", chIndex, s_ddsAddrMapCtx.m_ch_offset[chIndex]);
+
+		s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_en = C_SLAVE_CARD_PCIE_BASEADDR + (C_DDS_BASE_ADDR + (chIndex * 0x100) + 0x00) * 4;
+		for (DDSConfigIndex = 0; DDSConfigIndex < C_LNAWG_CH_DDS_NUM; ++DDSConfigIndex)
+		{
+			s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_freq_addr[DDSConfigIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DDS_BASE_ADDR + (chIndex * 0x100) + (DDSConfigIndex * 0x10) + 0x1) * 4;
+			P_LOG_DEBUG("Channel %d DDS %d addr-m_freq_addr = %#x", chIndex, DDSConfigIndex, s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_freq_addr[DDSConfigIndex]);
+			s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_phase_addr[DDSConfigIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DDS_BASE_ADDR + (chIndex * 0x100) + (DDSConfigIndex * 0x10) + 0x2) * 4;
+			P_LOG_DEBUG("Channel %d DDS %d addr-m_phase_addr = %#x", chIndex, DDSConfigIndex, s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_phase_addr[DDSConfigIndex]);
+			s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_amp_addr[DDSConfigIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DDS_BASE_ADDR + (chIndex * 0x100) + (DDSConfigIndex * 0x10) + 0x3) * 4;
+			P_LOG_DEBUG("Channel %d DDS %d addr-m_amp_addr = %#x", chIndex, DDSConfigIndex, s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_amp_addr[DDSConfigIndex]);
+			s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_len_addr[DDSConfigIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DDS_BASE_ADDR + (chIndex * 0x100) + (DDSConfigIndex * 0x10) + 0x4) * 4;
+			P_LOG_DEBUG("Channel %d DDS %d addr-m_len_addr = %#x", chIndex, DDSConfigIndex, s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_len_addr[DDSConfigIndex]);
+			s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_trig_delay_addr[DDSConfigIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DDS_BASE_ADDR + (chIndex * 0x100) + (DDSConfigIndex * 0x10) + 0x5) * 4;
+			P_LOG_DEBUG("Channel %d DDS %d addr-m_trig_delay_addr = %#x", chIndex, DDSConfigIndex, s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_trig_delay_addr[DDSConfigIndex]);
+			s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_delt_x_addr[DDSConfigIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DDS_BASE_ADDR + (chIndex * 0x100) + (DDSConfigIndex * 0x10) + 0x6) * 4;
+			P_LOG_DEBUG("Channel %d DDS %d addr-m_delt_x_addr = %#x", chIndex, DDSConfigIndex, s_ddsAddrMapCtx.m_ch_dds_config[chIndex].m_delt_x_addr[DDSConfigIndex]);
+		}
+		// 反馈配置地址
+		s_ddsAddrMapCtx.m_fb_config[chIndex].m_fb_en = C_SLAVE_CARD_PCIE_BASEADDR + (C_FB_BASE_ADDR + (chIndex * 0x10) + 0x00) * 4;
+		s_ddsAddrMapCtx.m_fb_config[chIndex].m_rx_idelay_tapout = C_SLAVE_CARD_PCIE_BASEADDR + (C_FB_BASE_ADDR + (chIndex * 0x10) + 0x01) * 4;
+		s_ddsAddrMapCtx.m_fb_config[chIndex].m_rx_fb_res = C_SLAVE_CARD_PCIE_BASEADDR + (C_FB_BASE_ADDR + (chIndex * 0x10) + 0x02) * 4;
+		s_ddsAddrMapCtx.m_fb_config[chIndex].m_rx_clear = C_SLAVE_CARD_PCIE_BASEADDR + (C_FB_BASE_ADDR + (chIndex * 0x10) + 0x03) * 4;
+		s_ddsAddrMapCtx.m_fb_config[chIndex].m_rx_idealy_tapin = C_SLAVE_CARD_PCIE_BASEADDR + (C_FB_BASE_ADDR + (chIndex * 0x10) + 0x04) * 4;
+	}
+
+	// 波形下载基地址
+	s_ddsAddrMapCtx.m_ch_wave_base_addr[0] = 0x1800000000;
+	s_ddsAddrMapCtx.m_ch_wave_base_addr[1] = 0x1880000000;
+	s_ddsAddrMapCtx.m_ch_wave_base_addr[2] = 0x1900000000;
+	s_ddsAddrMapCtx.m_ch_wave_base_addr[3] = 0x1980000000;
+#elif (DEVICE_AWG_CH_NUM == BOARD_AWG_2CH_CHANNEL_NUM)
+	// 兼容老版本2通道AWG卡件, 保留手动赋值
+	s_ddsAddrMapCtx.m_ch_en[0] = DDS_0_EN,
+	s_ddsAddrMapCtx.m_ch_mode[0] = CHANNEL_0_MODE,
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_len_addr[0] = DDS_0_PART_1_LEN;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_len_addr[1] = DDS_0_PART_2_LEN;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_len_addr[2] = DDS_0_PART_3_LEN;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_len_addr[3] = DDS_0_PART_4_LEN;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_trig_delay_addr[0] = DDS_0_PART_1_TRIG_DELAY;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_trig_delay_addr[1] = DDS_0_PART_2_TRIG_DELAY;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_trig_delay_addr[2] = DDS_0_PART_3_TRIG_DELAY;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_trig_delay_addr[3] = DDS_0_PART_4_TRIG_DELAY;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_freq_addr[0] = DDS_0_PART_1_FREQUENCE;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_freq_addr[1] = DDS_0_PART_2_FREQUENCE;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_freq_addr[2] = DDS_0_PART_3_FREQUENCE;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_freq_addr[3] = DDS_0_PART_4_FREQUENCE;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_phase_addr[0] = DDS_0_PART_1_PHASE;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_phase_addr[1] = DDS_0_PART_2_PHASE;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_phase_addr[2] = DDS_0_PART_3_PHASE;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_phase_addr[3] = DDS_0_PART_4_PHASE;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_amp_addr[0] = DDS_0_PART_1_AMP;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_amp_addr[1] = DDS_0_PART_2_AMP;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_amp_addr[2] = DDS_0_PART_3_AMP;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_amp_addr[3] = DDS_0_PART_4_AMP;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_delt_x_addr[0] = DDS_0_PART_1_DELT_X;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_delt_x_addr[1] = DDS_0_PART_2_DELT_X;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_delt_x_addr[2] = DDS_0_PART_3_DELT_X;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_delt_x_addr[3] = DDS_0_PART_4_DELT_X;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_en = DDS_1_EN;
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_mode = CHANNEL_1_MODE;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_len_addr[0] = DDS_1_PART_1_LEN;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_len_addr[1] = DDS_1_PART_2_LEN;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_len_addr[2] = DDS_1_PART_3_LEN;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_len_addr[3] = DDS_1_PART_4_LEN;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_trig_delay_addr[0] = DDS_1_PART_1_TRIG_DELAY;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_trig_delay_addr[1] = DDS_1_PART_2_TRIG_DELAY;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_trig_delay_addr[2] = DDS_1_PART_3_TRIG_DELAY;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_trig_delay_addr[3] = DDS_1_PART_4_TRIG_DELAY;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_freq_addr[0] = DDS_1_PART_1_FREQUENCE;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_freq_addr[1] = DDS_1_PART_2_FREQUENCE;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_freq_addr[2] = DDS_1_PART_3_FREQUENCE;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_freq_addr[3] = DDS_1_PART_4_FREQUENCE;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_phase_addr[0] = DDS_1_PART_1_PHASE;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_phase_addr[1] = DDS_1_PART_2_PHASE;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_phase_addr[2] = DDS_1_PART_3_PHASE;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_phase_addr[3] = DDS_1_PART_4_PHASE;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_amp_addr[0] = DDS_1_PART_1_AMP;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_amp_addr[1] = DDS_1_PART_2_AMP;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_amp_addr[2] = DDS_1_PART_3_AMP;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_amp_addr[3] = DDS_1_PART_4_AMP;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_delt_x_addr[0] = DDS_1_PART_1_DELT_X;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_delt_x_addr[1] = DDS_1_PART_2_DELT_X;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_delt_x_addr[2] = DDS_1_PART_3_DELT_X;
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_delt_x_addr[3] = DDS_1_PART_4_DELT_X;
+#else
+#endif
+}
 
 LocalParam gLocalParam;
 
@@ -48,93 +154,47 @@ void set_awg_ch_run(int32_t logical_ch, int32_t state)
 	{
 		if (state)
 		{
-			if (local_ch == 1)
-			{
-				set_awg_ch_led_status(logical_ch, LED_GREEN);
-				xdma_write_user_space(chip_id, CHANNEL_0_OUTPUT_EN, 0x01);
-			}
-			else
-			{
-				set_awg_ch_led_status(logical_ch, LED_GREEN);
-				xdma_write_user_space(chip_id, CHANNEL_1_OUTPUT_EN, 0x01);
-			}
+			set_awg_ch_led_status(logical_ch, LED_GREEN);
+			xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_en[local_ch - 1], 1);
 		}
 		else
 		{
-			if (local_ch == 1)
-			{
-				set_awg_ch_led_status(logical_ch, LED_OFF);
-				xdma_write_user_space(chip_id, CHANNEL_0_OUTPUT_EN, 0);
-			}
-			else
-			{
-				set_awg_ch_led_status(logical_ch, LED_OFF);
-				xdma_write_user_space(chip_id, CHANNEL_1_OUTPUT_EN, 0);
-			}
+			set_awg_ch_led_status(logical_ch, LED_OFF);
+			xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_en[local_ch - 1], 0);
 		}
 		P_LOG_DEBUG("AWG MODE\r\n");
 	}
 	else if (chmode == C_AWG_CH_MODE_DDS || chmode == C_AWG_CH_MODE_CHIRP_OUT)
 	{
 		if (state)
-		{ // run
-			if (local_ch == 1)
-			{
-				set_awg_ch_led_status(logical_ch, LED_GREEN);
-				xdma_write_user_space(chip_id, DDS_0_EN, 0x01);
-			}
-			else
-			{
-				set_awg_ch_led_status(logical_ch, LED_GREEN);
-				xdma_write_user_space(chip_id, DDS_1_EN, 0x01);
-			}
+		{
+			// run
+			set_awg_ch_led_status(logical_ch, LED_GREEN);
+			xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_en, 1);
 		}
 		else
-		{ // stop
-			if (local_ch == 1)
-			{
-				set_awg_ch_led_status(logical_ch, LED_OFF);
-				xdma_write_user_space(chip_id, DDS_0_EN, 0);
-			}
-			else
-			{
-				set_awg_ch_led_status(logical_ch, LED_OFF);
-				xdma_write_user_space(chip_id, DDS_1_EN, 0);
-			}
+		{
+			// stop
+			set_awg_ch_led_status(logical_ch, LED_OFF);
+			xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_en, 0);
 		}
 		P_LOG_DEBUG("DDS MODE\r\n");
 	}
 	else if (chmode == C_AWG_CH_MODE_PARAM_WAVE)
 	{
 		if (state)
-		{ // run
-			if (local_ch == 1)
-			{
-				set_awg_ch_led_status(logical_ch, LED_GREEN);
-				xdma_write_user_space(chip_id, DDS_0_EN, 0x01);
-				xdma_write_user_space(chip_id, CHANNEL_0_OUTPUT_EN, 0x01);
-			}
-			else
-			{
-				set_awg_ch_led_status(logical_ch, LED_GREEN);
-				xdma_write_user_space(chip_id, DDS_1_EN, 0x01);
-				xdma_write_user_space(chip_id, CHANNEL_1_OUTPUT_EN, 0x01);
-			}
+		{
+			// run
+			set_awg_ch_led_status(logical_ch, LED_GREEN);
+			xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_en[local_ch - 1], 1);
+			xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_en, 1);
 		}
 		else
-		{ // stop
-			if (local_ch == 1)
-			{
-				set_awg_ch_led_status(logical_ch, LED_OFF);
-				xdma_write_user_space(chip_id, DDS_0_EN, 0);
-				xdma_write_user_space(chip_id, CHANNEL_0_OUTPUT_EN, 0);
-			}
-			else
-			{
-				set_awg_ch_led_status(logical_ch, LED_OFF);
-				xdma_write_user_space(chip_id, DDS_1_EN, 0);
-				xdma_write_user_space(chip_id, CHANNEL_1_OUTPUT_EN, 0);
-			}
+		{
+			// stop
+			set_awg_ch_led_status(logical_ch, LED_OFF);
+			xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_en[local_ch - 1], 0);
+			xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_en, 0);
 		}
 		P_LOG_DEBUG("WAVE PARAM MODE\r\n");
 	}
@@ -152,25 +212,11 @@ uint32_t get_awg_ch_run(int32_t logical_ch)
 	uint32_t state;
 	if (chmode == C_AWG_CH_MODE_AWG)
 	{
-		if (local_ch == 1)
-		{
-			xdma_read_user_space(chip_id, CHANNEL_0_OUTPUT_EN, &state);
-		}
-		else if (local_ch == 2)
-		{
-			xdma_read_user_space(chip_id, CHANNEL_1_OUTPUT_EN, &state);
-		}
+		xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_en[local_ch - 1], &state);
 	}
 	else if (chmode == C_AWG_CH_MODE_DDS || chmode == C_AWG_CH_MODE_CHIRP_OUT)
 	{
-		if (local_ch == 1)
-		{
-			xdma_read_user_space(chip_id, DDS_0_EN, &state);
-		}
-		else if (local_ch == 2)
-		{
-			xdma_read_user_space(chip_id, DDS_1_EN, &state);
-		}
+		xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_en, &state);
 	}
 	else
 	{
@@ -194,22 +240,9 @@ void set_awg_ch_mode(int32_t logical_ch, int32_t mode)
 
 	P_LOG_DEBUG("set_awg_ch_mode mode: %d", mode);
 
-	if (local_ch == 1)
-	{
-		set_awg_ch_run(logical_ch, 0); // stop before set mode
-		xdma_write_user_space(chip_id, CHANNEL_0_MODE, mode);
-		set_awg_ch_segment_count(logical_ch, 1);
-	}
-	else if (local_ch == 2)
-	{
-		set_awg_ch_run(logical_ch, 0); // stop before set mode
-		xdma_write_user_space(chip_id, CHANNEL_1_MODE, mode);
-		set_awg_ch_segment_count(logical_ch, 1);
-	}
-	else
-	{
-		P_LOG_ERROR("input mode error\r\n");
-	}
+	set_awg_ch_run(logical_ch, 0); // stop before set mode
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_mode[local_ch - 1], mode);
+	set_awg_ch_segment_count(logical_ch, 1);
 
 	// save mode
 	plp->awgch_mode[logical_ch - 1] = mode;
@@ -223,16 +256,8 @@ uint32_t get_awg_ch_mode(int32_t logical_ch)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	uint32_t mode;
-	if (local_ch == 1)
-	{
-		set_awg_ch_run(logical_ch, 0); // stop before get mode
-		xdma_read_user_space(chip_id, CHANNEL_0_MODE, &mode);
-	}
-	else if (local_ch == 2)
-	{
-		set_awg_ch_run(logical_ch, 0); // stop before get mode
-		xdma_read_user_space(chip_id, CHANNEL_1_MODE, &mode);
-	}
+	set_awg_ch_run(logical_ch, 0); // stop before get mode
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_mode[local_ch - 1], &mode);
 	return mode;
 }
 
@@ -242,18 +267,7 @@ void set_awg_ch_ext_src(int32_t logical_ch, int32_t source)
 	uint8_t local_ch;
 
 	get_awg_route(logical_ch, &chip_id, &local_ch);
-
-	if (local_ch == 1)
-		// 0x01; 0x02
-		xdma_write_user_space(chip_id, CHANNEL_0AND1_EXT_SOURCE, source);
-	else if (local_ch == 2)
-	{
-		xdma_write_user_space(chip_id, CHANNEL_0AND1_EXT_SOURCE, source);
-	}
-	else
-	{
-		P_LOG_ERROR("input source error\r\n");
-	}
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ext_source, source);
 }
 
 uint32_t get_awg_ch_ext_src(int32_t logical_ch)
@@ -263,7 +277,7 @@ uint32_t get_awg_ch_ext_src(int32_t logical_ch)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	uint32_t ext_src;
-	xdma_read_user_space(chip_id, CHANNEL_0AND1_EXT_SOURCE, &ext_src);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ext_source, &ext_src);
 	return ext_src;
 }
 
@@ -314,106 +328,40 @@ void set_awg_ch_out_range(int32_t logical_ch, int32_t range)
 
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
-	if (local_ch == 1)
+	if (range == E_RANGE_DIRECT)
 	{
-		if (range == E_RANGE_DIRECT)
-		{
-			xdma_write_user_space(chip_id, E_CH0_RANGE_SWITCH_LATCH, 1);
-
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0000100);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0000010);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0100000);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0000000);
-			xdma_write_user_space(chip_id, E_CH0_RANGE_SWITCH_LATCH, 0);
-		}
-		else if (range == E_RANGE_3V)
-		{
-			xdma_write_user_space(chip_id, E_CH0_RANGE_SWITCH_LATCH, 1);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0000001);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b1000000);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b1001000);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b1100000);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b1000000);
-			xdma_write_user_space(chip_id, E_CH0_RANGE_SWITCH_LATCH, 0);
-		}
-		else if (range == E_RANGE_HIGH_Z)
-		{
-			xdma_write_user_space(chip_id, E_CH0_RANGE_SWITCH_LATCH, 1);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0100101);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0000000);
-			xdma_write_user_space(chip_id, E_CH0_RANGE_SWITCH_LATCH, 0);
-		}
-		else if (range == E_RANGE_GND)
-		{
-			xdma_write_user_space(chip_id, E_CH0_RANGE_SWITCH_LATCH, 1);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0010101);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0b0000000);
-			xdma_write_user_space(chip_id, E_CH0_RANGE_SWITCH_LATCH, 0);
-		}
-		else
-		{
-		}
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_switch_flag[local_ch - 1], 1);
+		usleep(20);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0b100101);
+		usleep(300000);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0);
+		usleep(20);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_switch_flag[local_ch - 1], 0);
 	}
-	else if (local_ch == 2)
+	else if (range == E_RANGE_3V)
 	{
-		if (range == E_RANGE_DIRECT)
-		{
-			xdma_write_user_space(chip_id, E_CH1_RANGE_SWITCH_LATCH, 1);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0000100);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0000010);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0100000);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0000000);
-			xdma_write_user_space(chip_id, E_CH1_RANGE_SWITCH_LATCH, 0);
-		}
-		else if (range == E_RANGE_3V)
-		{
-			xdma_write_user_space(chip_id, E_CH1_RANGE_SWITCH_LATCH, 1);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0000001);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b1000000);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b1001000);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b1100000);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b1000000);
-			xdma_write_user_space(chip_id, E_CH1_RANGE_SWITCH_LATCH, 0);
-		}
-		else if (range == E_RANGE_HIGH_Z)
-		{
-			xdma_write_user_space(chip_id, E_CH1_RANGE_SWITCH_LATCH, 1);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0100101);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0000000);
-			xdma_write_user_space(chip_id, E_CH1_RANGE_SWITCH_LATCH, 0);
-		}
-		else if (range == E_RANGE_GND)
-		{
-			xdma_write_user_space(chip_id, E_CH1_RANGE_SWITCH_LATCH, 1);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0010101);
-			usleep(20000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0b0000000);
-			xdma_write_user_space(chip_id, E_CH1_RANGE_SWITCH_LATCH, 0);
-		}
-		else
-		{
-		}
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_switch_flag[local_ch - 1], 1);
+		usleep(20);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0b1010110);
+		usleep(300000);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0b1000000);
+		usleep(20);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_switch_flag[local_ch - 1], 0);
+	}
+	else if (range == E_RANGE_HIGH_Z)
+	{
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0b100110);
+		usleep(300000);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0);
+	}
+	else if (range == E_RANGE_GND)
+	{
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0b001000);
+		usleep(300000);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0);
 	}
 	else
 	{
-		P_LOG_ERROR("input range error\r\n");
 	}
 }
 
@@ -437,57 +385,26 @@ void set_awg_ch_range(int32_t logical_ch, int32_t range)
 
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
-	if (local_ch == 1)
+	if (range == 0)
 	{
-		if (range == 0)
-		{
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0x25);
-			usleep(600000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0);
-		}
-		else if (range == 3)
-		{
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0x2A);
-			usleep(800000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 64);
-		}
-		else if (range == 5)
-		{
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 0x1A);
-			usleep(600000);
-			xdma_write_user_space(chip_id, CHANNEL_0_RANGE_SET, 64);
-		}
-		else
-		{
-		}
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0x25);
+		usleep(600000);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0);
 	}
-	else if (local_ch == 2)
+	else if (range == 3)
 	{
-		if (range == 0)
-		{
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0x2A);
-			usleep(600000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0);
-		}
-		else if (range == 3)
-		{
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0x25);
-			usleep(800000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 64);
-		}
-		else if (range == 5)
-		{
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 0x15);
-			usleep(600000);
-			xdma_write_user_space(chip_id, CHANNEL_1_RANGE_SET, 64);
-		}
-		else
-		{
-		}
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0x2A);
+		usleep(800000);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 64);
+	}
+	else if (range == 5)
+	{
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 0x1A);
+		usleep(600000);
+		xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_range[local_ch - 1], 64);
 	}
 	else
 	{
-		P_LOG_ERROR("input range error\r\n");
 	}
 }
 
@@ -513,19 +430,7 @@ void set_awg_ch_offset(int32_t logical_ch, double offset)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	value = (int32_t)lround(offset * 32767.0);
-
-	if (local_ch == 1)
-	{
-		xdma_write_user_space(chip_id, CHANNEL_0_OFFSET_SET, value);
-	}
-	else if (local_ch == 2)
-	{
-		xdma_write_user_space(chip_id, CHANNEL_1_OFFSET_SET, value);
-	}
-	else
-	{
-		P_LOG_ERROR("param error\r\n");
-	}
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_offset[local_ch - 1], value);
 }
 
 double get_awg_ch_offset(int32_t logical_ch)
@@ -535,20 +440,7 @@ double get_awg_ch_offset(int32_t logical_ch)
 	int32_t value;
 
 	get_awg_route(logical_ch, &chip_id, &local_ch);
-
-	if (local_ch == 1)
-	{
-		xdma_read_user_space(chip_id, CHANNEL_0_OFFSET_SET, &value);
-	}
-	else if (local_ch == 2)
-	{
-		xdma_read_user_space(chip_id, CHANNEL_1_OFFSET_SET, &value);
-	}
-	else
-	{
-		// 非法通道
-		P_LOG_ERROR("Invalid channel! local_ch must be 1 or 2, current local_ch = %d\r\n", local_ch);
-	}
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_offset[local_ch - 1], &value);
 	double offset = (double)value / 32767.0;
 
 	return offset;
@@ -560,19 +452,7 @@ void set_awg_ch_segment_count(int32_t logical_ch, int32_t segcnt)
 	uint8_t local_ch;
 
 	get_awg_route(logical_ch, &chip_id, &local_ch);
-
-	if (local_ch == 1)
-	{
-		xdma_write_user_space(chip_id, CHANNEL_0_SEQUENCE_CNT, segcnt);
-	}
-	else if (local_ch == 2)
-	{
-		xdma_write_user_space(chip_id, CHANNEL_1_SEQUENCE_CNT, segcnt);
-	}
-	else
-	{
-		P_LOG_ERROR("param error\r\n");
-	}
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_seq_cnt[local_ch - 1], segcnt);
 }
 
 uint32_t get_awg_ch_segment_count(int32_t logical_ch)
@@ -583,19 +463,7 @@ uint32_t get_awg_ch_segment_count(int32_t logical_ch)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	uint32_t seg_cnt;
-	if (local_ch == 1)
-	{
-		xdma_read_user_space(chip_id, CHANNEL_0_SEQUENCE_CNT, &seg_cnt);
-	}
-	else if (local_ch == 2)
-	{
-		xdma_read_user_space(chip_id, CHANNEL_1_SEQUENCE_CNT, &seg_cnt);
-	}
-	else
-	{
-		// 非法通道
-		P_LOG_ERROR("Invalid channel! local_ch must be 1 or 2, current local_ch = %d\r\n", local_ch);
-	}
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_seq_cnt[local_ch - 1], &seg_cnt);
 	return seg_cnt;
 }
 
@@ -605,19 +473,7 @@ void set_awg_ch_segment_loop(int32_t logical_ch, int32_t segloop)
 	uint8_t local_ch;
 
 	get_awg_route(logical_ch, &chip_id, &local_ch);
-
-	if (local_ch == 1)
-	{
-		xdma_write_user_space(chip_id, CHANNEL_0_LOOP_CNT, segloop);
-	}
-	else if (local_ch == 2)
-	{
-		xdma_write_user_space(chip_id, CHANNEL_1_LOOP_CNT, segloop);
-	}
-	else
-	{
-		P_LOG_ERROR("param error\r\n");
-	}
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_loop_cnt[local_ch - 1], segloop);
 }
 
 uint32_t get_awg_ch_segment_loop(int32_t logical_ch)
@@ -628,19 +484,7 @@ uint32_t get_awg_ch_segment_loop(int32_t logical_ch)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	uint32_t loop_cnt;
-	if (local_ch == 1)
-	{
-		xdma_read_user_space(chip_id, CHANNEL_0_LOOP_CNT, &loop_cnt);
-	}
-	else if (local_ch == 2)
-	{
-		xdma_read_user_space(chip_id, CHANNEL_1_LOOP_CNT, &loop_cnt);
-	}
-	else
-	{
-		// 非法通道
-		P_LOG_ERROR("Invalid channel! local_ch must be 1 or 2, current local_ch = %d\r\n", local_ch);
-	}
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_loop_cnt[local_ch - 1], &loop_cnt);
 	return loop_cnt;
 }
 
@@ -660,11 +504,11 @@ void set_awg_dds_config(int32_t logical_ch, DDSConfigParam_t config)
 	P_LOG_DEBUG("Analize physcial ch: %d, to chip: %d, local ch:%d", logical_ch, chip_id, local_ch);
 	P_LOG_DEBUG("freq_val: %d(0x%08x), phase_val: %d(0x%08x), amp_val: %d(0x%08x)", freq_val, freq_val, phase_val, phase_val, amp_val, amp_val);
 
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_len_addr[set_index], config.m_len);
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_trig_delay_addr[set_index], config.m_trig_delay);
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_freq_addr[set_index], freq_val);
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_phase_addr[set_index], phase_val);
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_amp_addr[set_index], amp_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_len_addr[set_index], config.m_len);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_trig_delay_addr[set_index], config.m_trig_delay);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_freq_addr[set_index], freq_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_phase_addr[set_index], phase_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_amp_addr[set_index], amp_val);
 }
 
 DDSConfigParam_t get_awg_dds_config(int32_t logical_ch, uint32_t index)
@@ -674,11 +518,11 @@ DDSConfigParam_t get_awg_dds_config(int32_t logical_ch, uint32_t index)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	uint32_t freq_val, phase_val, amp_val, len, trig_delay;
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_len_addr[index], &len);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_trig_delay_addr[index], &trig_delay);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_freq_addr[index], &freq_val);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_phase_addr[index], &phase_val);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_amp_addr[index], &amp_val);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_len_addr[index], &len);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_trig_delay_addr[index], &trig_delay);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_freq_addr[index], &freq_val);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_phase_addr[index], &phase_val);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_amp_addr[index], &amp_val);
 
 	// 将double变为uint32_t
 	DDSConfigParam_t config;
@@ -728,18 +572,12 @@ void set_chirp_out_param(int32_t logical_ch, ChirpOutParam_t config)
 		"trig_delay: %d(0x%08x), delt_x_val: %d(0x%08x)",
 		freq_start_val, freq_end_val, phase_val, amp_val, config.m_len, config.m_trig_delay, delt_x_val);
 
-	// 设置频率
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_freq_addr[set_index], freq_start_val);
-	// 设置相位
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_phase_addr[set_index], phase_val);
-	// 设置幅度
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_amp_addr[set_index], amp_val);
-	// 设置长度
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_len_addr[set_index], config.m_len);
-	// 设置触达时延
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_trig_delay_addr[set_index], config.m_trig_delay);
-	// 设置delt x
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_delt_x_addr[set_index], delt_x_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_freq_addr[set_index], freq_start_val);// 设置频率
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_phase_addr[set_index], phase_val);// 设置相位
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_amp_addr[set_index], amp_val);// 设置幅度
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_len_addr[set_index], config.m_len);// 设置长度
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_trig_delay_addr[set_index], config.m_trig_delay);// 设置触达时延
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_delt_x_addr[set_index], delt_x_val);// 设置delt
 }
 
 ChirpOutParam_t get_chirp_out_param(int32_t logical_ch, uint32_t index)
@@ -749,12 +587,12 @@ ChirpOutParam_t get_chirp_out_param(int32_t logical_ch, uint32_t index)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	uint32_t freq_start, phase, amp, len, trig_delay, delt_x;
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_freq_addr[index], &freq_start);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_phase_addr[index], &phase);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_amp_addr[index], &amp);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_len_addr[index], &len);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_trig_delay_addr[index], &trig_delay);
-	xdma_read_user_space(chip_id, s_ddsAddrMapCtx[local_ch - 1].m_delt_x_addr[index], &delt_x);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_freq_addr[index], &freq_start);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_phase_addr[index], &phase);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_amp_addr[index], &amp);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_len_addr[index], &len);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_trig_delay_addr[index], &trig_delay);
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_delt_x_addr[index], &delt_x);
 
 	ChirpOutParam_t config;
 	config.m_index = index;
@@ -773,16 +611,7 @@ void set_awg_dds_enable(int32_t logical_ch, uint32_t enable)
 	uint8_t local_ch; // 通道数
 
 	get_awg_route(logical_ch, &chip_id, &local_ch);
-	if (local_ch == 1)
-	{
-		// 通道1
-		xdma_write_user_space(chip_id, DDS_0_EN, enable);
-	}
-	else
-	{
-		// 通道2
-		xdma_write_user_space(chip_id, DDS_1_EN, enable);
-	}
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_en, enable);
 }
 
 uint32_t get_awg_dds_enable(int32_t logical_ch)
@@ -793,19 +622,7 @@ uint32_t get_awg_dds_enable(int32_t logical_ch)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	uint32_t enable;
-	if (local_ch == 1)
-	{
-		xdma_read_user_space(chip_id, DDS_0_EN, &enable);
-	}
-	else if (local_ch == 2)
-	{
-		xdma_read_user_space(chip_id, DDS_1_EN, &enable);
-	}
-	else
-	{
-		// 非法通道
-		P_LOG_ERROR("Invalid channel! local_ch must be 1 or 2, current local_ch = %d\r\n", local_ch);
-	}
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_en, &enable);
 	return enable;
 }
 
@@ -815,16 +632,7 @@ void set_awg_feadback_enable(int32_t logical_ch, uint32_t enable)
 	uint8_t local_ch; // 通道数
 
 	get_awg_route(logical_ch, &chip_id, &local_ch);
-	if (local_ch == 1)
-	{
-		// 通道1
-		xdma_write_user_space(chip_id, FEEDBACK_CHANNEL_0_ENABLE, enable);
-	}
-	else
-	{
-		// 通道2
-		xdma_write_user_space(chip_id, FEEDBACK_CHANNEL_1_ENABLE, enable);
-	}
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_fb_config[local_ch - 1].m_fb_en, enable);
 }
 
 uint32_t get_awg_feadback_enable(int32_t logical_ch)
@@ -835,18 +643,6 @@ uint32_t get_awg_feadback_enable(int32_t logical_ch)
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
 	uint32_t enable;
-	if (local_ch == 1)
-	{
-		xdma_read_user_space(chip_id, FEEDBACK_CHANNEL_0_ENABLE, &enable);
-	}
-	else if (local_ch == 2)
-	{
-		xdma_read_user_space(chip_id, FEEDBACK_CHANNEL_1_ENABLE, &enable);
-	}
-	else
-	{
-		// 非法通道
-		P_LOG_ERROR("Invalid channel! local_ch must be 1 or 2, current local_ch = %d\r\n", local_ch);
-	}
+	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_fb_config[local_ch - 1].m_fb_en, &enable);
 	return enable;
 }

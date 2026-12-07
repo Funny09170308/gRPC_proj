@@ -2,6 +2,7 @@
 #define __QA_FUNC_H__
 
 #include <stdint.h>
+#include "../../device_info.h"
 #include "../common_func.h"
 #define CARD_LOCAL_CH_NUM 4
 #define SIGNAL_MODULE_NUM 16
@@ -31,8 +32,8 @@ extern "C"
 
     typedef enum
     {
-        E_TRIGGER_SOURCE_CTRL = C_USER_SPACE_CONFIG_OFFSET + 1 * 4,
-        E_TRIGGER_SOURCE_SEL = C_USER_SPACE_CONFIG_OFFSET + 3 * 4,
+        E_TRIGGER_SOURCE_CTRL = C_SLAVE_CARD_PCIE_BASEADDR + 1 * 4,
+        E_TRIGGER_SOURCE_SEL = C_SLAVE_CARD_PCIE_BASEADDR + 3 * 4,
     } QAUserSpaceReg_t;
 
     typedef struct

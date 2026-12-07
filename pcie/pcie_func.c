@@ -335,7 +335,7 @@ int pcie_dev_init(void)
 
     for (i = 0; i < (uint32_t)g_pcie_board_info.board_num; i++)
     {
-        ret = xdma_read_user_space(i, DEV_TYPE_REG_ADDR, &dev_type);
+        ret = xdma_read_user_space(i, C_SLAVE_CARD_PCIE_BASEADDR, &dev_type);
 
         if (ret != 0)
         {
@@ -612,7 +612,7 @@ void sync_init(void)
 {
     for (uint8_t i = 0; i < g_pcie_board_info.awg_board_num; ++i)
     {
-        xdma_write_user_space(i, 0x10000 + (103 << 2), 1);
+        xdma_write_user_space(i, C_SLAVE_CARD_PCIE_BASEADDR + (103 << 2), 1);
         P_LOG_DEBUG("Init chip %d dac sync.", i);
     }
 }

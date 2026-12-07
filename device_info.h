@@ -18,7 +18,10 @@
 // 子卡类型定义, 设备类型+单子卡通道数(只看单子卡通道数, 总通道数由卡件数自动计算)
 #define BOARD_AWG_2CH_CHANNEL_NUM 2
 #define BOARD_AWG_4CH_CHANNEL_NUM 4
+
 #define BOARD_QA_CHANNEL_NUM 4
+// 最大支持4因解调
+#define BOARD_QA_DEMODEULATE_COMPONET_NUM 4
 // ===================== 设备支持的子卡类型 ===================== //
 
 // ===================== 设备类型定义 ===================== //
@@ -31,7 +34,7 @@
 #define DEV_AWG3000LN_12 2        // 4通道AWG&
 
 // 最终设备定义, 设备特性由此区分
-#define DEVICE_TYPE DEV_AWG1010_08_LNQA1010
+#define DEVICE_TYPE DEV_AWG3000LN_12
 
 // 设备特性区分, 差异化的全局定义在此处
 #if (DEVICE_TYPE == DEV_AWG1010_08_LNQA1010)
@@ -55,6 +58,9 @@
 #else
 #define DEVICE_NAME "SILICON_BASED_pcie"
 #endif
+// ===================== PCIe子卡地址分区定义 ===================== //
+#define C_SLAVE_CARD_PCIE_BASEADDR 0x10000
+// ===================== PCIe子卡地址分区定义 ===================== //
 
 // ===================== 通用地址地址分区定义 ===================== //
 #define PUBLIC_PERIPHERAL_BASEAADDR 0x80040000
