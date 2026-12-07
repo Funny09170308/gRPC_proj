@@ -181,7 +181,7 @@ void device_info_init(void)
 			P_LOG_INFO("Current file is not newest setting, rewrite the file.");
 			// 当前设备信息写入文件中
 			get_mac_address_ifconfig(g_deviceCfg.interface, g_deviceCfg.mac);
-			snprintf(g_deviceCfg.version, sizeof(g_deviceCfg.version), "%s", CURRENT_SOFTWARE_VERSION);
+			snprintf(g_deviceCfg.version, sizeof(g_deviceCfg.version), "%s_%s", CURRENT_DEV_SUPPORT, CURRENT_SOFTWARE_VERSION);
 			save_device_config(DEVICE_CONFIG_PATH, &g_deviceCfg);
 		}
 	}
@@ -197,7 +197,7 @@ void device_info_init(void)
 		snprintf(g_deviceCfg.vendors, sizeof(g_deviceCfg.vendors), "%s", VENDER_NAME);
 		snprintf(g_deviceCfg.model, sizeof(g_deviceCfg.model), "%s", DEVICE_NAME);
 		snprintf(g_deviceCfg.serial, sizeof(g_deviceCfg.serial), "%s", "202604100001");
-		snprintf(g_deviceCfg.version, sizeof(g_deviceCfg.version), "%s", CURRENT_SOFTWARE_VERSION);
+		snprintf(g_deviceCfg.version, sizeof(g_deviceCfg.version), "%s_%s", CURRENT_DEV_SUPPORT, CURRENT_SOFTWARE_VERSION);
 	}
 	// 上电设置IP
 	P_LOG_INITIAL("g_deviceCfg.dhcpen = %d", g_deviceCfg.dhcpen);

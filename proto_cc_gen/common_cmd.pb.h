@@ -122,6 +122,9 @@ extern RegSetRequestDefaultTypeInternal _RegSetRequest_default_instance_;
 class RegValueResponse;
 struct RegValueResponseDefaultTypeInternal;
 extern RegValueResponseDefaultTypeInternal _RegValueResponse_default_instance_;
+class SetIDNRequest;
+struct SetIDNRequestDefaultTypeInternal;
+extern SetIDNRequestDefaultTypeInternal _SetIDNRequest_default_instance_;
 class SetNetCfgRequest;
 struct SetNetCfgRequestDefaultTypeInternal;
 extern SetNetCfgRequestDefaultTypeInternal _SetNetCfgRequest_default_instance_;
@@ -216,7 +219,7 @@ class SetTrigStartRequest final
     return reinterpret_cast<const SetTrigStartRequest*>(
         &_SetTrigStartRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 26;
+  static constexpr int kIndexInFileMessages = 27;
   friend void swap(SetTrigStartRequest& a, SetTrigStartRequest& b) { a.Swap(&b); }
   inline void Swap(SetTrigStartRequest* other) {
     if (other == this) return;
@@ -406,7 +409,7 @@ class SetTrigSourceRequest final
     return reinterpret_cast<const SetTrigSourceRequest*>(
         &_SetTrigSourceRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 20;
+  static constexpr int kIndexInFileMessages = 21;
   friend void swap(SetTrigSourceRequest& a, SetTrigSourceRequest& b) { a.Swap(&b); }
   inline void Swap(SetTrigSourceRequest* other) {
     if (other == this) return;
@@ -553,7 +556,7 @@ class SetTrigParamRequest final
     return reinterpret_cast<const SetTrigParamRequest*>(
         &_SetTrigParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 23;
+  static constexpr int kIndexInFileMessages = 24;
   friend void swap(SetTrigParamRequest& a, SetTrigParamRequest& b) { a.Swap(&b); }
   inline void Swap(SetTrigParamRequest* other) {
     if (other == this) return;
@@ -792,7 +795,7 @@ class SetStreamResult final
     return reinterpret_cast<const SetStreamResult*>(
         &_SetStreamResult_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 17;
+  static constexpr int kIndexInFileMessages = 18;
   friend void swap(SetStreamResult& a, SetStreamResult& b) { a.Swap(&b); }
   inline void Swap(SetStreamResult* other) {
     if (other == this) return;
@@ -983,7 +986,7 @@ class SetStreamDataRequest final
     return reinterpret_cast<const SetStreamDataRequest*>(
         &_SetStreamDataRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 16;
+  static constexpr int kIndexInFileMessages = 17;
   friend void swap(SetStreamDataRequest& a, SetStreamDataRequest& b) { a.Swap(&b); }
   inline void Swap(SetStreamDataRequest* other) {
     if (other == this) return;
@@ -1252,7 +1255,7 @@ class SetRERIOFeadbackTestRequest final
     return reinterpret_cast<const SetRERIOFeadbackTestRequest*>(
         &_SetRERIOFeadbackTestRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 27;
+  static constexpr int kIndexInFileMessages = 28;
   friend void swap(SetRERIOFeadbackTestRequest& a, SetRERIOFeadbackTestRequest& b) { a.Swap(&b); }
   inline void Swap(SetRERIOFeadbackTestRequest* other) {
     if (other == this) return;
@@ -1467,7 +1470,7 @@ class SetNetCfgRequest final
     return reinterpret_cast<const SetNetCfgRequest*>(
         &_SetNetCfgRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(SetNetCfgRequest& a, SetNetCfgRequest& b) { a.Swap(&b); }
   inline void Swap(SetNetCfgRequest* other) {
     if (other == this) return;
@@ -1652,6 +1655,203 @@ class SetNetCfgRequest final
 };
 // -------------------------------------------------------------------
 
+class SetIDNRequest final
+    : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:silicon_based.SetIDNRequest) */ {
+ public:
+  inline SetIDNRequest() : SetIDNRequest(nullptr) {}
+  ~SetIDNRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(SetIDNRequest* msg, std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(SetIDNRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SetIDNRequest(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline SetIDNRequest(const SetIDNRequest& from) : SetIDNRequest(nullptr, from) {}
+  inline SetIDNRequest(SetIDNRequest&& from) noexcept
+      : SetIDNRequest(nullptr, std::move(from)) {}
+  inline SetIDNRequest& operator=(const SetIDNRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetIDNRequest& operator=(SetIDNRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetIDNRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetIDNRequest* internal_default_instance() {
+    return reinterpret_cast<const SetIDNRequest*>(
+        &_SetIDNRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 0;
+  friend void swap(SetIDNRequest& a, SetIDNRequest& b) { a.Swap(&b); }
+  inline void Swap(SetIDNRequest* other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetIDNRequest* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetIDNRequest* New(::google::protobuf::Arena* arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<SetIDNRequest>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const SetIDNRequest& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const SetIDNRequest& from) { SetIDNRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(SetIDNRequest* other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(
+      ::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "silicon_based.SetIDNRequest"; }
+
+ protected:
+  explicit SetIDNRequest(::google::protobuf::Arena* arena);
+  SetIDNRequest(::google::protobuf::Arena* arena, const SetIDNRequest& from);
+  SetIDNRequest(::google::protobuf::Arena* arena, SetIDNRequest&& from) noexcept
+      : SetIDNRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static void* PlacementNew_(const void*, void* mem,
+                             ::google::protobuf::Arena* arena);
+  static constexpr auto InternalNewImpl_();
+  static const ::google::protobuf::internal::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSnFieldNumber = 1,
+  };
+  // string sn = 1;
+  void clear_sn() ;
+  const std::string& sn() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_sn(Arg_&& arg, Args_... args);
+  std::string* mutable_sn();
+  PROTOBUF_NODISCARD std::string* release_sn();
+  void set_allocated_sn(std::string* value);
+
+  private:
+  const std::string& _internal_sn() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_sn(
+      const std::string& value);
+  std::string* _internal_mutable_sn();
+
+  public:
+  // @@protoc_insertion_point(class_scope:silicon_based.SetIDNRequest)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      0, 1, 0,
+      38, 2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const SetIDNRequest& from_msg);
+    ::google::protobuf::internal::ArenaStringPtr sn_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_common_5fcmd_2eproto;
+};
+// -------------------------------------------------------------------
+
 class RegValueResponse final
     : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:silicon_based.RegValueResponse) */ {
@@ -1712,7 +1912,7 @@ class RegValueResponse final
     return reinterpret_cast<const RegValueResponse*>(
         &_RegValueResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 14;
+  static constexpr int kIndexInFileMessages = 15;
   friend void swap(RegValueResponse& a, RegValueResponse& b) { a.Swap(&b); }
   inline void Swap(RegValueResponse* other) {
     if (other == this) return;
@@ -1903,7 +2103,7 @@ class RegSetRequest final
     return reinterpret_cast<const RegSetRequest*>(
         &_RegSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(RegSetRequest& a, RegSetRequest& b) { a.Swap(&b); }
   inline void Swap(RegSetRequest* other) {
     if (other == this) return;
@@ -2106,7 +2306,7 @@ class RegGetRequest final
     return reinterpret_cast<const RegGetRequest*>(
         &_RegGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(RegGetRequest& a, RegGetRequest& b) { a.Swap(&b); }
   inline void Swap(RegGetRequest* other) {
     if (other == this) return;
@@ -2297,7 +2497,7 @@ class ParamResponse final
     return reinterpret_cast<const ParamResponse*>(
         &_ParamResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 15;
+  static constexpr int kIndexInFileMessages = 16;
   friend void swap(ParamResponse& a, ParamResponse& b) { a.Swap(&b); }
   inline void Swap(ParamResponse* other) {
     if (other == this) return;
@@ -2488,7 +2688,7 @@ class PCIERegValueResponse final
     return reinterpret_cast<const PCIERegValueResponse*>(
         &_PCIERegValueResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 13;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(PCIERegValueResponse& a, PCIERegValueResponse& b) { a.Swap(&b); }
   inline void Swap(PCIERegValueResponse* other) {
     if (other == this) return;
@@ -2679,7 +2879,7 @@ class PCIERegSetRequest final
     return reinterpret_cast<const PCIERegSetRequest*>(
         &_PCIERegSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(PCIERegSetRequest& a, PCIERegSetRequest& b) { a.Swap(&b); }
   inline void Swap(PCIERegSetRequest* other) {
     if (other == this) return;
@@ -2894,7 +3094,7 @@ class PCIERegGetRequest final
     return reinterpret_cast<const PCIERegGetRequest*>(
         &_PCIERegGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(PCIERegGetRequest& a, PCIERegGetRequest& b) { a.Swap(&b); }
   inline void Swap(PCIERegGetRequest* other) {
     if (other == this) return;
@@ -3097,7 +3297,7 @@ class NetCfgResponse final
     return reinterpret_cast<const NetCfgResponse*>(
         &_NetCfgResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(NetCfgResponse& a, NetCfgResponse& b) { a.Swap(&b); }
   inline void Swap(NetCfgResponse* other) {
     if (other == this) return;
@@ -3341,7 +3541,7 @@ class GetTrigSourceResponse final
     return reinterpret_cast<const GetTrigSourceResponse*>(
         &_GetTrigSourceResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 22;
+  static constexpr int kIndexInFileMessages = 23;
   friend void swap(GetTrigSourceResponse& a, GetTrigSourceResponse& b) { a.Swap(&b); }
   inline void Swap(GetTrigSourceResponse* other) {
     if (other == this) return;
@@ -3487,7 +3687,7 @@ class GetTrigSourceRequest final
     return reinterpret_cast<const GetTrigSourceRequest*>(
         &_GetTrigSourceRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 21;
+  static constexpr int kIndexInFileMessages = 22;
   friend void swap(GetTrigSourceRequest& a, GetTrigSourceRequest& b) { a.Swap(&b); }
   inline void Swap(GetTrigSourceRequest* other) {
     if (other == this) return;
@@ -3634,7 +3834,7 @@ class GetTrigParamResponse final
     return reinterpret_cast<const GetTrigParamResponse*>(
         &_GetTrigParamResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 25;
+  static constexpr int kIndexInFileMessages = 26;
   friend void swap(GetTrigParamResponse& a, GetTrigParamResponse& b) { a.Swap(&b); }
   inline void Swap(GetTrigParamResponse* other) {
     if (other == this) return;
@@ -3872,7 +4072,7 @@ class GetTrigParamRequest final
     return reinterpret_cast<const GetTrigParamRequest*>(
         &_GetTrigParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 24;
+  static constexpr int kIndexInFileMessages = 25;
   friend void swap(GetTrigParamRequest& a, GetTrigParamRequest& b) { a.Swap(&b); }
   inline void Swap(GetTrigParamRequest* other) {
     if (other == this) return;
@@ -4019,7 +4219,7 @@ class GetStreamResult final
     return reinterpret_cast<const GetStreamResult*>(
         &_GetStreamResult_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 19;
+  static constexpr int kIndexInFileMessages = 20;
   friend void swap(GetStreamResult& a, GetStreamResult& b) { a.Swap(&b); }
   inline void Swap(GetStreamResult* other) {
     if (other == this) return;
@@ -4276,7 +4476,7 @@ class GetStreamDataRequest final
     return reinterpret_cast<const GetStreamDataRequest*>(
         &_GetStreamDataRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 18;
+  static constexpr int kIndexInFileMessages = 19;
   friend void swap(GetStreamDataRequest& a, GetStreamDataRequest& b) { a.Swap(&b); }
   inline void Swap(GetStreamDataRequest* other) {
     if (other == this) return;
@@ -4503,7 +4703,7 @@ class GetRERIOFeadbackTestResponse final
     return reinterpret_cast<const GetRERIOFeadbackTestResponse*>(
         &_GetRERIOFeadbackTestResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 29;
+  static constexpr int kIndexInFileMessages = 30;
   friend void swap(GetRERIOFeadbackTestResponse& a, GetRERIOFeadbackTestResponse& b) { a.Swap(&b); }
   inline void Swap(GetRERIOFeadbackTestResponse* other) {
     if (other == this) return;
@@ -4717,7 +4917,7 @@ class GetRERIOFeadbackTestRequest final
     return reinterpret_cast<const GetRERIOFeadbackTestRequest*>(
         &_GetRERIOFeadbackTestRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 28;
+  static constexpr int kIndexInFileMessages = 29;
   friend void swap(GetRERIOFeadbackTestRequest& a, GetRERIOFeadbackTestRequest& b) { a.Swap(&b); }
   inline void Swap(GetRERIOFeadbackTestRequest* other) {
     if (other == this) return;
@@ -4863,7 +5063,7 @@ class GetNetCfgRequest final
     return reinterpret_cast<const GetNetCfgRequest*>(
         &_GetNetCfgRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(GetNetCfgRequest& a, GetNetCfgRequest& b) { a.Swap(&b); }
   inline void Swap(GetNetCfgRequest* other) {
     if (other == this) return;
@@ -5010,7 +5210,7 @@ class GetIDNResponse final
     return reinterpret_cast<const GetIDNResponse*>(
         &_GetIDNResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 1;
+  static constexpr int kIndexInFileMessages = 2;
   friend void swap(GetIDNResponse& a, GetIDNResponse& b) { a.Swap(&b); }
   inline void Swap(GetIDNResponse* other) {
     if (other == this) return;
@@ -5206,7 +5406,7 @@ class GetIDNRequest final
     return reinterpret_cast<const GetIDNRequest*>(
         &_GetIDNRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 0;
+  static constexpr int kIndexInFileMessages = 1;
   friend void swap(GetIDNRequest& a, GetIDNRequest& b) { a.Swap(&b); }
   inline void Swap(GetIDNRequest* other) {
     if (other == this) return;
@@ -5353,7 +5553,7 @@ class GetDeviceInfoResponse final
     return reinterpret_cast<const GetDeviceInfoResponse*>(
         &_GetDeviceInfoResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 3;
+  static constexpr int kIndexInFileMessages = 4;
   friend void swap(GetDeviceInfoResponse& a, GetDeviceInfoResponse& b) { a.Swap(&b); }
   inline void Swap(GetDeviceInfoResponse* other) {
     if (other == this) return;
@@ -5592,7 +5792,7 @@ class GetDeviceInfoRequest final
     return reinterpret_cast<const GetDeviceInfoRequest*>(
         &_GetDeviceInfoRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 2;
+  static constexpr int kIndexInFileMessages = 3;
   friend void swap(GetDeviceInfoRequest& a, GetDeviceInfoRequest& b) { a.Swap(&b); }
   inline void Swap(GetDeviceInfoRequest* other) {
     if (other == this) return;
@@ -5739,7 +5939,7 @@ class GPIOStatusRequest final
     return reinterpret_cast<const GPIOStatusRequest*>(
         &_GPIOStatusRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(GPIOStatusRequest& a, GPIOStatusRequest& b) { a.Swap(&b); }
   inline void Swap(GPIOStatusRequest* other) {
     if (other == this) return;
@@ -5942,7 +6142,7 @@ class DebugParamRequest final
     return reinterpret_cast<const DebugParamRequest*>(
         &_DebugParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 4;
+  static constexpr int kIndexInFileMessages = 5;
   friend void swap(DebugParamRequest& a, DebugParamRequest& b) { a.Swap(&b); }
   inline void Swap(DebugParamRequest* other) {
     if (other == this) return;
@@ -6084,6 +6284,58 @@ class DebugParamRequest final
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wstrict-aliasing"
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// SetIDNRequest
+
+// string sn = 1;
+inline void SetIDNRequest::clear_sn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.sn_.ClearToEmpty();
+}
+inline const std::string& SetIDNRequest::sn() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:silicon_based.SetIDNRequest.sn)
+  return _internal_sn();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void SetIDNRequest::set_sn(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.sn_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:silicon_based.SetIDNRequest.sn)
+}
+inline std::string* SetIDNRequest::mutable_sn() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_sn();
+  // @@protoc_insertion_point(field_mutable:silicon_based.SetIDNRequest.sn)
+  return _s;
+}
+inline const std::string& SetIDNRequest::_internal_sn() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.sn_.Get();
+}
+inline void SetIDNRequest::_internal_set_sn(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.sn_.Set(value, GetArena());
+}
+inline std::string* SetIDNRequest::_internal_mutable_sn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.sn_.Mutable( GetArena());
+}
+inline std::string* SetIDNRequest::release_sn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:silicon_based.SetIDNRequest.sn)
+  return _impl_.sn_.Release();
+}
+inline void SetIDNRequest::set_allocated_sn(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.sn_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.sn_.IsDefault()) {
+    _impl_.sn_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:silicon_based.SetIDNRequest.sn)
+}
+
 // -------------------------------------------------------------------
 
 // GetIDNRequest

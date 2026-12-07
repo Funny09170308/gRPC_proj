@@ -2,6 +2,7 @@
 #define __MAX7300_H__
 
 #include <stdint.h>
+#include "../../device_info.h"
 
 typedef enum
 {
@@ -13,9 +14,28 @@ typedef enum
     E_LED_06_CTRL = 5,
     E_LED_07_CTRL = 6,
     E_LED_08_CTRL = 7,
+#if (DEVICE_TYPE == DEV_AWG1010_08_LNQA1010)
     E_LED_A = 8,
     E_LED_B = 9,
+#elif (DEVICE_TYPE == DEV_AWG3000LN_12)
+    E_LED_09_CTRL = 8,
+    E_LED_10_CTRL = 9,
+    E_LED_11_CTRL = 10,
+    E_LED_12_CTRL = 11,
+    E_LED_13_CTRL = 12,
+    E_LED_14_CTRL = 13,
+    E_LED_15_CTRL = 14,
+    E_LED_16_CTRL = 15,
+    E_LED_A = 16,
+    E_LED_B = 17,
+#endif
 } eI2CLEDSequenct_t;
+#if (DEVICE_TYPE == DEV_AWG3000LN_12)
+#define C_LED_NUM 16 + 2
+#define C_CHIP_1_PORT_NUM 31
+#define MAX7300_SLAVE_ADDR 0x40U
+#define MAX7300_SLAVE_ADDR_1 0x41U
+#endif
 
 #define C_PORT_CONFG_START_ADDR 0x09
 

@@ -37,6 +37,13 @@ class CommonCMDService final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
+    virtual ::grpc::Status SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::silicon_based::ParamResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> AsyncSetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(AsyncSetIDNRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> PrepareAsyncSetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(PrepareAsyncSetIDNRaw(context, request, cq));
+    }
     virtual ::grpc::Status GetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::silicon_based::GetIDNResponse* response) = 0;
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetIDNResponse>> AsyncGetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetIDNResponse>>(AsyncGetIDNRaw(context, request, cq));
@@ -177,6 +184,8 @@ class CommonCMDService final {
     class async_interface {
      public:
       virtual ~async_interface() {}
+      virtual void SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void GetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest* request, ::silicon_based::GetIDNResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void GetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest* request, ::silicon_based::GetIDNResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void GetDeviceInfo(::grpc::ClientContext* context, const ::silicon_based::GetDeviceInfoRequest* request, ::silicon_based::GetDeviceInfoResponse* response, std::function<void(::grpc::Status)>) = 0;
@@ -218,6 +227,8 @@ class CommonCMDService final {
     virtual class async_interface* async() { return nullptr; }
     class async_interface* experimental_async() { return async(); }
    private:
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncSetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetIDNResponse>* AsyncGetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetIDNResponse>* PrepareAsyncGetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetDeviceInfoResponse>* AsyncGetDeviceInfoRaw(::grpc::ClientContext* context, const ::silicon_based::GetDeviceInfoRequest& request, ::grpc::CompletionQueue* cq) = 0;
@@ -262,6 +273,13 @@ class CommonCMDService final {
   class Stub final : public StubInterface {
    public:
     Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+    ::grpc::Status SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::silicon_based::ParamResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> AsyncSetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(AsyncSetIDNRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> PrepareAsyncSetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(PrepareAsyncSetIDNRaw(context, request, cq));
+    }
     ::grpc::Status GetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::silicon_based::GetIDNResponse* response) override;
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::GetIDNResponse>> AsyncGetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::GetIDNResponse>>(AsyncGetIDNRaw(context, request, cq));
@@ -402,6 +420,8 @@ class CommonCMDService final {
     class async final :
       public StubInterface::async_interface {
      public:
+      void SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
+      void SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void GetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest* request, ::silicon_based::GetIDNResponse* response, std::function<void(::grpc::Status)>) override;
       void GetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest* request, ::silicon_based::GetIDNResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void GetDeviceInfo(::grpc::ClientContext* context, const ::silicon_based::GetDeviceInfoRequest* request, ::silicon_based::GetDeviceInfoResponse* response, std::function<void(::grpc::Status)>) override;
@@ -449,6 +469,8 @@ class CommonCMDService final {
    private:
     std::shared_ptr< ::grpc::ChannelInterface> channel_;
     class async async_stub_{this};
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncSetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetIDNResponse>* AsyncGetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetIDNResponse>* PrepareAsyncGetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetDeviceInfoResponse>* AsyncGetDeviceInfoRaw(::grpc::ClientContext* context, const ::silicon_based::GetDeviceInfoRequest& request, ::grpc::CompletionQueue* cq) override;
@@ -489,6 +511,7 @@ class CommonCMDService final {
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetRERIOFeadbackTestRaw(::grpc::ClientContext* context, const ::silicon_based::SetRERIOFeadbackTestRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetRERIOFeadbackTestResponse>* AsyncGetRERIOFeadbackTestRaw(::grpc::ClientContext* context, const ::silicon_based::GetRERIOFeadbackTestRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetRERIOFeadbackTestResponse>* PrepareAsyncGetRERIOFeadbackTestRaw(::grpc::ClientContext* context, const ::silicon_based::GetRERIOFeadbackTestRequest& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_SetIDN_;
     const ::grpc::internal::RpcMethod rpcmethod_GetIDN_;
     const ::grpc::internal::RpcMethod rpcmethod_GetDeviceInfo_;
     const ::grpc::internal::RpcMethod rpcmethod_SetDebugParam_;
@@ -515,6 +538,7 @@ class CommonCMDService final {
    public:
     Service();
     virtual ~Service();
+    virtual ::grpc::Status SetIDN(::grpc::ServerContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status GetIDN(::grpc::ServerContext* context, const ::silicon_based::GetIDNRequest* request, ::silicon_based::GetIDNResponse* response);
     virtual ::grpc::Status GetDeviceInfo(::grpc::ServerContext* context, const ::silicon_based::GetDeviceInfoRequest* request, ::silicon_based::GetDeviceInfoResponse* response);
     virtual ::grpc::Status SetDebugParam(::grpc::ServerContext* context, const ::silicon_based::DebugParamRequest* request, ::silicon_based::ParamResponse* response);
@@ -536,12 +560,32 @@ class CommonCMDService final {
     virtual ::grpc::Status GetRERIOFeadbackTest(::grpc::ServerContext* context, const ::silicon_based::GetRERIOFeadbackTestRequest* request, ::silicon_based::GetRERIOFeadbackTestResponse* response);
   };
   template <class BaseClass>
+  class WithAsyncMethod_SetIDN : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_SetIDN() {
+      ::grpc::Service::MarkMethodAsync(0);
+    }
+    ~WithAsyncMethod_SetIDN() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetIDN(::grpc::ServerContext* /*context*/, const ::silicon_based::SetIDNRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetIDN(::grpc::ServerContext* context, ::silicon_based::SetIDNRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
   class WithAsyncMethod_GetIDN : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetIDN() {
-      ::grpc::Service::MarkMethodAsync(0);
+      ::grpc::Service::MarkMethodAsync(1);
     }
     ~WithAsyncMethod_GetIDN() override {
       BaseClassMustBeDerivedFromService(this);
@@ -552,7 +596,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetIDN(::grpc::ServerContext* context, ::silicon_based::GetIDNRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetIDNResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(1, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -561,7 +605,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDeviceInfo() {
-      ::grpc::Service::MarkMethodAsync(1);
+      ::grpc::Service::MarkMethodAsync(2);
     }
     ~WithAsyncMethod_GetDeviceInfo() override {
       BaseClassMustBeDerivedFromService(this);
@@ -572,7 +616,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDeviceInfo(::grpc::ServerContext* context, ::silicon_based::GetDeviceInfoRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetDeviceInfoResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(1, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(2, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -581,7 +625,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDebugParam() {
-      ::grpc::Service::MarkMethodAsync(2);
+      ::grpc::Service::MarkMethodAsync(3);
     }
     ~WithAsyncMethod_SetDebugParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -592,7 +636,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDebugParam(::grpc::ServerContext* context, ::silicon_based::DebugParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(2, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(3, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -601,7 +645,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetGPIOStatus() {
-      ::grpc::Service::MarkMethodAsync(3);
+      ::grpc::Service::MarkMethodAsync(4);
     }
     ~WithAsyncMethod_SetGPIOStatus() override {
       BaseClassMustBeDerivedFromService(this);
@@ -612,7 +656,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetGPIOStatus(::grpc::ServerContext* context, ::silicon_based::GPIOStatusRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(3, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -621,7 +665,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetNetCfgAddr() {
-      ::grpc::Service::MarkMethodAsync(4);
+      ::grpc::Service::MarkMethodAsync(5);
     }
     ~WithAsyncMethod_SetNetCfgAddr() override {
       BaseClassMustBeDerivedFromService(this);
@@ -632,7 +676,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetNetCfgAddr(::grpc::ServerContext* context, ::silicon_based::SetNetCfgRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -641,7 +685,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetNetCfgAddr() {
-      ::grpc::Service::MarkMethodAsync(5);
+      ::grpc::Service::MarkMethodAsync(6);
     }
     ~WithAsyncMethod_GetNetCfgAddr() override {
       BaseClassMustBeDerivedFromService(this);
@@ -652,7 +696,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetNetCfgAddr(::grpc::ServerContext* context, ::silicon_based::GetNetCfgRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::NetCfgResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -661,7 +705,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetRegValue() {
-      ::grpc::Service::MarkMethodAsync(6);
+      ::grpc::Service::MarkMethodAsync(7);
     }
     ~WithAsyncMethod_SetRegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -672,7 +716,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetRegValue(::grpc::ServerContext* context, ::silicon_based::RegSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -681,7 +725,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetRegValue() {
-      ::grpc::Service::MarkMethodAsync(7);
+      ::grpc::Service::MarkMethodAsync(8);
     }
     ~WithAsyncMethod_GetRegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -692,7 +736,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetRegValue(::grpc::ServerContext* context, ::silicon_based::RegGetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::RegValueResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -701,7 +745,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetPCIERegValue() {
-      ::grpc::Service::MarkMethodAsync(8);
+      ::grpc::Service::MarkMethodAsync(9);
     }
     ~WithAsyncMethod_SetPCIERegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -712,7 +756,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetPCIERegValue(::grpc::ServerContext* context, ::silicon_based::PCIERegSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -721,7 +765,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetPCIERegValue() {
-      ::grpc::Service::MarkMethodAsync(9);
+      ::grpc::Service::MarkMethodAsync(10);
     }
     ~WithAsyncMethod_GetPCIERegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -732,7 +776,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetPCIERegValue(::grpc::ServerContext* context, ::silicon_based::PCIERegGetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::PCIERegValueResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -741,7 +785,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_StreamDataSet() {
-      ::grpc::Service::MarkMethodAsync(10);
+      ::grpc::Service::MarkMethodAsync(11);
     }
     ~WithAsyncMethod_StreamDataSet() override {
       BaseClassMustBeDerivedFromService(this);
@@ -752,7 +796,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStreamDataSet(::grpc::ServerContext* context, ::grpc::ServerAsyncReader< ::silicon_based::SetStreamResult, ::silicon_based::SetStreamDataRequest>* reader, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncClientStreaming(10, context, reader, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncClientStreaming(11, context, reader, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -761,7 +805,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_StreamDataGet() {
-      ::grpc::Service::MarkMethodAsync(11);
+      ::grpc::Service::MarkMethodAsync(12);
     }
     ~WithAsyncMethod_StreamDataGet() override {
       BaseClassMustBeDerivedFromService(this);
@@ -772,7 +816,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStreamDataGet(::grpc::ServerContext* context, ::silicon_based::GetStreamDataRequest* request, ::grpc::ServerAsyncWriter< ::silicon_based::GetStreamResult>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(11, context, request, writer, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncServerStreaming(12, context, request, writer, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -781,7 +825,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDevTrigSource() {
-      ::grpc::Service::MarkMethodAsync(12);
+      ::grpc::Service::MarkMethodAsync(13);
     }
     ~WithAsyncMethod_SetDevTrigSource() override {
       BaseClassMustBeDerivedFromService(this);
@@ -792,7 +836,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDevTrigSource(::grpc::ServerContext* context, ::silicon_based::SetTrigSourceRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -801,7 +845,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDevTrigSource() {
-      ::grpc::Service::MarkMethodAsync(13);
+      ::grpc::Service::MarkMethodAsync(14);
     }
     ~WithAsyncMethod_GetDevTrigSource() override {
       BaseClassMustBeDerivedFromService(this);
@@ -812,7 +856,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDevTrigSource(::grpc::ServerContext* context, ::silicon_based::GetTrigSourceRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetTrigSourceResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -821,7 +865,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDevTrigParam() {
-      ::grpc::Service::MarkMethodAsync(14);
+      ::grpc::Service::MarkMethodAsync(15);
     }
     ~WithAsyncMethod_SetDevTrigParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -832,7 +876,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDevTrigParam(::grpc::ServerContext* context, ::silicon_based::SetTrigParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -841,7 +885,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDevTrigParam() {
-      ::grpc::Service::MarkMethodAsync(15);
+      ::grpc::Service::MarkMethodAsync(16);
     }
     ~WithAsyncMethod_GetDevTrigParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -852,7 +896,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDevTrigParam(::grpc::ServerContext* context, ::silicon_based::GetTrigParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetTrigParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -861,7 +905,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetTrigStart() {
-      ::grpc::Service::MarkMethodAsync(16);
+      ::grpc::Service::MarkMethodAsync(17);
     }
     ~WithAsyncMethod_SetTrigStart() override {
       BaseClassMustBeDerivedFromService(this);
@@ -872,7 +916,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetTrigStart(::grpc::ServerContext* context, ::silicon_based::SetTrigStartRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -881,7 +925,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodAsync(17);
+      ::grpc::Service::MarkMethodAsync(18);
     }
     ~WithAsyncMethod_SetRERIOFeadbackTest() override {
       BaseClassMustBeDerivedFromService(this);
@@ -892,7 +936,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetRERIOFeadbackTest(::grpc::ServerContext* context, ::silicon_based::SetRERIOFeadbackTestRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -901,7 +945,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodAsync(18);
+      ::grpc::Service::MarkMethodAsync(19);
     }
     ~WithAsyncMethod_GetRERIOFeadbackTest() override {
       BaseClassMustBeDerivedFromService(this);
@@ -912,23 +956,50 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetRERIOFeadbackTest(::grpc::ServerContext* context, ::silicon_based::GetRERIOFeadbackTestRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetRERIOFeadbackTestResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
-  typedef WithAsyncMethod_GetIDN<WithAsyncMethod_GetDeviceInfo<WithAsyncMethod_SetDebugParam<WithAsyncMethod_SetGPIOStatus<WithAsyncMethod_SetNetCfgAddr<WithAsyncMethod_GetNetCfgAddr<WithAsyncMethod_SetRegValue<WithAsyncMethod_GetRegValue<WithAsyncMethod_SetPCIERegValue<WithAsyncMethod_GetPCIERegValue<WithAsyncMethod_StreamDataSet<WithAsyncMethod_StreamDataGet<WithAsyncMethod_SetDevTrigSource<WithAsyncMethod_GetDevTrigSource<WithAsyncMethod_SetDevTrigParam<WithAsyncMethod_GetDevTrigParam<WithAsyncMethod_SetTrigStart<WithAsyncMethod_SetRERIOFeadbackTest<WithAsyncMethod_GetRERIOFeadbackTest<Service > > > > > > > > > > > > > > > > > > > AsyncService;
+  typedef WithAsyncMethod_SetIDN<WithAsyncMethod_GetIDN<WithAsyncMethod_GetDeviceInfo<WithAsyncMethod_SetDebugParam<WithAsyncMethod_SetGPIOStatus<WithAsyncMethod_SetNetCfgAddr<WithAsyncMethod_GetNetCfgAddr<WithAsyncMethod_SetRegValue<WithAsyncMethod_GetRegValue<WithAsyncMethod_SetPCIERegValue<WithAsyncMethod_GetPCIERegValue<WithAsyncMethod_StreamDataSet<WithAsyncMethod_StreamDataGet<WithAsyncMethod_SetDevTrigSource<WithAsyncMethod_GetDevTrigSource<WithAsyncMethod_SetDevTrigParam<WithAsyncMethod_GetDevTrigParam<WithAsyncMethod_SetTrigStart<WithAsyncMethod_SetRERIOFeadbackTest<WithAsyncMethod_GetRERIOFeadbackTest<Service > > > > > > > > > > > > > > > > > > > > AsyncService;
+  template <class BaseClass>
+  class WithCallbackMethod_SetIDN : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_SetIDN() {
+      ::grpc::Service::MarkMethodCallback(0,
+          new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetIDNRequest, ::silicon_based::ParamResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response) { return this->SetIDN(context, request, response); }));}
+    void SetMessageAllocatorFor_SetIDN(
+        ::grpc::MessageAllocator< ::silicon_based::SetIDNRequest, ::silicon_based::ParamResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(0);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetIDNRequest, ::silicon_based::ParamResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_SetIDN() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetIDN(::grpc::ServerContext* /*context*/, const ::silicon_based::SetIDNRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetIDN(
+      ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::SetIDNRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/)  { return nullptr; }
+  };
   template <class BaseClass>
   class WithCallbackMethod_GetIDN : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetIDN() {
-      ::grpc::Service::MarkMethodCallback(0,
+      ::grpc::Service::MarkMethodCallback(1,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetIDNRequest, ::silicon_based::GetIDNResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetIDNRequest* request, ::silicon_based::GetIDNResponse* response) { return this->GetIDN(context, request, response); }));}
     void SetMessageAllocatorFor_GetIDN(
         ::grpc::MessageAllocator< ::silicon_based::GetIDNRequest, ::silicon_based::GetIDNResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(0);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(1);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetIDNRequest, ::silicon_based::GetIDNResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -949,13 +1020,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDeviceInfo() {
-      ::grpc::Service::MarkMethodCallback(1,
+      ::grpc::Service::MarkMethodCallback(2,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDeviceInfoRequest, ::silicon_based::GetDeviceInfoResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetDeviceInfoRequest* request, ::silicon_based::GetDeviceInfoResponse* response) { return this->GetDeviceInfo(context, request, response); }));}
     void SetMessageAllocatorFor_GetDeviceInfo(
         ::grpc::MessageAllocator< ::silicon_based::GetDeviceInfoRequest, ::silicon_based::GetDeviceInfoResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(1);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(2);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDeviceInfoRequest, ::silicon_based::GetDeviceInfoResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -976,13 +1047,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDebugParam() {
-      ::grpc::Service::MarkMethodCallback(2,
+      ::grpc::Service::MarkMethodCallback(3,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::DebugParamRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::DebugParamRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDebugParam(context, request, response); }));}
     void SetMessageAllocatorFor_SetDebugParam(
         ::grpc::MessageAllocator< ::silicon_based::DebugParamRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(2);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(3);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::DebugParamRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1003,13 +1074,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetGPIOStatus() {
-      ::grpc::Service::MarkMethodCallback(3,
+      ::grpc::Service::MarkMethodCallback(4,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GPIOStatusRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GPIOStatusRequest* request, ::silicon_based::ParamResponse* response) { return this->SetGPIOStatus(context, request, response); }));}
     void SetMessageAllocatorFor_SetGPIOStatus(
         ::grpc::MessageAllocator< ::silicon_based::GPIOStatusRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(3);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(4);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GPIOStatusRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1030,13 +1101,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetNetCfgAddr() {
-      ::grpc::Service::MarkMethodCallback(4,
+      ::grpc::Service::MarkMethodCallback(5,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetNetCfgRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetNetCfgRequest* request, ::silicon_based::ParamResponse* response) { return this->SetNetCfgAddr(context, request, response); }));}
     void SetMessageAllocatorFor_SetNetCfgAddr(
         ::grpc::MessageAllocator< ::silicon_based::SetNetCfgRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(4);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(5);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetNetCfgRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1057,13 +1128,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetNetCfgAddr() {
-      ::grpc::Service::MarkMethodCallback(5,
+      ::grpc::Service::MarkMethodCallback(6,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetNetCfgRequest, ::silicon_based::NetCfgResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetNetCfgRequest* request, ::silicon_based::NetCfgResponse* response) { return this->GetNetCfgAddr(context, request, response); }));}
     void SetMessageAllocatorFor_GetNetCfgAddr(
         ::grpc::MessageAllocator< ::silicon_based::GetNetCfgRequest, ::silicon_based::NetCfgResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(5);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(6);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetNetCfgRequest, ::silicon_based::NetCfgResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1084,13 +1155,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetRegValue() {
-      ::grpc::Service::MarkMethodCallback(6,
+      ::grpc::Service::MarkMethodCallback(7,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::RegSetRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::RegSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetRegValue(context, request, response); }));}
     void SetMessageAllocatorFor_SetRegValue(
         ::grpc::MessageAllocator< ::silicon_based::RegSetRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(6);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(7);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::RegSetRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1111,13 +1182,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetRegValue() {
-      ::grpc::Service::MarkMethodCallback(7,
+      ::grpc::Service::MarkMethodCallback(8,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::RegGetRequest, ::silicon_based::RegValueResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::RegGetRequest* request, ::silicon_based::RegValueResponse* response) { return this->GetRegValue(context, request, response); }));}
     void SetMessageAllocatorFor_GetRegValue(
         ::grpc::MessageAllocator< ::silicon_based::RegGetRequest, ::silicon_based::RegValueResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(7);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(8);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::RegGetRequest, ::silicon_based::RegValueResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1138,13 +1209,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetPCIERegValue() {
-      ::grpc::Service::MarkMethodCallback(8,
+      ::grpc::Service::MarkMethodCallback(9,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::PCIERegSetRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::PCIERegSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetPCIERegValue(context, request, response); }));}
     void SetMessageAllocatorFor_SetPCIERegValue(
         ::grpc::MessageAllocator< ::silicon_based::PCIERegSetRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(8);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(9);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::PCIERegSetRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1165,13 +1236,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetPCIERegValue() {
-      ::grpc::Service::MarkMethodCallback(9,
+      ::grpc::Service::MarkMethodCallback(10,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::PCIERegGetRequest, ::silicon_based::PCIERegValueResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::PCIERegGetRequest* request, ::silicon_based::PCIERegValueResponse* response) { return this->GetPCIERegValue(context, request, response); }));}
     void SetMessageAllocatorFor_GetPCIERegValue(
         ::grpc::MessageAllocator< ::silicon_based::PCIERegGetRequest, ::silicon_based::PCIERegValueResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(9);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(10);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::PCIERegGetRequest, ::silicon_based::PCIERegValueResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1192,7 +1263,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_StreamDataSet() {
-      ::grpc::Service::MarkMethodCallback(10,
+      ::grpc::Service::MarkMethodCallback(11,
           new ::grpc::internal::CallbackClientStreamingHandler< ::silicon_based::SetStreamDataRequest, ::silicon_based::SetStreamResult>(
             [this](
                    ::grpc::CallbackServerContext* context, ::silicon_based::SetStreamResult* response) { return this->StreamDataSet(context, response); }));
@@ -1214,7 +1285,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_StreamDataGet() {
-      ::grpc::Service::MarkMethodCallback(11,
+      ::grpc::Service::MarkMethodCallback(12,
           new ::grpc::internal::CallbackServerStreamingHandler< ::silicon_based::GetStreamDataRequest, ::silicon_based::GetStreamResult>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetStreamDataRequest* request) { return this->StreamDataGet(context, request); }));
@@ -1236,13 +1307,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDevTrigSource() {
-      ::grpc::Service::MarkMethodCallback(12,
+      ::grpc::Service::MarkMethodCallback(13,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetTrigSourceRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetTrigSourceRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDevTrigSource(context, request, response); }));}
     void SetMessageAllocatorFor_SetDevTrigSource(
         ::grpc::MessageAllocator< ::silicon_based::SetTrigSourceRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(12);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(13);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetTrigSourceRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1263,13 +1334,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDevTrigSource() {
-      ::grpc::Service::MarkMethodCallback(13,
+      ::grpc::Service::MarkMethodCallback(14,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetTrigSourceRequest, ::silicon_based::GetTrigSourceResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetTrigSourceRequest* request, ::silicon_based::GetTrigSourceResponse* response) { return this->GetDevTrigSource(context, request, response); }));}
     void SetMessageAllocatorFor_GetDevTrigSource(
         ::grpc::MessageAllocator< ::silicon_based::GetTrigSourceRequest, ::silicon_based::GetTrigSourceResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(13);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(14);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetTrigSourceRequest, ::silicon_based::GetTrigSourceResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1290,13 +1361,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDevTrigParam() {
-      ::grpc::Service::MarkMethodCallback(14,
+      ::grpc::Service::MarkMethodCallback(15,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetTrigParamRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetTrigParamRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDevTrigParam(context, request, response); }));}
     void SetMessageAllocatorFor_SetDevTrigParam(
         ::grpc::MessageAllocator< ::silicon_based::SetTrigParamRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(14);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(15);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetTrigParamRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1317,13 +1388,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDevTrigParam() {
-      ::grpc::Service::MarkMethodCallback(15,
+      ::grpc::Service::MarkMethodCallback(16,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetTrigParamRequest, ::silicon_based::GetTrigParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetTrigParamRequest* request, ::silicon_based::GetTrigParamResponse* response) { return this->GetDevTrigParam(context, request, response); }));}
     void SetMessageAllocatorFor_GetDevTrigParam(
         ::grpc::MessageAllocator< ::silicon_based::GetTrigParamRequest, ::silicon_based::GetTrigParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(15);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(16);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetTrigParamRequest, ::silicon_based::GetTrigParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1344,13 +1415,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetTrigStart() {
-      ::grpc::Service::MarkMethodCallback(16,
+      ::grpc::Service::MarkMethodCallback(17,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetTrigStartRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetTrigStartRequest* request, ::silicon_based::ParamResponse* response) { return this->SetTrigStart(context, request, response); }));}
     void SetMessageAllocatorFor_SetTrigStart(
         ::grpc::MessageAllocator< ::silicon_based::SetTrigStartRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(16);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(17);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetTrigStartRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1371,13 +1442,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodCallback(17,
+      ::grpc::Service::MarkMethodCallback(18,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetRERIOFeadbackTestRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetRERIOFeadbackTestRequest* request, ::silicon_based::ParamResponse* response) { return this->SetRERIOFeadbackTest(context, request, response); }));}
     void SetMessageAllocatorFor_SetRERIOFeadbackTest(
         ::grpc::MessageAllocator< ::silicon_based::SetRERIOFeadbackTestRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(17);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(18);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetRERIOFeadbackTestRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1398,13 +1469,13 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodCallback(18,
+      ::grpc::Service::MarkMethodCallback(19,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetRERIOFeadbackTestRequest, ::silicon_based::GetRERIOFeadbackTestResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetRERIOFeadbackTestRequest* request, ::silicon_based::GetRERIOFeadbackTestResponse* response) { return this->GetRERIOFeadbackTest(context, request, response); }));}
     void SetMessageAllocatorFor_GetRERIOFeadbackTest(
         ::grpc::MessageAllocator< ::silicon_based::GetRERIOFeadbackTestRequest, ::silicon_based::GetRERIOFeadbackTestResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(18);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(19);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetRERIOFeadbackTestRequest, ::silicon_based::GetRERIOFeadbackTestResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1419,15 +1490,32 @@ class CommonCMDService final {
     virtual ::grpc::ServerUnaryReactor* GetRERIOFeadbackTest(
       ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::GetRERIOFeadbackTestRequest* /*request*/, ::silicon_based::GetRERIOFeadbackTestResponse* /*response*/)  { return nullptr; }
   };
-  typedef WithCallbackMethod_GetIDN<WithCallbackMethod_GetDeviceInfo<WithCallbackMethod_SetDebugParam<WithCallbackMethod_SetGPIOStatus<WithCallbackMethod_SetNetCfgAddr<WithCallbackMethod_GetNetCfgAddr<WithCallbackMethod_SetRegValue<WithCallbackMethod_GetRegValue<WithCallbackMethod_SetPCIERegValue<WithCallbackMethod_GetPCIERegValue<WithCallbackMethod_StreamDataSet<WithCallbackMethod_StreamDataGet<WithCallbackMethod_SetDevTrigSource<WithCallbackMethod_GetDevTrigSource<WithCallbackMethod_SetDevTrigParam<WithCallbackMethod_GetDevTrigParam<WithCallbackMethod_SetTrigStart<WithCallbackMethod_SetRERIOFeadbackTest<WithCallbackMethod_GetRERIOFeadbackTest<Service > > > > > > > > > > > > > > > > > > > CallbackService;
+  typedef WithCallbackMethod_SetIDN<WithCallbackMethod_GetIDN<WithCallbackMethod_GetDeviceInfo<WithCallbackMethod_SetDebugParam<WithCallbackMethod_SetGPIOStatus<WithCallbackMethod_SetNetCfgAddr<WithCallbackMethod_GetNetCfgAddr<WithCallbackMethod_SetRegValue<WithCallbackMethod_GetRegValue<WithCallbackMethod_SetPCIERegValue<WithCallbackMethod_GetPCIERegValue<WithCallbackMethod_StreamDataSet<WithCallbackMethod_StreamDataGet<WithCallbackMethod_SetDevTrigSource<WithCallbackMethod_GetDevTrigSource<WithCallbackMethod_SetDevTrigParam<WithCallbackMethod_GetDevTrigParam<WithCallbackMethod_SetTrigStart<WithCallbackMethod_SetRERIOFeadbackTest<WithCallbackMethod_GetRERIOFeadbackTest<Service > > > > > > > > > > > > > > > > > > > > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
+  template <class BaseClass>
+  class WithGenericMethod_SetIDN : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_SetIDN() {
+      ::grpc::Service::MarkMethodGeneric(0);
+    }
+    ~WithGenericMethod_SetIDN() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetIDN(::grpc::ServerContext* /*context*/, const ::silicon_based::SetIDNRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
   template <class BaseClass>
   class WithGenericMethod_GetIDN : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetIDN() {
-      ::grpc::Service::MarkMethodGeneric(0);
+      ::grpc::Service::MarkMethodGeneric(1);
     }
     ~WithGenericMethod_GetIDN() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1444,7 +1532,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDeviceInfo() {
-      ::grpc::Service::MarkMethodGeneric(1);
+      ::grpc::Service::MarkMethodGeneric(2);
     }
     ~WithGenericMethod_GetDeviceInfo() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1461,7 +1549,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDebugParam() {
-      ::grpc::Service::MarkMethodGeneric(2);
+      ::grpc::Service::MarkMethodGeneric(3);
     }
     ~WithGenericMethod_SetDebugParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1478,7 +1566,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetGPIOStatus() {
-      ::grpc::Service::MarkMethodGeneric(3);
+      ::grpc::Service::MarkMethodGeneric(4);
     }
     ~WithGenericMethod_SetGPIOStatus() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1495,7 +1583,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetNetCfgAddr() {
-      ::grpc::Service::MarkMethodGeneric(4);
+      ::grpc::Service::MarkMethodGeneric(5);
     }
     ~WithGenericMethod_SetNetCfgAddr() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1512,7 +1600,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetNetCfgAddr() {
-      ::grpc::Service::MarkMethodGeneric(5);
+      ::grpc::Service::MarkMethodGeneric(6);
     }
     ~WithGenericMethod_GetNetCfgAddr() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1529,7 +1617,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetRegValue() {
-      ::grpc::Service::MarkMethodGeneric(6);
+      ::grpc::Service::MarkMethodGeneric(7);
     }
     ~WithGenericMethod_SetRegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1546,7 +1634,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetRegValue() {
-      ::grpc::Service::MarkMethodGeneric(7);
+      ::grpc::Service::MarkMethodGeneric(8);
     }
     ~WithGenericMethod_GetRegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1563,7 +1651,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetPCIERegValue() {
-      ::grpc::Service::MarkMethodGeneric(8);
+      ::grpc::Service::MarkMethodGeneric(9);
     }
     ~WithGenericMethod_SetPCIERegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1580,7 +1668,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetPCIERegValue() {
-      ::grpc::Service::MarkMethodGeneric(9);
+      ::grpc::Service::MarkMethodGeneric(10);
     }
     ~WithGenericMethod_GetPCIERegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1597,7 +1685,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_StreamDataSet() {
-      ::grpc::Service::MarkMethodGeneric(10);
+      ::grpc::Service::MarkMethodGeneric(11);
     }
     ~WithGenericMethod_StreamDataSet() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1614,7 +1702,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_StreamDataGet() {
-      ::grpc::Service::MarkMethodGeneric(11);
+      ::grpc::Service::MarkMethodGeneric(12);
     }
     ~WithGenericMethod_StreamDataGet() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1631,7 +1719,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDevTrigSource() {
-      ::grpc::Service::MarkMethodGeneric(12);
+      ::grpc::Service::MarkMethodGeneric(13);
     }
     ~WithGenericMethod_SetDevTrigSource() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1648,7 +1736,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDevTrigSource() {
-      ::grpc::Service::MarkMethodGeneric(13);
+      ::grpc::Service::MarkMethodGeneric(14);
     }
     ~WithGenericMethod_GetDevTrigSource() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1665,7 +1753,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDevTrigParam() {
-      ::grpc::Service::MarkMethodGeneric(14);
+      ::grpc::Service::MarkMethodGeneric(15);
     }
     ~WithGenericMethod_SetDevTrigParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1682,7 +1770,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDevTrigParam() {
-      ::grpc::Service::MarkMethodGeneric(15);
+      ::grpc::Service::MarkMethodGeneric(16);
     }
     ~WithGenericMethod_GetDevTrigParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1699,7 +1787,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetTrigStart() {
-      ::grpc::Service::MarkMethodGeneric(16);
+      ::grpc::Service::MarkMethodGeneric(17);
     }
     ~WithGenericMethod_SetTrigStart() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1716,7 +1804,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodGeneric(17);
+      ::grpc::Service::MarkMethodGeneric(18);
     }
     ~WithGenericMethod_SetRERIOFeadbackTest() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1733,7 +1821,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodGeneric(18);
+      ::grpc::Service::MarkMethodGeneric(19);
     }
     ~WithGenericMethod_GetRERIOFeadbackTest() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1745,12 +1833,32 @@ class CommonCMDService final {
     }
   };
   template <class BaseClass>
+  class WithRawMethod_SetIDN : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_SetIDN() {
+      ::grpc::Service::MarkMethodRaw(0);
+    }
+    ~WithRawMethod_SetIDN() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetIDN(::grpc::ServerContext* /*context*/, const ::silicon_based::SetIDNRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetIDN(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
   class WithRawMethod_GetIDN : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetIDN() {
-      ::grpc::Service::MarkMethodRaw(0);
+      ::grpc::Service::MarkMethodRaw(1);
     }
     ~WithRawMethod_GetIDN() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1761,7 +1869,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetIDN(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(1, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1770,7 +1878,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDeviceInfo() {
-      ::grpc::Service::MarkMethodRaw(1);
+      ::grpc::Service::MarkMethodRaw(2);
     }
     ~WithRawMethod_GetDeviceInfo() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1781,7 +1889,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDeviceInfo(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(1, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(2, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1790,7 +1898,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDebugParam() {
-      ::grpc::Service::MarkMethodRaw(2);
+      ::grpc::Service::MarkMethodRaw(3);
     }
     ~WithRawMethod_SetDebugParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1801,7 +1909,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDebugParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(2, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(3, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1810,7 +1918,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetGPIOStatus() {
-      ::grpc::Service::MarkMethodRaw(3);
+      ::grpc::Service::MarkMethodRaw(4);
     }
     ~WithRawMethod_SetGPIOStatus() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1821,7 +1929,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetGPIOStatus(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(3, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1830,7 +1938,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetNetCfgAddr() {
-      ::grpc::Service::MarkMethodRaw(4);
+      ::grpc::Service::MarkMethodRaw(5);
     }
     ~WithRawMethod_SetNetCfgAddr() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1841,7 +1949,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetNetCfgAddr(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1850,7 +1958,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetNetCfgAddr() {
-      ::grpc::Service::MarkMethodRaw(5);
+      ::grpc::Service::MarkMethodRaw(6);
     }
     ~WithRawMethod_GetNetCfgAddr() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1861,7 +1969,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetNetCfgAddr(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1870,7 +1978,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetRegValue() {
-      ::grpc::Service::MarkMethodRaw(6);
+      ::grpc::Service::MarkMethodRaw(7);
     }
     ~WithRawMethod_SetRegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1881,7 +1989,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetRegValue(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1890,7 +1998,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetRegValue() {
-      ::grpc::Service::MarkMethodRaw(7);
+      ::grpc::Service::MarkMethodRaw(8);
     }
     ~WithRawMethod_GetRegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1901,7 +2009,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetRegValue(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1910,7 +2018,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetPCIERegValue() {
-      ::grpc::Service::MarkMethodRaw(8);
+      ::grpc::Service::MarkMethodRaw(9);
     }
     ~WithRawMethod_SetPCIERegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1921,7 +2029,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetPCIERegValue(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1930,7 +2038,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetPCIERegValue() {
-      ::grpc::Service::MarkMethodRaw(9);
+      ::grpc::Service::MarkMethodRaw(10);
     }
     ~WithRawMethod_GetPCIERegValue() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1941,7 +2049,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetPCIERegValue(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1950,7 +2058,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_StreamDataSet() {
-      ::grpc::Service::MarkMethodRaw(10);
+      ::grpc::Service::MarkMethodRaw(11);
     }
     ~WithRawMethod_StreamDataSet() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1961,7 +2069,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStreamDataSet(::grpc::ServerContext* context, ::grpc::ServerAsyncReader< ::grpc::ByteBuffer, ::grpc::ByteBuffer>* reader, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncClientStreaming(10, context, reader, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncClientStreaming(11, context, reader, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1970,7 +2078,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_StreamDataGet() {
-      ::grpc::Service::MarkMethodRaw(11);
+      ::grpc::Service::MarkMethodRaw(12);
     }
     ~WithRawMethod_StreamDataGet() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1981,7 +2089,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStreamDataGet(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(11, context, request, writer, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncServerStreaming(12, context, request, writer, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1990,7 +2098,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDevTrigSource() {
-      ::grpc::Service::MarkMethodRaw(12);
+      ::grpc::Service::MarkMethodRaw(13);
     }
     ~WithRawMethod_SetDevTrigSource() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2001,7 +2109,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDevTrigSource(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2010,7 +2118,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDevTrigSource() {
-      ::grpc::Service::MarkMethodRaw(13);
+      ::grpc::Service::MarkMethodRaw(14);
     }
     ~WithRawMethod_GetDevTrigSource() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2021,7 +2129,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDevTrigSource(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2030,7 +2138,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDevTrigParam() {
-      ::grpc::Service::MarkMethodRaw(14);
+      ::grpc::Service::MarkMethodRaw(15);
     }
     ~WithRawMethod_SetDevTrigParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2041,7 +2149,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDevTrigParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2050,7 +2158,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDevTrigParam() {
-      ::grpc::Service::MarkMethodRaw(15);
+      ::grpc::Service::MarkMethodRaw(16);
     }
     ~WithRawMethod_GetDevTrigParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2061,7 +2169,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDevTrigParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2070,7 +2178,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetTrigStart() {
-      ::grpc::Service::MarkMethodRaw(16);
+      ::grpc::Service::MarkMethodRaw(17);
     }
     ~WithRawMethod_SetTrigStart() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2081,7 +2189,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetTrigStart(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2090,7 +2198,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodRaw(17);
+      ::grpc::Service::MarkMethodRaw(18);
     }
     ~WithRawMethod_SetRERIOFeadbackTest() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2101,7 +2209,7 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetRERIOFeadbackTest(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2110,7 +2218,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodRaw(18);
+      ::grpc::Service::MarkMethodRaw(19);
     }
     ~WithRawMethod_GetRERIOFeadbackTest() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2121,8 +2229,30 @@ class CommonCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetRERIOFeadbackTest(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
     }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_SetIDN : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_SetIDN() {
+      ::grpc::Service::MarkMethodRawCallback(0,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetIDN(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_SetIDN() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetIDN(::grpc::ServerContext* /*context*/, const ::silicon_based::SetIDNRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetIDN(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
   class WithRawCallbackMethod_GetIDN : public BaseClass {
@@ -2130,7 +2260,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetIDN() {
-      ::grpc::Service::MarkMethodRawCallback(0,
+      ::grpc::Service::MarkMethodRawCallback(1,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetIDN(context, request, response); }));
@@ -2152,7 +2282,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDeviceInfo() {
-      ::grpc::Service::MarkMethodRawCallback(1,
+      ::grpc::Service::MarkMethodRawCallback(2,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDeviceInfo(context, request, response); }));
@@ -2174,7 +2304,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDebugParam() {
-      ::grpc::Service::MarkMethodRawCallback(2,
+      ::grpc::Service::MarkMethodRawCallback(3,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDebugParam(context, request, response); }));
@@ -2196,7 +2326,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetGPIOStatus() {
-      ::grpc::Service::MarkMethodRawCallback(3,
+      ::grpc::Service::MarkMethodRawCallback(4,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetGPIOStatus(context, request, response); }));
@@ -2218,7 +2348,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetNetCfgAddr() {
-      ::grpc::Service::MarkMethodRawCallback(4,
+      ::grpc::Service::MarkMethodRawCallback(5,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetNetCfgAddr(context, request, response); }));
@@ -2240,7 +2370,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetNetCfgAddr() {
-      ::grpc::Service::MarkMethodRawCallback(5,
+      ::grpc::Service::MarkMethodRawCallback(6,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetNetCfgAddr(context, request, response); }));
@@ -2262,7 +2392,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetRegValue() {
-      ::grpc::Service::MarkMethodRawCallback(6,
+      ::grpc::Service::MarkMethodRawCallback(7,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetRegValue(context, request, response); }));
@@ -2284,7 +2414,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetRegValue() {
-      ::grpc::Service::MarkMethodRawCallback(7,
+      ::grpc::Service::MarkMethodRawCallback(8,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetRegValue(context, request, response); }));
@@ -2306,7 +2436,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetPCIERegValue() {
-      ::grpc::Service::MarkMethodRawCallback(8,
+      ::grpc::Service::MarkMethodRawCallback(9,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetPCIERegValue(context, request, response); }));
@@ -2328,7 +2458,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetPCIERegValue() {
-      ::grpc::Service::MarkMethodRawCallback(9,
+      ::grpc::Service::MarkMethodRawCallback(10,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetPCIERegValue(context, request, response); }));
@@ -2350,7 +2480,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_StreamDataSet() {
-      ::grpc::Service::MarkMethodRawCallback(10,
+      ::grpc::Service::MarkMethodRawCallback(11,
           new ::grpc::internal::CallbackClientStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, ::grpc::ByteBuffer* response) { return this->StreamDataSet(context, response); }));
@@ -2372,7 +2502,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_StreamDataGet() {
-      ::grpc::Service::MarkMethodRawCallback(11,
+      ::grpc::Service::MarkMethodRawCallback(12,
           new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->StreamDataGet(context, request); }));
@@ -2394,7 +2524,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDevTrigSource() {
-      ::grpc::Service::MarkMethodRawCallback(12,
+      ::grpc::Service::MarkMethodRawCallback(13,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDevTrigSource(context, request, response); }));
@@ -2416,7 +2546,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDevTrigSource() {
-      ::grpc::Service::MarkMethodRawCallback(13,
+      ::grpc::Service::MarkMethodRawCallback(14,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDevTrigSource(context, request, response); }));
@@ -2438,7 +2568,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDevTrigParam() {
-      ::grpc::Service::MarkMethodRawCallback(14,
+      ::grpc::Service::MarkMethodRawCallback(15,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDevTrigParam(context, request, response); }));
@@ -2460,7 +2590,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDevTrigParam() {
-      ::grpc::Service::MarkMethodRawCallback(15,
+      ::grpc::Service::MarkMethodRawCallback(16,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDevTrigParam(context, request, response); }));
@@ -2482,7 +2612,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetTrigStart() {
-      ::grpc::Service::MarkMethodRawCallback(16,
+      ::grpc::Service::MarkMethodRawCallback(17,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetTrigStart(context, request, response); }));
@@ -2504,7 +2634,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodRawCallback(17,
+      ::grpc::Service::MarkMethodRawCallback(18,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetRERIOFeadbackTest(context, request, response); }));
@@ -2526,7 +2656,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodRawCallback(18,
+      ::grpc::Service::MarkMethodRawCallback(19,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetRERIOFeadbackTest(context, request, response); }));
@@ -2543,12 +2673,39 @@ class CommonCMDService final {
       ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithStreamedUnaryMethod_SetIDN : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_SetIDN() {
+      ::grpc::Service::MarkMethodStreamed(0,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::silicon_based::SetIDNRequest, ::silicon_based::ParamResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::silicon_based::SetIDNRequest, ::silicon_based::ParamResponse>* streamer) {
+                       return this->StreamedSetIDN(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_SetIDN() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status SetIDN(::grpc::ServerContext* /*context*/, const ::silicon_based::SetIDNRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedSetIDN(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::SetIDNRequest,::silicon_based::ParamResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
   class WithStreamedUnaryMethod_GetIDN : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetIDN() {
-      ::grpc::Service::MarkMethodStreamed(0,
+      ::grpc::Service::MarkMethodStreamed(1,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetIDNRequest, ::silicon_based::GetIDNResponse>(
             [this](::grpc::ServerContext* context,
@@ -2575,7 +2732,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDeviceInfo() {
-      ::grpc::Service::MarkMethodStreamed(1,
+      ::grpc::Service::MarkMethodStreamed(2,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetDeviceInfoRequest, ::silicon_based::GetDeviceInfoResponse>(
             [this](::grpc::ServerContext* context,
@@ -2602,7 +2759,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDebugParam() {
-      ::grpc::Service::MarkMethodStreamed(2,
+      ::grpc::Service::MarkMethodStreamed(3,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::DebugParamRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2629,7 +2786,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetGPIOStatus() {
-      ::grpc::Service::MarkMethodStreamed(3,
+      ::grpc::Service::MarkMethodStreamed(4,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GPIOStatusRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2656,7 +2813,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetNetCfgAddr() {
-      ::grpc::Service::MarkMethodStreamed(4,
+      ::grpc::Service::MarkMethodStreamed(5,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetNetCfgRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2683,7 +2840,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetNetCfgAddr() {
-      ::grpc::Service::MarkMethodStreamed(5,
+      ::grpc::Service::MarkMethodStreamed(6,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetNetCfgRequest, ::silicon_based::NetCfgResponse>(
             [this](::grpc::ServerContext* context,
@@ -2710,7 +2867,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetRegValue() {
-      ::grpc::Service::MarkMethodStreamed(6,
+      ::grpc::Service::MarkMethodStreamed(7,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::RegSetRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2737,7 +2894,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetRegValue() {
-      ::grpc::Service::MarkMethodStreamed(7,
+      ::grpc::Service::MarkMethodStreamed(8,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::RegGetRequest, ::silicon_based::RegValueResponse>(
             [this](::grpc::ServerContext* context,
@@ -2764,7 +2921,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetPCIERegValue() {
-      ::grpc::Service::MarkMethodStreamed(8,
+      ::grpc::Service::MarkMethodStreamed(9,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::PCIERegSetRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2791,7 +2948,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetPCIERegValue() {
-      ::grpc::Service::MarkMethodStreamed(9,
+      ::grpc::Service::MarkMethodStreamed(10,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::PCIERegGetRequest, ::silicon_based::PCIERegValueResponse>(
             [this](::grpc::ServerContext* context,
@@ -2818,7 +2975,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDevTrigSource() {
-      ::grpc::Service::MarkMethodStreamed(12,
+      ::grpc::Service::MarkMethodStreamed(13,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetTrigSourceRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2845,7 +3002,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDevTrigSource() {
-      ::grpc::Service::MarkMethodStreamed(13,
+      ::grpc::Service::MarkMethodStreamed(14,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetTrigSourceRequest, ::silicon_based::GetTrigSourceResponse>(
             [this](::grpc::ServerContext* context,
@@ -2872,7 +3029,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDevTrigParam() {
-      ::grpc::Service::MarkMethodStreamed(14,
+      ::grpc::Service::MarkMethodStreamed(15,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetTrigParamRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2899,7 +3056,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDevTrigParam() {
-      ::grpc::Service::MarkMethodStreamed(15,
+      ::grpc::Service::MarkMethodStreamed(16,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetTrigParamRequest, ::silicon_based::GetTrigParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2926,7 +3083,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetTrigStart() {
-      ::grpc::Service::MarkMethodStreamed(16,
+      ::grpc::Service::MarkMethodStreamed(17,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetTrigStartRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2953,7 +3110,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodStreamed(17,
+      ::grpc::Service::MarkMethodStreamed(18,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetRERIOFeadbackTestRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -2980,7 +3137,7 @@ class CommonCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetRERIOFeadbackTest() {
-      ::grpc::Service::MarkMethodStreamed(18,
+      ::grpc::Service::MarkMethodStreamed(19,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetRERIOFeadbackTestRequest, ::silicon_based::GetRERIOFeadbackTestResponse>(
             [this](::grpc::ServerContext* context,
@@ -3001,14 +3158,14 @@ class CommonCMDService final {
     // replace default version of method with streamed unary
     virtual ::grpc::Status StreamedGetRERIOFeadbackTest(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::GetRERIOFeadbackTestRequest,::silicon_based::GetRERIOFeadbackTestResponse>* server_unary_streamer) = 0;
   };
-  typedef WithStreamedUnaryMethod_GetIDN<WithStreamedUnaryMethod_GetDeviceInfo<WithStreamedUnaryMethod_SetDebugParam<WithStreamedUnaryMethod_SetGPIOStatus<WithStreamedUnaryMethod_SetNetCfgAddr<WithStreamedUnaryMethod_GetNetCfgAddr<WithStreamedUnaryMethod_SetRegValue<WithStreamedUnaryMethod_GetRegValue<WithStreamedUnaryMethod_SetPCIERegValue<WithStreamedUnaryMethod_GetPCIERegValue<WithStreamedUnaryMethod_SetDevTrigSource<WithStreamedUnaryMethod_GetDevTrigSource<WithStreamedUnaryMethod_SetDevTrigParam<WithStreamedUnaryMethod_GetDevTrigParam<WithStreamedUnaryMethod_SetTrigStart<WithStreamedUnaryMethod_SetRERIOFeadbackTest<WithStreamedUnaryMethod_GetRERIOFeadbackTest<Service > > > > > > > > > > > > > > > > > StreamedUnaryService;
+  typedef WithStreamedUnaryMethod_SetIDN<WithStreamedUnaryMethod_GetIDN<WithStreamedUnaryMethod_GetDeviceInfo<WithStreamedUnaryMethod_SetDebugParam<WithStreamedUnaryMethod_SetGPIOStatus<WithStreamedUnaryMethod_SetNetCfgAddr<WithStreamedUnaryMethod_GetNetCfgAddr<WithStreamedUnaryMethod_SetRegValue<WithStreamedUnaryMethod_GetRegValue<WithStreamedUnaryMethod_SetPCIERegValue<WithStreamedUnaryMethod_GetPCIERegValue<WithStreamedUnaryMethod_SetDevTrigSource<WithStreamedUnaryMethod_GetDevTrigSource<WithStreamedUnaryMethod_SetDevTrigParam<WithStreamedUnaryMethod_GetDevTrigParam<WithStreamedUnaryMethod_SetTrigStart<WithStreamedUnaryMethod_SetRERIOFeadbackTest<WithStreamedUnaryMethod_GetRERIOFeadbackTest<Service > > > > > > > > > > > > > > > > > > StreamedUnaryService;
   template <class BaseClass>
   class WithSplitStreamingMethod_StreamDataGet : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithSplitStreamingMethod_StreamDataGet() {
-      ::grpc::Service::MarkMethodStreamed(11,
+      ::grpc::Service::MarkMethodStreamed(12,
         new ::grpc::internal::SplitServerStreamingHandler<
           ::silicon_based::GetStreamDataRequest, ::silicon_based::GetStreamResult>(
             [this](::grpc::ServerContext* context,
@@ -3030,7 +3187,7 @@ class CommonCMDService final {
     virtual ::grpc::Status StreamedStreamDataGet(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::silicon_based::GetStreamDataRequest,::silicon_based::GetStreamResult>* server_split_streamer) = 0;
   };
   typedef WithSplitStreamingMethod_StreamDataGet<Service > SplitStreamedService;
-  typedef WithStreamedUnaryMethod_GetIDN<WithStreamedUnaryMethod_GetDeviceInfo<WithStreamedUnaryMethod_SetDebugParam<WithStreamedUnaryMethod_SetGPIOStatus<WithStreamedUnaryMethod_SetNetCfgAddr<WithStreamedUnaryMethod_GetNetCfgAddr<WithStreamedUnaryMethod_SetRegValue<WithStreamedUnaryMethod_GetRegValue<WithStreamedUnaryMethod_SetPCIERegValue<WithStreamedUnaryMethod_GetPCIERegValue<WithSplitStreamingMethod_StreamDataGet<WithStreamedUnaryMethod_SetDevTrigSource<WithStreamedUnaryMethod_GetDevTrigSource<WithStreamedUnaryMethod_SetDevTrigParam<WithStreamedUnaryMethod_GetDevTrigParam<WithStreamedUnaryMethod_SetTrigStart<WithStreamedUnaryMethod_SetRERIOFeadbackTest<WithStreamedUnaryMethod_GetRERIOFeadbackTest<Service > > > > > > > > > > > > > > > > > > StreamedService;
+  typedef WithStreamedUnaryMethod_SetIDN<WithStreamedUnaryMethod_GetIDN<WithStreamedUnaryMethod_GetDeviceInfo<WithStreamedUnaryMethod_SetDebugParam<WithStreamedUnaryMethod_SetGPIOStatus<WithStreamedUnaryMethod_SetNetCfgAddr<WithStreamedUnaryMethod_GetNetCfgAddr<WithStreamedUnaryMethod_SetRegValue<WithStreamedUnaryMethod_GetRegValue<WithStreamedUnaryMethod_SetPCIERegValue<WithStreamedUnaryMethod_GetPCIERegValue<WithSplitStreamingMethod_StreamDataGet<WithStreamedUnaryMethod_SetDevTrigSource<WithStreamedUnaryMethod_GetDevTrigSource<WithStreamedUnaryMethod_SetDevTrigParam<WithStreamedUnaryMethod_GetDevTrigParam<WithStreamedUnaryMethod_SetTrigStart<WithStreamedUnaryMethod_SetRERIOFeadbackTest<WithStreamedUnaryMethod_GetRERIOFeadbackTest<Service > > > > > > > > > > > > > > > > > > > StreamedService;
 };
 
 }  // namespace silicon_based

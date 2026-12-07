@@ -30,6 +30,9 @@ public:
     Status GetIDN(ServerContext *context,
                   const GetIDNRequest *request,
                   GetIDNResponse *response) override;
+    Status SetIDN(ServerContext *context,
+                  const SetIDNRequest *request,
+                  ParamResponse *response) override;
     Status GetDeviceInfo(ServerContext *context,
                          const GetDeviceInfoRequest *request,
                          GetDeviceInfoResponse *response) override;
@@ -238,8 +241,8 @@ public: // QA function
                           const GetDemodeStateRequest *request,
                           ParamResponse *response) override;
     Status SetDigitalAtten(ServerContext *context,
-                         const SetDigitalAttenRequest *request,
-                         ParamResponse *response) override;
+                           const SetDigitalAttenRequest *request,
+                           ParamResponse *response) override;
     Status SetADCRFAtten(ServerContext *context,
                          const SetADCRFAttenRequest *request,
                          ParamResponse *response) override;

@@ -217,6 +217,33 @@ struct SetNetCfgRequestDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SetNetCfgRequestDefaultTypeInternal _SetNetCfgRequest_default_instance_;
 
+inline constexpr SetIDNRequest::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : sn_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        _cached_size_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR SetIDNRequest::SetIDNRequest(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct SetIDNRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SetIDNRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SetIDNRequestDefaultTypeInternal() {}
+  union {
+    SetIDNRequest _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SetIDNRequestDefaultTypeInternal _SetIDNRequest_default_instance_;
+
 inline constexpr RegValueResponse::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : regvalue_{0u},
@@ -787,6 +814,15 @@ const ::uint32_t
     TableStruct_common_5fcmd_2eproto::offsets[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
         protodesc_cold) = {
         ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetIDNRequest, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetIDNRequest, _impl_.sn_),
+        ~0u,  // no _has_bits_
         PROTOBUF_FIELD_OFFSET(::silicon_based::GetIDNRequest, _internal_metadata_),
         ~0u,  // no _extensions_
         ~0u,  // no _oneof_case_
@@ -1096,38 +1132,40 @@ const ::uint32_t
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
-        {0, -1, -1, sizeof(::silicon_based::GetIDNRequest)},
-        {8, -1, -1, sizeof(::silicon_based::GetIDNResponse)},
-        {17, -1, -1, sizeof(::silicon_based::GetDeviceInfoRequest)},
-        {25, 37, -1, sizeof(::silicon_based::GetDeviceInfoResponse)},
-        {41, -1, -1, sizeof(::silicon_based::DebugParamRequest)},
-        {50, -1, -1, sizeof(::silicon_based::GPIOStatusRequest)},
-        {60, -1, -1, sizeof(::silicon_based::SetNetCfgRequest)},
-        {72, -1, -1, sizeof(::silicon_based::NetCfgResponse)},
-        {84, -1, -1, sizeof(::silicon_based::GetNetCfgRequest)},
-        {92, -1, -1, sizeof(::silicon_based::RegSetRequest)},
-        {102, -1, -1, sizeof(::silicon_based::RegGetRequest)},
-        {111, -1, -1, sizeof(::silicon_based::PCIERegSetRequest)},
-        {122, -1, -1, sizeof(::silicon_based::PCIERegGetRequest)},
-        {132, -1, -1, sizeof(::silicon_based::PCIERegValueResponse)},
-        {141, -1, -1, sizeof(::silicon_based::RegValueResponse)},
-        {150, -1, -1, sizeof(::silicon_based::ParamResponse)},
-        {159, -1, -1, sizeof(::silicon_based::SetStreamDataRequest)},
-        {174, -1, -1, sizeof(::silicon_based::SetStreamResult)},
-        {183, -1, -1, sizeof(::silicon_based::GetStreamDataRequest)},
-        {195, -1, -1, sizeof(::silicon_based::GetStreamResult)},
-        {209, -1, -1, sizeof(::silicon_based::SetTrigSourceRequest)},
-        {217, -1, -1, sizeof(::silicon_based::GetTrigSourceRequest)},
-        {225, -1, -1, sizeof(::silicon_based::GetTrigSourceResponse)},
-        {233, -1, -1, sizeof(::silicon_based::SetTrigParamRequest)},
-        {246, -1, -1, sizeof(::silicon_based::GetTrigParamRequest)},
-        {254, -1, -1, sizeof(::silicon_based::GetTrigParamResponse)},
-        {267, -1, -1, sizeof(::silicon_based::SetTrigStartRequest)},
-        {276, -1, -1, sizeof(::silicon_based::SetRERIOFeadbackTestRequest)},
-        {287, -1, -1, sizeof(::silicon_based::GetRERIOFeadbackTestRequest)},
-        {295, -1, -1, sizeof(::silicon_based::GetRERIOFeadbackTestResponse)},
+        {0, -1, -1, sizeof(::silicon_based::SetIDNRequest)},
+        {9, -1, -1, sizeof(::silicon_based::GetIDNRequest)},
+        {17, -1, -1, sizeof(::silicon_based::GetIDNResponse)},
+        {26, -1, -1, sizeof(::silicon_based::GetDeviceInfoRequest)},
+        {34, 46, -1, sizeof(::silicon_based::GetDeviceInfoResponse)},
+        {50, -1, -1, sizeof(::silicon_based::DebugParamRequest)},
+        {59, -1, -1, sizeof(::silicon_based::GPIOStatusRequest)},
+        {69, -1, -1, sizeof(::silicon_based::SetNetCfgRequest)},
+        {81, -1, -1, sizeof(::silicon_based::NetCfgResponse)},
+        {93, -1, -1, sizeof(::silicon_based::GetNetCfgRequest)},
+        {101, -1, -1, sizeof(::silicon_based::RegSetRequest)},
+        {111, -1, -1, sizeof(::silicon_based::RegGetRequest)},
+        {120, -1, -1, sizeof(::silicon_based::PCIERegSetRequest)},
+        {131, -1, -1, sizeof(::silicon_based::PCIERegGetRequest)},
+        {141, -1, -1, sizeof(::silicon_based::PCIERegValueResponse)},
+        {150, -1, -1, sizeof(::silicon_based::RegValueResponse)},
+        {159, -1, -1, sizeof(::silicon_based::ParamResponse)},
+        {168, -1, -1, sizeof(::silicon_based::SetStreamDataRequest)},
+        {183, -1, -1, sizeof(::silicon_based::SetStreamResult)},
+        {192, -1, -1, sizeof(::silicon_based::GetStreamDataRequest)},
+        {204, -1, -1, sizeof(::silicon_based::GetStreamResult)},
+        {218, -1, -1, sizeof(::silicon_based::SetTrigSourceRequest)},
+        {226, -1, -1, sizeof(::silicon_based::GetTrigSourceRequest)},
+        {234, -1, -1, sizeof(::silicon_based::GetTrigSourceResponse)},
+        {242, -1, -1, sizeof(::silicon_based::SetTrigParamRequest)},
+        {255, -1, -1, sizeof(::silicon_based::GetTrigParamRequest)},
+        {263, -1, -1, sizeof(::silicon_based::GetTrigParamResponse)},
+        {276, -1, -1, sizeof(::silicon_based::SetTrigStartRequest)},
+        {285, -1, -1, sizeof(::silicon_based::SetRERIOFeadbackTestRequest)},
+        {296, -1, -1, sizeof(::silicon_based::GetRERIOFeadbackTestRequest)},
+        {304, -1, -1, sizeof(::silicon_based::GetRERIOFeadbackTestResponse)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
+    &::silicon_based::_SetIDNRequest_default_instance_._instance,
     &::silicon_based::_GetIDNRequest_default_instance_._instance,
     &::silicon_based::_GetIDNResponse_default_instance_._instance,
     &::silicon_based::_GetDeviceInfoRequest_default_instance_._instance,
@@ -1161,108 +1199,110 @@ static const ::_pb::Message* const file_default_instances[] = {
 };
 const char descriptor_table_protodef_common_5fcmd_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\020common_cmd.proto\022\rsilicon_based\"\017\n\rGet"
-    "IDNRequest\"\035\n\016GetIDNResponse\022\013\n\003idn\030\001 \001("
-    "\t\"\026\n\024GetDeviceInfoRequest\"\250\001\n\025GetDeviceI"
-    "nfoResponse\022\027\n\nawgChCount\030\001 \001(\rH\000\210\001\001\022\030\n\013"
-    "qaInChCount\030\002 \001(\rH\001\210\001\001\022\031\n\014qaOutChCount\030\003"
-    " \001(\rH\002\210\001\001\022\021\n\tqaSubType\030\004 \003(\rB\r\n\013_awgChCo"
-    "untB\016\n\014_qaInChCountB\017\n\r_qaOutChCount\"(\n\021"
-    "DebugParamRequest\022\023\n\013debug_level\030\001 \001(\r\"4"
-    "\n\021GPIOStatusRequest\022\r\n\005ioNum\030\001 \001(\r\022\020\n\010io"
-    "Status\030\002 \001(\r\"T\n\020SetNetCfgRequest\022\016\n\006dhcp"
-    "En\030\001 \001(\r\022\016\n\006ipAddr\030\002 \001(\t\022\017\n\007gateWay\030\003 \001("
-    "\t\022\017\n\007macAddr\030\004 \001(\t\"R\n\016NetCfgResponse\022\016\n\006"
-    "dhcpEn\030\001 \001(\r\022\016\n\006ipAddr\030\002 \001(\t\022\017\n\007gateWay\030"
-    "\003 \001(\t\022\017\n\007macAddr\030\004 \001(\t\"\022\n\020GetNetCfgReque"
-    "st\"0\n\rRegSetRequest\022\017\n\007regAddr\030\001 \001(\004\022\016\n\006"
-    "regVal\030\002 \001(\r\" \n\rRegGetRequest\022\017\n\007regAddr"
-    "\030\001 \001(\004\"B\n\021PCIERegSetRequest\022\014\n\004chip\030\001 \001("
-    "\r\022\017\n\007regAddr\030\002 \001(\004\022\016\n\006regVal\030\003 \001(\r\"2\n\021PC"
-    "IERegGetRequest\022\014\n\004chip\030\001 \001(\r\022\017\n\007regAddr"
-    "\030\002 \001(\004\",\n\024PCIERegValueResponse\022\024\n\014PCIERe"
-    "gValue\030\001 \001(\r\"$\n\020RegValueResponse\022\020\n\010regV"
-    "alue\030\001 \001(\r\" \n\rParamResponse\022\017\n\007success\030\001"
-    " \001(\010\"\240\001\n\024SetStreamDataRequest\022\014\n\004chip\030\001 "
-    "\001(\r\022\020\n\010streamID\030\002 \001(\r\022\025\n\rtotalPackages\030\003"
-    " \001(\r\022\026\n\016currentPackage\030\004 \001(\r\022\030\n\020currentP"
-    "ackBytes\030\005 \001(\r\022\021\n\tstartAddr\030\006 \001(\004\022\014\n\004dat"
-    "a\030\007 \001(\014\"$\n\017SetStreamResult\022\021\n\tresvTotal\030"
-    "\001 \001(\r\"]\n\024GetStreamDataRequest\022\014\n\004chip\030\001 "
-    "\001(\r\022\020\n\010streamID\030\002 \001(\r\022\021\n\tstartAddr\030\003 \001(\004"
-    "\022\022\n\nrequestLen\030\004 \001(\r\"\215\001\n\017GetStreamResult"
-    "\022\020\n\010streamID\030\001 \001(\r\022\025\n\rtotalPackages\030\002 \001("
-    "\r\022\026\n\016currentPackage\030\003 \001(\r\022\030\n\020currentPack"
-    "Bytes\030\004 \001(\r\022\021\n\tstartAddr\030\005 \001(\004\022\014\n\004data\030\006"
-    " \001(\014\"\026\n\024SetTrigSourceRequest\"\026\n\024GetTrigS"
-    "ourceRequest\"\027\n\025GetTrigSourceResponse\"y\n"
-    "\023SetTrigParamRequest\022\022\n\ntrigSource\030\001 \001(\r"
-    "\022\024\n\014trigContinue\030\002 \001(\r\022\021\n\ttrigTimes\030\003 \001("
-    "\r\022\022\n\ntrigPeriod\030\004 \001(\r\022\021\n\ttrigDelay\030\005 \001(\r"
-    "\"\025\n\023GetTrigParamRequest\"z\n\024GetTrigParamR"
-    "esponse\022\022\n\ntrigSource\030\001 \001(\r\022\024\n\014trigConti"
-    "nue\030\002 \001(\r\022\021\n\ttrigTimes\030\003 \001(\r\022\022\n\ntrigPeri"
-    "od\030\004 \001(\r\022\021\n\ttrigDelay\030\005 \001(\r\"$\n\023SetTrigSt"
-    "artRequest\022\r\n\005state\030\001 \001(\r\"R\n\033SetRERIOFea"
-    "dbackTestRequest\022\014\n\004fbEn\030\001 \001(\r\022\023\n\013fbTrig"
-    "Delay\030\002 \001(\r\022\020\n\010fbSeqSel\030\003 \001(\r\"\035\n\033GetRERI"
-    "OFeadbackTestRequest\"S\n\034GetRERIOFeadback"
-    "TestResponse\022\014\n\004fbEn\030\001 \001(\r\022\023\n\013fbTrigDela"
-    "y\030\002 \001(\r\022\020\n\010fbSeqSel\030\003 \001(\r2\372\014\n\020CommonCMDS"
-    "ervice\022E\n\006GetIDN\022\034.silicon_based.GetIDNR"
-    "equest\032\035.silicon_based.GetIDNResponse\022Z\n"
-    "\rGetDeviceInfo\022#.silicon_based.GetDevice"
-    "InfoRequest\032$.silicon_based.GetDeviceInf"
-    "oResponse\022O\n\rSetDebugParam\022 .silicon_bas"
-    "ed.DebugParamRequest\032\034.silicon_based.Par"
-    "amResponse\022O\n\rSetGPIOStatus\022 .silicon_ba"
-    "sed.GPIOStatusRequest\032\034.silicon_based.Pa"
-    "ramResponse\022N\n\rSetNetCfgAddr\022\037.silicon_b"
-    "ased.SetNetCfgRequest\032\034.silicon_based.Pa"
-    "ramResponse\022O\n\rGetNetCfgAddr\022\037.silicon_b"
-    "ased.GetNetCfgRequest\032\035.silicon_based.Ne"
-    "tCfgResponse\022I\n\013SetRegValue\022\034.silicon_ba"
-    "sed.RegSetRequest\032\034.silicon_based.ParamR"
-    "esponse\022L\n\013GetRegValue\022\034.silicon_based.R"
-    "egGetRequest\032\037.silicon_based.RegValueRes"
-    "ponse\022Q\n\017SetPCIERegValue\022 .silicon_based"
-    ".PCIERegSetRequest\032\034.silicon_based.Param"
-    "Response\022X\n\017GetPCIERegValue\022 .silicon_ba"
-    "sed.PCIERegGetRequest\032#.silicon_based.PC"
-    "IERegValueResponse\022V\n\rStreamDataSet\022#.si"
-    "licon_based.SetStreamDataRequest\032\036.silic"
-    "on_based.SetStreamResult(\001\022V\n\rStreamData"
-    "Get\022#.silicon_based.GetStreamDataRequest"
-    "\032\036.silicon_based.GetStreamResult0\001\022U\n\020Se"
-    "tDevTrigSource\022#.silicon_based.SetTrigSo"
-    "urceRequest\032\034.silicon_based.ParamRespons"
-    "e\022]\n\020GetDevTrigSource\022#.silicon_based.Ge"
-    "tTrigSourceRequest\032$.silicon_based.GetTr"
-    "igSourceResponse\022S\n\017SetDevTrigParam\022\".si"
-    "licon_based.SetTrigParamRequest\032\034.silico"
-    "n_based.ParamResponse\022Z\n\017GetDevTrigParam"
-    "\022\".silicon_based.GetTrigParamRequest\032#.s"
-    "ilicon_based.GetTrigParamResponse\022P\n\014Set"
-    "TrigStart\022\".silicon_based.SetTrigStartRe"
-    "quest\032\034.silicon_based.ParamResponse\022`\n\024S"
-    "etRERIOFeadbackTest\022*.silicon_based.SetR"
-    "ERIOFeadbackTestRequest\032\034.silicon_based."
-    "ParamResponse\022o\n\024GetRERIOFeadbackTest\022*."
-    "silicon_based.GetRERIOFeadbackTestReques"
-    "t\032+.silicon_based.GetRERIOFeadbackTestRe"
-    "sponseb\006proto3"
+    "\n\020common_cmd.proto\022\rsilicon_based\"\033\n\rSet"
+    "IDNRequest\022\n\n\002sn\030\001 \001(\t\"\017\n\rGetIDNRequest\""
+    "\035\n\016GetIDNResponse\022\013\n\003idn\030\001 \001(\t\"\026\n\024GetDev"
+    "iceInfoRequest\"\250\001\n\025GetDeviceInfoResponse"
+    "\022\027\n\nawgChCount\030\001 \001(\rH\000\210\001\001\022\030\n\013qaInChCount"
+    "\030\002 \001(\rH\001\210\001\001\022\031\n\014qaOutChCount\030\003 \001(\rH\002\210\001\001\022\021"
+    "\n\tqaSubType\030\004 \003(\rB\r\n\013_awgChCountB\016\n\014_qaI"
+    "nChCountB\017\n\r_qaOutChCount\"(\n\021DebugParamR"
+    "equest\022\023\n\013debug_level\030\001 \001(\r\"4\n\021GPIOStatu"
+    "sRequest\022\r\n\005ioNum\030\001 \001(\r\022\020\n\010ioStatus\030\002 \001("
+    "\r\"T\n\020SetNetCfgRequest\022\016\n\006dhcpEn\030\001 \001(\r\022\016\n"
+    "\006ipAddr\030\002 \001(\t\022\017\n\007gateWay\030\003 \001(\t\022\017\n\007macAdd"
+    "r\030\004 \001(\t\"R\n\016NetCfgResponse\022\016\n\006dhcpEn\030\001 \001("
+    "\r\022\016\n\006ipAddr\030\002 \001(\t\022\017\n\007gateWay\030\003 \001(\t\022\017\n\007ma"
+    "cAddr\030\004 \001(\t\"\022\n\020GetNetCfgRequest\"0\n\rRegSe"
+    "tRequest\022\017\n\007regAddr\030\001 \001(\004\022\016\n\006regVal\030\002 \001("
+    "\r\" \n\rRegGetRequest\022\017\n\007regAddr\030\001 \001(\004\"B\n\021P"
+    "CIERegSetRequest\022\014\n\004chip\030\001 \001(\r\022\017\n\007regAdd"
+    "r\030\002 \001(\004\022\016\n\006regVal\030\003 \001(\r\"2\n\021PCIERegGetReq"
+    "uest\022\014\n\004chip\030\001 \001(\r\022\017\n\007regAddr\030\002 \001(\004\",\n\024P"
+    "CIERegValueResponse\022\024\n\014PCIERegValue\030\001 \001("
+    "\r\"$\n\020RegValueResponse\022\020\n\010regValue\030\001 \001(\r\""
+    " \n\rParamResponse\022\017\n\007success\030\001 \001(\010\"\240\001\n\024Se"
+    "tStreamDataRequest\022\014\n\004chip\030\001 \001(\r\022\020\n\010stre"
+    "amID\030\002 \001(\r\022\025\n\rtotalPackages\030\003 \001(\r\022\026\n\016cur"
+    "rentPackage\030\004 \001(\r\022\030\n\020currentPackBytes\030\005 "
+    "\001(\r\022\021\n\tstartAddr\030\006 \001(\004\022\014\n\004data\030\007 \001(\014\"$\n\017"
+    "SetStreamResult\022\021\n\tresvTotal\030\001 \001(\r\"]\n\024Ge"
+    "tStreamDataRequest\022\014\n\004chip\030\001 \001(\r\022\020\n\010stre"
+    "amID\030\002 \001(\r\022\021\n\tstartAddr\030\003 \001(\004\022\022\n\nrequest"
+    "Len\030\004 \001(\r\"\215\001\n\017GetStreamResult\022\020\n\010streamI"
+    "D\030\001 \001(\r\022\025\n\rtotalPackages\030\002 \001(\r\022\026\n\016curren"
+    "tPackage\030\003 \001(\r\022\030\n\020currentPackBytes\030\004 \001(\r"
+    "\022\021\n\tstartAddr\030\005 \001(\004\022\014\n\004data\030\006 \001(\014\"\026\n\024Set"
+    "TrigSourceRequest\"\026\n\024GetTrigSourceReques"
+    "t\"\027\n\025GetTrigSourceResponse\"y\n\023SetTrigPar"
+    "amRequest\022\022\n\ntrigSource\030\001 \001(\r\022\024\n\014trigCon"
+    "tinue\030\002 \001(\r\022\021\n\ttrigTimes\030\003 \001(\r\022\022\n\ntrigPe"
+    "riod\030\004 \001(\r\022\021\n\ttrigDelay\030\005 \001(\r\"\025\n\023GetTrig"
+    "ParamRequest\"z\n\024GetTrigParamResponse\022\022\n\n"
+    "trigSource\030\001 \001(\r\022\024\n\014trigContinue\030\002 \001(\r\022\021"
+    "\n\ttrigTimes\030\003 \001(\r\022\022\n\ntrigPeriod\030\004 \001(\r\022\021\n"
+    "\ttrigDelay\030\005 \001(\r\"$\n\023SetTrigStartRequest\022"
+    "\r\n\005state\030\001 \001(\r\"R\n\033SetRERIOFeadbackTestRe"
+    "quest\022\014\n\004fbEn\030\001 \001(\r\022\023\n\013fbTrigDelay\030\002 \001(\r"
+    "\022\020\n\010fbSeqSel\030\003 \001(\r\"\035\n\033GetRERIOFeadbackTe"
+    "stRequest\"S\n\034GetRERIOFeadbackTestRespons"
+    "e\022\014\n\004fbEn\030\001 \001(\r\022\023\n\013fbTrigDelay\030\002 \001(\r\022\020\n\010"
+    "fbSeqSel\030\003 \001(\r2\300\r\n\020CommonCMDService\022D\n\006S"
+    "etIDN\022\034.silicon_based.SetIDNRequest\032\034.si"
+    "licon_based.ParamResponse\022E\n\006GetIDN\022\034.si"
+    "licon_based.GetIDNRequest\032\035.silicon_base"
+    "d.GetIDNResponse\022Z\n\rGetDeviceInfo\022#.sili"
+    "con_based.GetDeviceInfoRequest\032$.silicon"
+    "_based.GetDeviceInfoResponse\022O\n\rSetDebug"
+    "Param\022 .silicon_based.DebugParamRequest\032"
+    "\034.silicon_based.ParamResponse\022O\n\rSetGPIO"
+    "Status\022 .silicon_based.GPIOStatusRequest"
+    "\032\034.silicon_based.ParamResponse\022N\n\rSetNet"
+    "CfgAddr\022\037.silicon_based.SetNetCfgRequest"
+    "\032\034.silicon_based.ParamResponse\022O\n\rGetNet"
+    "CfgAddr\022\037.silicon_based.GetNetCfgRequest"
+    "\032\035.silicon_based.NetCfgResponse\022I\n\013SetRe"
+    "gValue\022\034.silicon_based.RegSetRequest\032\034.s"
+    "ilicon_based.ParamResponse\022L\n\013GetRegValu"
+    "e\022\034.silicon_based.RegGetRequest\032\037.silico"
+    "n_based.RegValueResponse\022Q\n\017SetPCIERegVa"
+    "lue\022 .silicon_based.PCIERegSetRequest\032\034."
+    "silicon_based.ParamResponse\022X\n\017GetPCIERe"
+    "gValue\022 .silicon_based.PCIERegGetRequest"
+    "\032#.silicon_based.PCIERegValueResponse\022V\n"
+    "\rStreamDataSet\022#.silicon_based.SetStream"
+    "DataRequest\032\036.silicon_based.SetStreamRes"
+    "ult(\001\022V\n\rStreamDataGet\022#.silicon_based.G"
+    "etStreamDataRequest\032\036.silicon_based.GetS"
+    "treamResult0\001\022U\n\020SetDevTrigSource\022#.sili"
+    "con_based.SetTrigSourceRequest\032\034.silicon"
+    "_based.ParamResponse\022]\n\020GetDevTrigSource"
+    "\022#.silicon_based.GetTrigSourceRequest\032$."
+    "silicon_based.GetTrigSourceResponse\022S\n\017S"
+    "etDevTrigParam\022\".silicon_based.SetTrigPa"
+    "ramRequest\032\034.silicon_based.ParamResponse"
+    "\022Z\n\017GetDevTrigParam\022\".silicon_based.GetT"
+    "rigParamRequest\032#.silicon_based.GetTrigP"
+    "aramResponse\022P\n\014SetTrigStart\022\".silicon_b"
+    "ased.SetTrigStartRequest\032\034.silicon_based"
+    ".ParamResponse\022`\n\024SetRERIOFeadbackTest\022*"
+    ".silicon_based.SetRERIOFeadbackTestReque"
+    "st\032\034.silicon_based.ParamResponse\022o\n\024GetR"
+    "ERIOFeadbackTest\022*.silicon_based.GetRERI"
+    "OFeadbackTestRequest\032+.silicon_based.Get"
+    "RERIOFeadbackTestResponseb\006proto3"
 };
 static ::absl::once_flag descriptor_table_common_5fcmd_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_common_5fcmd_2eproto = {
     false,
     false,
-    3574,
+    3673,
     descriptor_table_protodef_common_5fcmd_2eproto,
     "common_cmd.proto",
     &descriptor_table_common_5fcmd_2eproto_once,
     nullptr,
     0,
-    30,
+    31,
     schemas,
     file_default_instances,
     TableStruct_common_5fcmd_2eproto::offsets,
@@ -1270,6 +1310,237 @@ PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_common_5fcmd_2
     file_level_service_descriptors_common_5fcmd_2eproto,
 };
 namespace silicon_based {
+// ===================================================================
+
+class SetIDNRequest::_Internal {
+ public:
+};
+
+SetIDNRequest::SetIDNRequest(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:silicon_based.SetIDNRequest)
+}
+inline PROTOBUF_NDEBUG_INLINE SetIDNRequest::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
+    const Impl_& from, const ::silicon_based::SetIDNRequest& from_msg)
+      : sn_(arena, from.sn_),
+        _cached_size_{0} {}
+
+SetIDNRequest::SetIDNRequest(
+    ::google::protobuf::Arena* arena,
+    const SetIDNRequest& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SetIDNRequest* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+
+  // @@protoc_insertion_point(copy_constructor:silicon_based.SetIDNRequest)
+}
+inline PROTOBUF_NDEBUG_INLINE SetIDNRequest::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : sn_(arena),
+        _cached_size_{0} {}
+
+inline void SetIDNRequest::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+}
+SetIDNRequest::~SetIDNRequest() {
+  // @@protoc_insertion_point(destructor:silicon_based.SetIDNRequest)
+  SharedDtor(*this);
+}
+inline void SetIDNRequest::SharedDtor(MessageLite& self) {
+  SetIDNRequest& this_ = static_cast<SetIDNRequest&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.sn_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* SetIDNRequest::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) SetIDNRequest(arena);
+}
+constexpr auto SetIDNRequest::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(SetIDNRequest),
+                                            alignof(SetIDNRequest));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull SetIDNRequest::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_SetIDNRequest_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &SetIDNRequest::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<SetIDNRequest>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &SetIDNRequest::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<SetIDNRequest>(), &SetIDNRequest::ByteSizeLong,
+            &SetIDNRequest::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(SetIDNRequest, _impl_._cached_size_),
+        false,
+    },
+    &SetIDNRequest::kDescriptorMethods,
+    &descriptor_table_common_5fcmd_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* SetIDNRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 1, 0, 38, 2> SetIDNRequest::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    1, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967294,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    1,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::silicon_based::SetIDNRequest>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // string sn = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 63, 0, PROTOBUF_FIELD_OFFSET(SetIDNRequest, _impl_.sn_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string sn = 1;
+    {PROTOBUF_FIELD_OFFSET(SetIDNRequest, _impl_.sn_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\33\2\0\0\0\0\0\0"
+    "silicon_based.SetIDNRequest"
+    "sn"
+  }},
+};
+
+PROTOBUF_NOINLINE void SetIDNRequest::Clear() {
+// @@protoc_insertion_point(message_clear_start:silicon_based.SetIDNRequest)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.sn_.ClearToEmpty();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* SetIDNRequest::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const SetIDNRequest& this_ = static_cast<const SetIDNRequest&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* SetIDNRequest::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const SetIDNRequest& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:silicon_based.SetIDNRequest)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // string sn = 1;
+          if (!this_._internal_sn().empty()) {
+            const std::string& _s = this_._internal_sn();
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "silicon_based.SetIDNRequest.sn");
+            target = stream->WriteStringMaybeAliased(1, _s, target);
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:silicon_based.SetIDNRequest)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t SetIDNRequest::ByteSizeLong(const MessageLite& base) {
+          const SetIDNRequest& this_ = static_cast<const SetIDNRequest&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t SetIDNRequest::ByteSizeLong() const {
+          const SetIDNRequest& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:silicon_based.SetIDNRequest)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+           {
+            // string sn = 1;
+            if (!this_._internal_sn().empty()) {
+              total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                              this_._internal_sn());
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void SetIDNRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<SetIDNRequest*>(&to_msg);
+  auto& from = static_cast<const SetIDNRequest&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:silicon_based.SetIDNRequest)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_sn().empty()) {
+    _this->_internal_set_sn(from._internal_sn());
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SetIDNRequest::CopyFrom(const SetIDNRequest& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:silicon_based.SetIDNRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void SetIDNRequest::InternalSwap(SetIDNRequest* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.sn_, &other->_impl_.sn_, arena);
+}
+
+::google::protobuf::Metadata SetIDNRequest::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
 // ===================================================================
 
 class GetIDNRequest::_Internal {

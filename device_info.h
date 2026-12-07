@@ -10,8 +10,7 @@
 #define _IO volatile
 
 #include "stdint.h"
-#define FACTORY_VERSION "Ver0.1.0"
-#define CURRENT_SOFTWARE_VERSION "Ver0.1.1"
+#define CURRENT_SOFTWARE_VERSION "Ver0.2.0"
 #define VENDER_NAME "ZWDX"
 
 // ===================== 设备支持的子卡类型 ===================== //
@@ -19,7 +18,8 @@
 #define BOARD_AWG_2CH_CHANNEL_NUM 2
 #define BOARD_AWG_4CH_CHANNEL_NUM 4
 
-#define BOARD_QA_CHANNEL_NUM 4
+#define BOARD_QA_IN_CHANNEL_NUM 4
+#define BOARD_QA_OUT_CHANNEL_NUM 4
 // 最大支持4因解调
 #define BOARD_QA_DEMODEULATE_COMPONET_NUM 4
 // ===================== 设备支持的子卡类型 ===================== //
@@ -42,11 +42,13 @@
 // 适配2AWG卡件和4通道QA组成的设备
 #define CURRENT_DEV_SUPPORT "4chQA_2chAWG"
 #define DEVICE_AWG_CH_NUM BOARD_AWG_2CH_CHANNEL_NUM
-#define DEVICE_QA_CH_NUM BOARD_QA_CHANNEL_NUM
+#define DEVICE_QA_IN_CH_NUM BOARD_QA_IN_CHANNEL_NUM
+#define DEVICE_QA_OUT_CH_NUM BOARD_QA_OUT_CHANNEL_NUM
 #elif (DEVICE_TYPE == DEV_AWG3000LN_12)
 #define CURRENT_DEV_SUPPORT "4chQA_4chAWG"
 #define DEVICE_AWG_CH_NUM BOARD_AWG_4CH_CHANNEL_NUM
-#define DEVICE_QA_CH_NUM BOARD_QA_CHANNEL_NUM
+#define DEVICE_QA_IN_CH_NUM BOARD_QA_IN_CHANNEL_NUM
+#define DEVICE_QA_OUT_CH_NUM BOARD_QA_OUT_CHANNEL_NUM
 #else
 #endif
 // ===================== 设备类型定义 ===================== //

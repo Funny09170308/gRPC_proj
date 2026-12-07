@@ -4,6 +4,7 @@ package silicon_based;
 
 // 定义服务（RPC接口）
 service CommonCMDService {
+    rpc SetIDN(SetIDNRequest) returns (ParamResponse);
     rpc GetIDN(GetIDNRequest) returns (GetIDNResponse);
     rpc GetDeviceInfo(GetDeviceInfoRequest) returns (GetDeviceInfoResponse);
 
@@ -28,6 +29,10 @@ service CommonCMDService {
     rpc SetTrigStart(SetTrigStartRequest) returns (ParamResponse);
     rpc SetRERIOFeadbackTest(SetRERIOFeadbackTestRequest) returns (ParamResponse);
     rpc GetRERIOFeadbackTest(GetRERIOFeadbackTestRequest) returns (GetRERIOFeadbackTestResponse);
+}
+
+message SetIDNRequest {
+    string sn = 1;
 }
 
 message GetIDNRequest {

@@ -15,6 +15,11 @@ class CommonCMDServiceStub(object):
         Args:
             channel: A grpc.Channel.
         """
+        self.SetIDN = channel.unary_unary(
+                '/silicon_based.CommonCMDService/SetIDN',
+                request_serializer=common__cmd__pb2.SetIDNRequest.SerializeToString,
+                response_deserializer=common__cmd__pb2.ParamResponse.FromString,
+                _registered_method=True)
         self.GetIDN = channel.unary_unary(
                 '/silicon_based.CommonCMDService/GetIDN',
                 request_serializer=common__cmd__pb2.GetIDNRequest.SerializeToString,
@@ -115,6 +120,12 @@ class CommonCMDServiceStub(object):
 class CommonCMDServiceServicer(object):
     """定义服务（RPC接口）
     """
+
+    def SetIDN(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
 
     def GetIDN(self, request, context):
         """Missing associated documentation comment in .proto file."""
@@ -233,6 +244,11 @@ class CommonCMDServiceServicer(object):
 
 def add_CommonCMDServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
+            'SetIDN': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetIDN,
+                    request_deserializer=common__cmd__pb2.SetIDNRequest.FromString,
+                    response_serializer=common__cmd__pb2.ParamResponse.SerializeToString,
+            ),
             'GetIDN': grpc.unary_unary_rpc_method_handler(
                     servicer.GetIDN,
                     request_deserializer=common__cmd__pb2.GetIDNRequest.FromString,
@@ -339,6 +355,33 @@ def add_CommonCMDServiceServicer_to_server(servicer, server):
 class CommonCMDService(object):
     """定义服务（RPC接口）
     """
+
+    @staticmethod
+    def SetIDN(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/silicon_based.CommonCMDService/SetIDN',
+            common__cmd__pb2.SetIDNRequest.SerializeToString,
+            common__cmd__pb2.ParamResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
 
     @staticmethod
     def GetIDN(request,

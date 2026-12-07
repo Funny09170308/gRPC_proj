@@ -262,131 +262,173 @@ int sys_gpio_set_value(int gpio_num, int value)
     return 0;
 }
 
-void set_static_ip_networkctl(const char *interface, const char *ip,  const char *gateway, const char *netmask, const char *mac)
+void set_static_ip_networkctl(const char *interface,
+    const char *ip,
+    const char *gateway,
+    const char *netmask,
+    const char *mac)
 {
-    char conf_path[128];
-    char tmp_conf[128];
-    // 系统/user/lib/systemd/network下优先级为80, 大于此值才能够覆盖
-    snprintf(conf_path, sizeof(conf_path), "%s/90-%s.network", C_OVERLAY_NET_CONFIG_PATH, interface);
-    snprintf(tmp_conf, sizeof(tmp_conf), "/tmp/90-%s.network.tmp", interface);
-    FILE *fp = fopen(tmp_conf, "w");
-    if (fp == NULL)
-    {
-        P_LOG_ERROR("open tmp conf file failed %s", tmp_conf);
-        return;
-    }
-    /*
-    systemd-networkd static ip 标准格式
-    [Match]
-    Name=end0
-    [Link]
-    MACAddress=xx:xx:xx:xx:xx:xx
+char conf_path[128];
 
-    [Network]
-    Address=192.168.1.100/24
-    Gateway=192.168.1.1
-    */
-    fprintf(fp, "[Match]\n");
-    fprintf(fp, "Name=%s\n", interface);
-    fprintf(fp, "[Link]\n");
-    fprintf(fp, "MACAddress=%s\n\n", mac);
-    fprintf(fp, "[Network]\n");
-    if (strcmp(netmask, "255.255.255.0") == 0)
-    {
-        fprintf(fp, "Address=%s/24\n", ip);
-    }
-    else if (strcmp(netmask, "255.255.0.0") == 0)
-    {
-        fprintf(fp, "Address=%s/16\n", ip);
-    }
-    else if (strcmp(netmask, "255.0.0.0") == 0)
-    {
-        fprintf(fp, "Address=%s/8\n", ip);
-    }
-    else
-    {
-        P_LOG_WARNING("unsupport netmask %s, fallback /24", netmask);
-        fprintf(fp, "Address=%s/24\n", ip);
-    }
-    fprintf(fp, "Gateway=%s\n", gateway);
-    fclose(fp);
-    // 备份原配置
-    char bak_cmd[256];
-    snprintf(bak_cmd, sizeof(bak_cmd), "cp %s %s.bak 2>/dev/null", conf_path, conf_path);
-    system(bak_cmd);
+// 配置文件路径
+snprintf(conf_path, sizeof(conf_path),
+"%s/10-%s.network",
+C_OVERLAY_NET_CONFIG_PATH,
+interface);
 
-    // 替换正式配置文件
-    if (rename(tmp_conf, conf_path) != 0)
-    {
-        P_LOG_ERROR("rename conf failed %s → %s", tmp_conf, conf_path);
-        remove(tmp_conf);
-        return;
-    }
+// 直接打开正式配置文件，存在则清空，不存在则创建
+FILE *fp = fopen(conf_path, "w");
 
-    // 通知systemd-networkd重载配置，热生效，不需要重启网卡
-    int ret = system("networkctl reload");
-    (void)ret;
-    P_LOG_INFO("systemd-networkd reload done, %s static ip: %s gw:%s", interface, ip, gateway);
-
-    printf("Static IP config for %s completed:\n", interface);
-    printf("  IP: %s\n  Gateway: %s\n  Netmask: %s\n  MAC: %s\n", ip, gateway, netmask, mac);
+if (fp == NULL)
+{
+P_LOG_ERROR("open conf file failed: %s", conf_path);
+return;
 }
+
+/*
+* systemd-networkd static IP configuration
+*
+* [Match]
+* Name=end0
+*
+* [Link]
+* MACAddress=xx:xx:xx:xx:xx:xx
+*
+* [Network]
+* Address=192.168.1.100/24
+* Gateway=192.168.1.1
+*/
+
+fprintf(fp, "[Match]\n");
+fprintf(fp, "Name=%s\n", interface);
+
+fprintf(fp, "\n[Link]\n");
+fprintf(fp, "MACAddress=%s\n", mac);
+
+fprintf(fp, "\n[Network]\n");
+
+if (strcmp(netmask, "255.255.255.0") == 0)
+{
+fprintf(fp, "Address=%s/24\n", ip);
+}
+else if (strcmp(netmask, "255.255.0.0") == 0)
+{
+fprintf(fp, "Address=%s/16\n", ip);
+}
+else if (strcmp(netmask, "255.0.0.0") == 0)
+{
+fprintf(fp, "Address=%s/8\n", ip);
+}
+else
+{
+P_LOG_WARNING("unsupported netmask %s, fallback /24", netmask);
+fprintf(fp, "Address=%s/24\n", ip);
+}
+
+fprintf(fp, "Gateway=%s\n", gateway);
+
+// 检查文件写入结果
+if (ferror(fp))
+{
+P_LOG_ERROR("write conf file failed: %s", conf_path);
+fclose(fp);
+return;
+}
+
+if (fclose(fp) != 0)
+{
+P_LOG_ERROR("close conf file failed: %s", conf_path);
+return;
+}
+
+// 通知 systemd-networkd 重载配置
+int ret = system("networkctl reload");
+ret += system("networkctl reconfigure end0");
+if (ret != 0)
+{
+P_LOG_WARNING("networkctl reload failed, return: %d", ret);
+}
+
+P_LOG_INFO("systemd-networkd reload done, %s static ip: %s gw: %s",
+interface, ip, gateway);
+
+printf("Static IP config for %s completed:\n", interface);
+printf("  IP: %s\n", ip);
+printf("  Gateway: %s\n", gateway);
+printf("  Netmask: %s\n", netmask);
+printf("  MAC: %s\n", mac);
+}
+
 
 int set_dhcp_ip_networkctl(const char *interface, const char *mac)
 {
     char conf_path[128];
-    char tmp_conf[128];
-    // 系统/user/lib/systemd/network下优先级为80, 大于此值才能够覆盖
-    snprintf(conf_path, sizeof(conf_path), "%s/90-%s.network", C_OVERLAY_NET_CONFIG_PATH, interface);
-    snprintf(tmp_conf, sizeof(tmp_conf), "/tmp/90-%s.network.tmp", interface);
-    FILE *fp = fopen(tmp_conf, "w");
+
+    // 配置文件路径
+    snprintf(conf_path, sizeof(conf_path),
+             "%s/90-%s.network",
+             C_OVERLAY_NET_CONFIG_PATH,
+             interface);
+
+    // 直接打开正式配置文件，存在则清空，不存在则创建
+    FILE *fp = fopen(conf_path, "w");
+
     if (fp == NULL)
     {
-        P_LOG_ERROR("open tmp conf file failed %s", tmp_conf);
-        return;
+        P_LOG_ERROR("open conf file failed: %s", conf_path);
+        return -1;
     }
+
     /*
-    systemd-networkd static ip 标准格式
-    [Match]
-    Name=end0
-    [Link]
-    MACAddress=xx:xx:xx:xx:xx:xx
+     * systemd-networkd DHCP configuration
+     *
+     * [Match]
+     * Name=end0
+     *
+     * [Link]
+     * MACAddress=xx:xx:xx:xx:xx:xx
+     *
+     * [Network]
+     * DHCP=ipv4
+     */
 
-    [Network]
-    DHCP=ipv4 // 只跑 DHCPv4
-    DHCP=yes  // ipv4 + ipv6 都开启 DHCP
-
-    [DHCPv4]
-    UseDNS=yes
-    UseRoutes=yes
-    UseNTP=yes
-    #ClientIdentifier=mac  # 用mac作为dhcp client id，部分交换机/服务器需要
-    */
     fprintf(fp, "[Match]\n");
     fprintf(fp, "Name=%s\n", interface);
-    fprintf(fp, "[Link]\n");
-    fprintf(fp, "MACAddress=%s\n", mac);
-    fprintf(fp, "[Network]\n");
-    fprintf(fp, "DHCP=ipv4\n");
-    fclose(fp);
-    // 备份原配置
-    char bak_cmd[256];
-    snprintf(bak_cmd, sizeof(bak_cmd), "cp %s %s.bak 2>/dev/null", conf_path, conf_path);
-    system(bak_cmd);
 
-    // 替换正式配置文件
-    if (rename(tmp_conf, conf_path) != 0)
+    fprintf(fp, "\n[Link]\n");
+    fprintf(fp, "MACAddress=%s\n", mac);
+
+    fprintf(fp, "\n[Network]\n");
+    fprintf(fp, "DHCP=ipv4\n");
+
+    // 检查文件写入结果
+    if (ferror(fp))
     {
-        P_LOG_ERROR("rename conf failed %s → %s", tmp_conf, conf_path);
-        remove(tmp_conf);
-        return;
+        P_LOG_ERROR("write conf file failed: %s", conf_path);
+        fclose(fp);
+        return -1;
     }
 
-    // 通知systemd-networkd重载配置，热生效，不需要重启网卡
+    if (fclose(fp) != 0)
+    {
+        P_LOG_ERROR("close conf file failed: %s", conf_path);
+        return -1;
+    }
+
+    // 通知 systemd-networkd 重载配置
     int ret = system("networkctl reload");
-    (void)ret;
-    P_LOG_INFO("systemd-networkd reload done, %s DHCP ip: %s mac:%s", interface, mac);
+
+    if (ret != 0)
+    {
+        P_LOG_WARNING("networkctl reload failed, return: %d", ret);
+        return -1;
+    }
+
+    P_LOG_INFO("systemd-networkd reload done, %s DHCP mac: %s",
+               interface, mac);
 
     printf("DHCP IP config for %s completed:\n", interface);
     printf("  MAC: %s\n", mac);
+
+    return 0;
 }

@@ -52,6 +52,7 @@ int main(void)
     slot_mio_pulse_init();
     sleep(2);
     dac_sync_init();
+    AWGConfigRegisterInit();
     QAConfigRegisterInit();
 #else
     chip2chip_dev_init();

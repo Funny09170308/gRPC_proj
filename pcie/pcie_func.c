@@ -210,19 +210,21 @@ static void build_awg_map(PcieBoardInfo *info)
     info->awg_board_num = 0;
     info->awg_ch_num = 0;
 
-    /* å…ˆæŒ‰ xdma ä»Žå°åˆ°å¤§æ”¶é›†æ‰€æœ‰ AWG è®¾å¤‡ */
     for (i = 0; i < info->board_num; i++)
     {
         if (info->items[i].dev_type == DEV_TYPE_AWG)
         {
             awg_chip_list[awg_index++] = info->items[i].chip_id;
         }
+        else if (info->items[i].dev_type == DEV_TYPE_AWG_4CH)
+        {
+            awg_chip_list[awg_index++] = info->items[i].chip_id;
+        }
     }
 
     info->awg_board_num = awg_index;
-    info->awg_ch_num = awg_index * 2;
+    info->awg_ch_num = awg_index * DEVICE_AWG_CH_NUM;
 
-    /* å†æŒ‰æ•°é‡è§„åˆ™ç”Ÿæˆé€»è¾‘é€šé“æ˜ å°„ */
     for (i = 0; i < awg_index; i++)
     {
         int base_ch = get_awg_base_ch_by_index(awg_index, i);
@@ -232,12 +234,11 @@ static void build_awg_map(PcieBoardInfo *info)
         {
             continue;
         }
-
-        info->awg_map[base_ch].chip_id = chip;
-        info->awg_map[base_ch].local_ch = 1;
-
-        info->awg_map[base_ch + 1].chip_id = chip;
-        info->awg_map[base_ch + 1].local_ch = 2;
+        for (uint8_t j = 0; j < DEVICE_AWG_CH_NUM; ++j)
+        {
+            info->awg_map[base_ch + j].chip_id = chip;
+            info->awg_map[base_ch + j].local_ch = j + 1;
+        }
     }
 }
 
@@ -348,6 +349,11 @@ int pcie_dev_init(void)
             g_pcie_board_info.items[i].dev_type = DEV_TYPE_AWG;
             P_LOG_INITIAL("Card %d type: %#x", i, g_pcie_board_info.items[i].dev_type);
         }
+        else if (dev_type == DEV_TYPE_AWG_4CH)
+        {
+            g_pcie_board_info.items[i].dev_type = DEV_TYPE_AWG_4CH;
+            P_LOG_INITIAL("Card %d type: %#x", i, g_pcie_board_info.items[i].dev_type);
+        }
         else if (dev_type == DEV_TYPE_QA_4G)
         {
             g_pcie_board_info.qa_sub_type[i] = 4;
@@ -369,13 +375,13 @@ int pcie_dev_init(void)
     build_awg_map(&g_pcie_board_info);
     build_qa_map(&g_pcie_board_info);
 
-    P_LOG_MONITOR("board_num=%d, awg_board_num=%d, qa_board_num=%d, awg_ch_num=%d, qa_in_ch_num=%d, qa_out_ch_num=%d",
-                g_pcie_board_info.board_num,
-                g_pcie_board_info.awg_board_num,
-                g_pcie_board_info.qa_board_num,
-                g_pcie_board_info.awg_ch_num,
-                g_pcie_board_info.qa_in_ch_num,
-                g_pcie_board_info.qa_out_ch_num);
+    P_LOG_INITIAL("board_num=%d, awg_board_num=%d, qa_board_num=%d, awg_ch_num=%d, qa_in_ch_num=%d, qa_out_ch_num=%d",
+                  g_pcie_board_info.board_num,
+                  g_pcie_board_info.awg_board_num,
+                  g_pcie_board_info.qa_board_num,
+                  g_pcie_board_info.awg_ch_num,
+                  g_pcie_board_info.qa_in_ch_num,
+                  g_pcie_board_info.qa_out_ch_num);
 
     for (i = 0; i < g_pcie_board_info.board_num; i++)
     {
@@ -441,7 +447,7 @@ int get_awg_route(int logical_ch, uint8_t *chip_id, uint8_t *local_ch)
 
     *chip_id = g_pcie_board_info.awg_map[logical_ch].chip_id;
     *local_ch = g_pcie_board_info.awg_map[logical_ch].local_ch;
-
+    P_LOG_DEBUG("Analize AWG logic_ch: %d to board: %d local_ch: %d", logical_ch, *chip_id, *local_ch);
     return 0;
 }
 
@@ -459,7 +465,7 @@ int get_qa_in_route(int logical_ch, uint8_t *chip_id, uint8_t *local_ch)
 
     *chip_id = g_pcie_board_info.qa_in_map[logical_ch].chip_id;
     *local_ch = g_pcie_board_info.qa_in_map[logical_ch].local_ch;
-
+    P_LOG_DEBUG("Analize QA IN CH logic_ch: %d to board: %d local_ch: %d", logical_ch, *chip_id, *local_ch);
     return 0;
 }
 
@@ -477,7 +483,7 @@ int get_qa_out_route(int logical_ch, uint8_t *chip_id, uint8_t *local_ch)
 
     *chip_id = g_pcie_board_info.qa_out_map[logical_ch].chip_id;
     *local_ch = g_pcie_board_info.qa_out_map[logical_ch].local_ch;
-
+    P_LOG_DEBUG("Analize QA OUT CH logic_ch: %d to board: %d local_ch: %d", logical_ch, *chip_id, *local_ch);
     return 0;
 }
 
@@ -518,7 +524,7 @@ int xdma_write_user_space(int chip, uint64_t offset, uint32_t writeVal)
     *(volatile uint32_t *)(s_xdmaDevContx[chip].m_user_mmap_addr + offset) = writeVal;
 
     P_LOG_MONITOR("PCIE write data: %u(Hex:%#x) to user space addr: %#llx.",
-                 writeVal, writeVal, offset);
+                  writeVal, writeVal, offset);
 
     return 0;
 }
@@ -600,7 +606,11 @@ int dma_read_data(int chip, uint64_t address, uint64_t bytes, uint8_t *buffer)
 
 void chip_dac_sync_init(uint32_t chip)
 {
-#define DAC_SYNC_OFFSET 0x101 << 2
+#if (DEVICE_AWG_CH_NUM == BOARD_AWG_2CH_CHANNEL_NUM)
+#define DAC_SYNC_OFFSET (C_SLAVE_CARD_PCIE_BASEADDR + (0x101 << 2))
+#elif (DEVICE_AWG_CH_NUM == BOARD_AWG_4CH_CHANNEL_NUM)
+#define DAC_SYNC_OFFSET (C_SLAVE_CARD_PCIE_BASEADDR + (0x1 << 2))
+#endif
     xdma_write_user_space(chip, DAC_SYNC_OFFSET, 0);
     usleep(10);
     xdma_write_user_space(chip, DAC_SYNC_OFFSET, 1);
@@ -610,9 +620,14 @@ void chip_dac_sync_init(uint32_t chip)
 
 void sync_init(void)
 {
+#if (DEVICE_AWG_CH_NUM == BOARD_AWG_2CH_CHANNEL_NUM)
+#define DAC_SYNC_START C_SLAVE_CARD_PCIE_BASEADDR + (103 << 2)
+#elif (DEVICE_AWG_CH_NUM == BOARD_AWG_4CH_CHANNEL_NUM)
+#define DAC_SYNC_START (C_SLAVE_CARD_PCIE_BASEADDR + (0x2 << 2))
+#endif
     for (uint8_t i = 0; i < g_pcie_board_info.awg_board_num; ++i)
     {
-        xdma_write_user_space(i, C_SLAVE_CARD_PCIE_BASEADDR + (103 << 2), 1);
+        xdma_write_user_space(i, DAC_SYNC_START, 1);
         P_LOG_DEBUG("Init chip %d dac sync.", i);
     }
 }

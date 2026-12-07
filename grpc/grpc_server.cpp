@@ -357,12 +357,27 @@ Status CommonCMDServiceImpl::GetIDN(ServerContext *context,
 {
     systemConfig_t *deviceCfg;
     get_device_config(&deviceCfg);
-    static char version_ext[STR_SMALL_LEN * 2];
+    static char version_ext[STR_MEDIUM_LEN * 2];
     snprintf(version_ext, sizeof(version_ext), "%s,%s", deviceCfg->version, deviceCfg->mac);
-    response->set_idn(std::string(deviceCfg->vendors) + "," +
-                      std::string(deviceCfg->model) + "," +
-                      std::string(deviceCfg->serial) + "," +
-                      std::string(version_ext));
+    std::string idnRtn = std::string(deviceCfg->vendors) + "," +
+                         std::string(deviceCfg->model) + "," +
+                         std::string(deviceCfg->serial) + "," +
+                         std::string(version_ext);
+    response->set_idn(idnRtn);
+    return Status::OK;
+}
+
+Status CommonCMDServiceImpl::SetIDN(ServerContext *context,
+                                    const SetIDNRequest *request,
+                                    ParamResponse *response)
+{
+    string sn = request->sn();
+    P_LOG_DEBUG("Set IDN: SN = %s",sn.c_str());
+    systemConfig_t *deviceCfg;
+    get_device_config(&deviceCfg);
+    memcpy(deviceCfg->serial, sn.c_str(), sizeof(sn));
+    save_device_config(DEVICE_CONFIG_PATH, deviceCfg);
+    response->set_success(true);
     return Status::OK;
 }
 

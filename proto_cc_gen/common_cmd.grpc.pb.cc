@@ -22,6 +22,7 @@
 namespace silicon_based {
 
 static const char* CommonCMDService_method_names[] = {
+  "/silicon_based.CommonCMDService/SetIDN",
   "/silicon_based.CommonCMDService/GetIDN",
   "/silicon_based.CommonCMDService/GetDeviceInfo",
   "/silicon_based.CommonCMDService/SetDebugParam",
@@ -50,26 +51,50 @@ std::unique_ptr< CommonCMDService::Stub> CommonCMDService::NewStub(const std::sh
 }
 
 CommonCMDService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
-  : channel_(channel), rpcmethod_GetIDN_(CommonCMDService_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDeviceInfo_(CommonCMDService_method_names[1], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetDebugParam_(CommonCMDService_method_names[2], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetGPIOStatus_(CommonCMDService_method_names[3], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetNetCfgAddr_(CommonCMDService_method_names[4], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetNetCfgAddr_(CommonCMDService_method_names[5], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetRegValue_(CommonCMDService_method_names[6], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetRegValue_(CommonCMDService_method_names[7], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetPCIERegValue_(CommonCMDService_method_names[8], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetPCIERegValue_(CommonCMDService_method_names[9], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_StreamDataSet_(CommonCMDService_method_names[10], options.suffix_for_stats(),::grpc::internal::RpcMethod::CLIENT_STREAMING, channel)
-  , rpcmethod_StreamDataGet_(CommonCMDService_method_names[11], options.suffix_for_stats(),::grpc::internal::RpcMethod::SERVER_STREAMING, channel)
-  , rpcmethod_SetDevTrigSource_(CommonCMDService_method_names[12], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDevTrigSource_(CommonCMDService_method_names[13], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetDevTrigParam_(CommonCMDService_method_names[14], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDevTrigParam_(CommonCMDService_method_names[15], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetTrigStart_(CommonCMDService_method_names[16], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetRERIOFeadbackTest_(CommonCMDService_method_names[17], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetRERIOFeadbackTest_(CommonCMDService_method_names[18], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  : channel_(channel), rpcmethod_SetIDN_(CommonCMDService_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetIDN_(CommonCMDService_method_names[1], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDeviceInfo_(CommonCMDService_method_names[2], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDebugParam_(CommonCMDService_method_names[3], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetGPIOStatus_(CommonCMDService_method_names[4], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetNetCfgAddr_(CommonCMDService_method_names[5], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetNetCfgAddr_(CommonCMDService_method_names[6], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetRegValue_(CommonCMDService_method_names[7], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetRegValue_(CommonCMDService_method_names[8], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetPCIERegValue_(CommonCMDService_method_names[9], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetPCIERegValue_(CommonCMDService_method_names[10], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_StreamDataSet_(CommonCMDService_method_names[11], options.suffix_for_stats(),::grpc::internal::RpcMethod::CLIENT_STREAMING, channel)
+  , rpcmethod_StreamDataGet_(CommonCMDService_method_names[12], options.suffix_for_stats(),::grpc::internal::RpcMethod::SERVER_STREAMING, channel)
+  , rpcmethod_SetDevTrigSource_(CommonCMDService_method_names[13], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDevTrigSource_(CommonCMDService_method_names[14], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDevTrigParam_(CommonCMDService_method_names[15], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDevTrigParam_(CommonCMDService_method_names[16], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetTrigStart_(CommonCMDService_method_names[17], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetRERIOFeadbackTest_(CommonCMDService_method_names[18], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetRERIOFeadbackTest_(CommonCMDService_method_names[19], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
+
+::grpc::Status CommonCMDService::Stub::SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::silicon_based::ParamResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::silicon_based::SetIDNRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_SetIDN_, context, request, response);
+}
+
+void CommonCMDService::Stub::async::SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::silicon_based::SetIDNRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetIDN_, context, request, response, std::move(f));
+}
+
+void CommonCMDService::Stub::async::SetIDN(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetIDN_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* CommonCMDService::Stub::PrepareAsyncSetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::silicon_based::ParamResponse, ::silicon_based::SetIDNRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_SetIDN_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* CommonCMDService::Stub::AsyncSetIDNRaw(::grpc::ClientContext* context, const ::silicon_based::SetIDNRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncSetIDNRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
 
 ::grpc::Status CommonCMDService::Stub::GetIDN(::grpc::ClientContext* context, const ::silicon_based::GetIDNRequest& request, ::silicon_based::GetIDNResponse* response) {
   return ::grpc::internal::BlockingUnaryCall< ::silicon_based::GetIDNRequest, ::silicon_based::GetIDNResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_GetIDN_, context, request, response);
@@ -498,6 +523,16 @@ CommonCMDService::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       CommonCMDService_method_names[0],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::SetIDNRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](CommonCMDService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::silicon_based::SetIDNRequest* req,
+             ::silicon_based::ParamResponse* resp) {
+               return service->SetIDN(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      CommonCMDService_method_names[1],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::GetIDNRequest, ::silicon_based::GetIDNResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
              ::grpc::ServerContext* ctx,
@@ -506,7 +541,7 @@ CommonCMDService::Service::Service() {
                return service->GetIDN(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[1],
+      CommonCMDService_method_names[2],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::GetDeviceInfoRequest, ::silicon_based::GetDeviceInfoResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -516,7 +551,7 @@ CommonCMDService::Service::Service() {
                return service->GetDeviceInfo(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[2],
+      CommonCMDService_method_names[3],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::DebugParamRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -526,7 +561,7 @@ CommonCMDService::Service::Service() {
                return service->SetDebugParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[3],
+      CommonCMDService_method_names[4],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::GPIOStatusRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -536,7 +571,7 @@ CommonCMDService::Service::Service() {
                return service->SetGPIOStatus(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[4],
+      CommonCMDService_method_names[5],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::SetNetCfgRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -546,7 +581,7 @@ CommonCMDService::Service::Service() {
                return service->SetNetCfgAddr(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[5],
+      CommonCMDService_method_names[6],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::GetNetCfgRequest, ::silicon_based::NetCfgResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -556,7 +591,7 @@ CommonCMDService::Service::Service() {
                return service->GetNetCfgAddr(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[6],
+      CommonCMDService_method_names[7],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::RegSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -566,7 +601,7 @@ CommonCMDService::Service::Service() {
                return service->SetRegValue(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[7],
+      CommonCMDService_method_names[8],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::RegGetRequest, ::silicon_based::RegValueResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -576,7 +611,7 @@ CommonCMDService::Service::Service() {
                return service->GetRegValue(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[8],
+      CommonCMDService_method_names[9],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::PCIERegSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -586,7 +621,7 @@ CommonCMDService::Service::Service() {
                return service->SetPCIERegValue(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[9],
+      CommonCMDService_method_names[10],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::PCIERegGetRequest, ::silicon_based::PCIERegValueResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -596,7 +631,7 @@ CommonCMDService::Service::Service() {
                return service->GetPCIERegValue(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[10],
+      CommonCMDService_method_names[11],
       ::grpc::internal::RpcMethod::CLIENT_STREAMING,
       new ::grpc::internal::ClientStreamingHandler< CommonCMDService::Service, ::silicon_based::SetStreamDataRequest, ::silicon_based::SetStreamResult>(
           [](CommonCMDService::Service* service,
@@ -606,7 +641,7 @@ CommonCMDService::Service::Service() {
                return service->StreamDataSet(ctx, reader, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[11],
+      CommonCMDService_method_names[12],
       ::grpc::internal::RpcMethod::SERVER_STREAMING,
       new ::grpc::internal::ServerStreamingHandler< CommonCMDService::Service, ::silicon_based::GetStreamDataRequest, ::silicon_based::GetStreamResult>(
           [](CommonCMDService::Service* service,
@@ -616,7 +651,7 @@ CommonCMDService::Service::Service() {
                return service->StreamDataGet(ctx, req, writer);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[12],
+      CommonCMDService_method_names[13],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::SetTrigSourceRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -626,7 +661,7 @@ CommonCMDService::Service::Service() {
                return service->SetDevTrigSource(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[13],
+      CommonCMDService_method_names[14],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::GetTrigSourceRequest, ::silicon_based::GetTrigSourceResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -636,7 +671,7 @@ CommonCMDService::Service::Service() {
                return service->GetDevTrigSource(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[14],
+      CommonCMDService_method_names[15],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::SetTrigParamRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -646,7 +681,7 @@ CommonCMDService::Service::Service() {
                return service->SetDevTrigParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[15],
+      CommonCMDService_method_names[16],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::GetTrigParamRequest, ::silicon_based::GetTrigParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -656,7 +691,7 @@ CommonCMDService::Service::Service() {
                return service->GetDevTrigParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[16],
+      CommonCMDService_method_names[17],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::SetTrigStartRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -666,7 +701,7 @@ CommonCMDService::Service::Service() {
                return service->SetTrigStart(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[17],
+      CommonCMDService_method_names[18],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::SetRERIOFeadbackTestRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -676,7 +711,7 @@ CommonCMDService::Service::Service() {
                return service->SetRERIOFeadbackTest(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      CommonCMDService_method_names[18],
+      CommonCMDService_method_names[19],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< CommonCMDService::Service, ::silicon_based::GetRERIOFeadbackTestRequest, ::silicon_based::GetRERIOFeadbackTestResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](CommonCMDService::Service* service,
@@ -688,6 +723,13 @@ CommonCMDService::Service::Service() {
 }
 
 CommonCMDService::Service::~Service() {
+}
+
+::grpc::Status CommonCMDService::Service::SetIDN(::grpc::ServerContext* context, const ::silicon_based::SetIDNRequest* request, ::silicon_based::ParamResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
 }
 
 ::grpc::Status CommonCMDService::Service::GetIDN(::grpc::ServerContext* context, const ::silicon_based::GetIDNRequest* request, ::silicon_based::GetIDNResponse* response) {
