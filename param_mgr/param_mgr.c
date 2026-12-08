@@ -135,7 +135,18 @@ int save_device_config(const char *filename, const systemConfig_t *sysConfig)
 	cJSON *root = cJSON_CreateObject();
 	if (!root)
 		return -2;
-
+	P_LOG_DEBUG("Write config to DevInfo file:\
+		dhcp = %d, interface = %s, ip = %s, mask = %s, gw = %s, mac = %s, vendors = %s, model = %s, serial = %s, version = %s",
+				sysConfig->dhcpen,
+				sysConfig->interface,
+				sysConfig->ip,
+				sysConfig->mask,
+				sysConfig->gw,
+				sysConfig->mac,
+				sysConfig->vendors,
+				sysConfig->model,
+				sysConfig->serial,
+				sysConfig->version);
 	// 添加系统配置
 	cJSON_AddNumberToObject(root, "dhcpen", sysConfig->dhcpen);
 	cJSON_AddStringToObject(root, "interface", sysConfig->interface);

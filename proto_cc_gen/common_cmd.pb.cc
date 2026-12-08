@@ -188,6 +188,9 @@ inline constexpr SetNetCfgRequest::Impl_::Impl_(
       : ipaddr_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
+        netmask_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
         gateway_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
@@ -426,6 +429,9 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 inline constexpr NetCfgResponse::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : ipaddr_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        netmask_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
         gateway_(
@@ -892,6 +898,7 @@ const ::uint32_t
         ~0u,  // no sizeof(Split)
         PROTOBUF_FIELD_OFFSET(::silicon_based::SetNetCfgRequest, _impl_.dhcpen_),
         PROTOBUF_FIELD_OFFSET(::silicon_based::SetNetCfgRequest, _impl_.ipaddr_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetNetCfgRequest, _impl_.netmask_),
         PROTOBUF_FIELD_OFFSET(::silicon_based::SetNetCfgRequest, _impl_.gateway_),
         PROTOBUF_FIELD_OFFSET(::silicon_based::SetNetCfgRequest, _impl_.macaddr_),
         ~0u,  // no _has_bits_
@@ -904,6 +911,7 @@ const ::uint32_t
         ~0u,  // no sizeof(Split)
         PROTOBUF_FIELD_OFFSET(::silicon_based::NetCfgResponse, _impl_.dhcpen_),
         PROTOBUF_FIELD_OFFSET(::silicon_based::NetCfgResponse, _impl_.ipaddr_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::NetCfgResponse, _impl_.netmask_),
         PROTOBUF_FIELD_OFFSET(::silicon_based::NetCfgResponse, _impl_.gateway_),
         PROTOBUF_FIELD_OFFSET(::silicon_based::NetCfgResponse, _impl_.macaddr_),
         ~0u,  // no _has_bits_
@@ -1140,29 +1148,29 @@ static const ::_pbi::MigrationSchema
         {50, -1, -1, sizeof(::silicon_based::DebugParamRequest)},
         {59, -1, -1, sizeof(::silicon_based::GPIOStatusRequest)},
         {69, -1, -1, sizeof(::silicon_based::SetNetCfgRequest)},
-        {81, -1, -1, sizeof(::silicon_based::NetCfgResponse)},
-        {93, -1, -1, sizeof(::silicon_based::GetNetCfgRequest)},
-        {101, -1, -1, sizeof(::silicon_based::RegSetRequest)},
-        {111, -1, -1, sizeof(::silicon_based::RegGetRequest)},
-        {120, -1, -1, sizeof(::silicon_based::PCIERegSetRequest)},
-        {131, -1, -1, sizeof(::silicon_based::PCIERegGetRequest)},
-        {141, -1, -1, sizeof(::silicon_based::PCIERegValueResponse)},
-        {150, -1, -1, sizeof(::silicon_based::RegValueResponse)},
-        {159, -1, -1, sizeof(::silicon_based::ParamResponse)},
-        {168, -1, -1, sizeof(::silicon_based::SetStreamDataRequest)},
-        {183, -1, -1, sizeof(::silicon_based::SetStreamResult)},
-        {192, -1, -1, sizeof(::silicon_based::GetStreamDataRequest)},
-        {204, -1, -1, sizeof(::silicon_based::GetStreamResult)},
-        {218, -1, -1, sizeof(::silicon_based::SetTrigSourceRequest)},
-        {226, -1, -1, sizeof(::silicon_based::GetTrigSourceRequest)},
-        {234, -1, -1, sizeof(::silicon_based::GetTrigSourceResponse)},
-        {242, -1, -1, sizeof(::silicon_based::SetTrigParamRequest)},
-        {255, -1, -1, sizeof(::silicon_based::GetTrigParamRequest)},
-        {263, -1, -1, sizeof(::silicon_based::GetTrigParamResponse)},
-        {276, -1, -1, sizeof(::silicon_based::SetTrigStartRequest)},
-        {285, -1, -1, sizeof(::silicon_based::SetRERIOFeadbackTestRequest)},
-        {296, -1, -1, sizeof(::silicon_based::GetRERIOFeadbackTestRequest)},
-        {304, -1, -1, sizeof(::silicon_based::GetRERIOFeadbackTestResponse)},
+        {82, -1, -1, sizeof(::silicon_based::NetCfgResponse)},
+        {95, -1, -1, sizeof(::silicon_based::GetNetCfgRequest)},
+        {103, -1, -1, sizeof(::silicon_based::RegSetRequest)},
+        {113, -1, -1, sizeof(::silicon_based::RegGetRequest)},
+        {122, -1, -1, sizeof(::silicon_based::PCIERegSetRequest)},
+        {133, -1, -1, sizeof(::silicon_based::PCIERegGetRequest)},
+        {143, -1, -1, sizeof(::silicon_based::PCIERegValueResponse)},
+        {152, -1, -1, sizeof(::silicon_based::RegValueResponse)},
+        {161, -1, -1, sizeof(::silicon_based::ParamResponse)},
+        {170, -1, -1, sizeof(::silicon_based::SetStreamDataRequest)},
+        {185, -1, -1, sizeof(::silicon_based::SetStreamResult)},
+        {194, -1, -1, sizeof(::silicon_based::GetStreamDataRequest)},
+        {206, -1, -1, sizeof(::silicon_based::GetStreamResult)},
+        {220, -1, -1, sizeof(::silicon_based::SetTrigSourceRequest)},
+        {228, -1, -1, sizeof(::silicon_based::GetTrigSourceRequest)},
+        {236, -1, -1, sizeof(::silicon_based::GetTrigSourceResponse)},
+        {244, -1, -1, sizeof(::silicon_based::SetTrigParamRequest)},
+        {257, -1, -1, sizeof(::silicon_based::GetTrigParamRequest)},
+        {265, -1, -1, sizeof(::silicon_based::GetTrigParamResponse)},
+        {278, -1, -1, sizeof(::silicon_based::SetTrigStartRequest)},
+        {287, -1, -1, sizeof(::silicon_based::SetRERIOFeadbackTestRequest)},
+        {298, -1, -1, sizeof(::silicon_based::GetRERIOFeadbackTestRequest)},
+        {306, -1, -1, sizeof(::silicon_based::GetRERIOFeadbackTestResponse)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::silicon_based::_SetIDNRequest_default_instance_._instance,
@@ -1209,94 +1217,95 @@ const char descriptor_table_protodef_common_5fcmd_2eproto[] ABSL_ATTRIBUTE_SECTI
     "nChCountB\017\n\r_qaOutChCount\"(\n\021DebugParamR"
     "equest\022\023\n\013debug_level\030\001 \001(\r\"4\n\021GPIOStatu"
     "sRequest\022\r\n\005ioNum\030\001 \001(\r\022\020\n\010ioStatus\030\002 \001("
-    "\r\"T\n\020SetNetCfgRequest\022\016\n\006dhcpEn\030\001 \001(\r\022\016\n"
-    "\006ipAddr\030\002 \001(\t\022\017\n\007gateWay\030\003 \001(\t\022\017\n\007macAdd"
-    "r\030\004 \001(\t\"R\n\016NetCfgResponse\022\016\n\006dhcpEn\030\001 \001("
-    "\r\022\016\n\006ipAddr\030\002 \001(\t\022\017\n\007gateWay\030\003 \001(\t\022\017\n\007ma"
-    "cAddr\030\004 \001(\t\"\022\n\020GetNetCfgRequest\"0\n\rRegSe"
-    "tRequest\022\017\n\007regAddr\030\001 \001(\004\022\016\n\006regVal\030\002 \001("
-    "\r\" \n\rRegGetRequest\022\017\n\007regAddr\030\001 \001(\004\"B\n\021P"
-    "CIERegSetRequest\022\014\n\004chip\030\001 \001(\r\022\017\n\007regAdd"
-    "r\030\002 \001(\004\022\016\n\006regVal\030\003 \001(\r\"2\n\021PCIERegGetReq"
-    "uest\022\014\n\004chip\030\001 \001(\r\022\017\n\007regAddr\030\002 \001(\004\",\n\024P"
-    "CIERegValueResponse\022\024\n\014PCIERegValue\030\001 \001("
-    "\r\"$\n\020RegValueResponse\022\020\n\010regValue\030\001 \001(\r\""
-    " \n\rParamResponse\022\017\n\007success\030\001 \001(\010\"\240\001\n\024Se"
-    "tStreamDataRequest\022\014\n\004chip\030\001 \001(\r\022\020\n\010stre"
-    "amID\030\002 \001(\r\022\025\n\rtotalPackages\030\003 \001(\r\022\026\n\016cur"
-    "rentPackage\030\004 \001(\r\022\030\n\020currentPackBytes\030\005 "
-    "\001(\r\022\021\n\tstartAddr\030\006 \001(\004\022\014\n\004data\030\007 \001(\014\"$\n\017"
-    "SetStreamResult\022\021\n\tresvTotal\030\001 \001(\r\"]\n\024Ge"
-    "tStreamDataRequest\022\014\n\004chip\030\001 \001(\r\022\020\n\010stre"
-    "amID\030\002 \001(\r\022\021\n\tstartAddr\030\003 \001(\004\022\022\n\nrequest"
-    "Len\030\004 \001(\r\"\215\001\n\017GetStreamResult\022\020\n\010streamI"
-    "D\030\001 \001(\r\022\025\n\rtotalPackages\030\002 \001(\r\022\026\n\016curren"
-    "tPackage\030\003 \001(\r\022\030\n\020currentPackBytes\030\004 \001(\r"
-    "\022\021\n\tstartAddr\030\005 \001(\004\022\014\n\004data\030\006 \001(\014\"\026\n\024Set"
-    "TrigSourceRequest\"\026\n\024GetTrigSourceReques"
-    "t\"\027\n\025GetTrigSourceResponse\"y\n\023SetTrigPar"
-    "amRequest\022\022\n\ntrigSource\030\001 \001(\r\022\024\n\014trigCon"
-    "tinue\030\002 \001(\r\022\021\n\ttrigTimes\030\003 \001(\r\022\022\n\ntrigPe"
-    "riod\030\004 \001(\r\022\021\n\ttrigDelay\030\005 \001(\r\"\025\n\023GetTrig"
-    "ParamRequest\"z\n\024GetTrigParamResponse\022\022\n\n"
-    "trigSource\030\001 \001(\r\022\024\n\014trigContinue\030\002 \001(\r\022\021"
-    "\n\ttrigTimes\030\003 \001(\r\022\022\n\ntrigPeriod\030\004 \001(\r\022\021\n"
-    "\ttrigDelay\030\005 \001(\r\"$\n\023SetTrigStartRequest\022"
-    "\r\n\005state\030\001 \001(\r\"R\n\033SetRERIOFeadbackTestRe"
-    "quest\022\014\n\004fbEn\030\001 \001(\r\022\023\n\013fbTrigDelay\030\002 \001(\r"
-    "\022\020\n\010fbSeqSel\030\003 \001(\r\"\035\n\033GetRERIOFeadbackTe"
-    "stRequest\"S\n\034GetRERIOFeadbackTestRespons"
-    "e\022\014\n\004fbEn\030\001 \001(\r\022\023\n\013fbTrigDelay\030\002 \001(\r\022\020\n\010"
-    "fbSeqSel\030\003 \001(\r2\300\r\n\020CommonCMDService\022D\n\006S"
-    "etIDN\022\034.silicon_based.SetIDNRequest\032\034.si"
-    "licon_based.ParamResponse\022E\n\006GetIDN\022\034.si"
-    "licon_based.GetIDNRequest\032\035.silicon_base"
-    "d.GetIDNResponse\022Z\n\rGetDeviceInfo\022#.sili"
-    "con_based.GetDeviceInfoRequest\032$.silicon"
-    "_based.GetDeviceInfoResponse\022O\n\rSetDebug"
-    "Param\022 .silicon_based.DebugParamRequest\032"
-    "\034.silicon_based.ParamResponse\022O\n\rSetGPIO"
-    "Status\022 .silicon_based.GPIOStatusRequest"
-    "\032\034.silicon_based.ParamResponse\022N\n\rSetNet"
-    "CfgAddr\022\037.silicon_based.SetNetCfgRequest"
-    "\032\034.silicon_based.ParamResponse\022O\n\rGetNet"
-    "CfgAddr\022\037.silicon_based.GetNetCfgRequest"
-    "\032\035.silicon_based.NetCfgResponse\022I\n\013SetRe"
-    "gValue\022\034.silicon_based.RegSetRequest\032\034.s"
-    "ilicon_based.ParamResponse\022L\n\013GetRegValu"
-    "e\022\034.silicon_based.RegGetRequest\032\037.silico"
-    "n_based.RegValueResponse\022Q\n\017SetPCIERegVa"
-    "lue\022 .silicon_based.PCIERegSetRequest\032\034."
-    "silicon_based.ParamResponse\022X\n\017GetPCIERe"
-    "gValue\022 .silicon_based.PCIERegGetRequest"
-    "\032#.silicon_based.PCIERegValueResponse\022V\n"
-    "\rStreamDataSet\022#.silicon_based.SetStream"
-    "DataRequest\032\036.silicon_based.SetStreamRes"
-    "ult(\001\022V\n\rStreamDataGet\022#.silicon_based.G"
-    "etStreamDataRequest\032\036.silicon_based.GetS"
-    "treamResult0\001\022U\n\020SetDevTrigSource\022#.sili"
-    "con_based.SetTrigSourceRequest\032\034.silicon"
-    "_based.ParamResponse\022]\n\020GetDevTrigSource"
-    "\022#.silicon_based.GetTrigSourceRequest\032$."
-    "silicon_based.GetTrigSourceResponse\022S\n\017S"
-    "etDevTrigParam\022\".silicon_based.SetTrigPa"
-    "ramRequest\032\034.silicon_based.ParamResponse"
-    "\022Z\n\017GetDevTrigParam\022\".silicon_based.GetT"
-    "rigParamRequest\032#.silicon_based.GetTrigP"
-    "aramResponse\022P\n\014SetTrigStart\022\".silicon_b"
-    "ased.SetTrigStartRequest\032\034.silicon_based"
-    ".ParamResponse\022`\n\024SetRERIOFeadbackTest\022*"
-    ".silicon_based.SetRERIOFeadbackTestReque"
-    "st\032\034.silicon_based.ParamResponse\022o\n\024GetR"
-    "ERIOFeadbackTest\022*.silicon_based.GetRERI"
-    "OFeadbackTestRequest\032+.silicon_based.Get"
-    "RERIOFeadbackTestResponseb\006proto3"
+    "\r\"e\n\020SetNetCfgRequest\022\016\n\006dhcpEn\030\001 \001(\r\022\016\n"
+    "\006ipAddr\030\002 \001(\t\022\017\n\007netMask\030\003 \001(\t\022\017\n\007gateWa"
+    "y\030\004 \001(\t\022\017\n\007macAddr\030\005 \001(\t\"c\n\016NetCfgRespon"
+    "se\022\016\n\006dhcpEn\030\001 \001(\r\022\016\n\006ipAddr\030\002 \001(\t\022\017\n\007ne"
+    "tMask\030\003 \001(\t\022\017\n\007gateWay\030\004 \001(\t\022\017\n\007macAddr\030"
+    "\005 \001(\t\"\022\n\020GetNetCfgRequest\"0\n\rRegSetReque"
+    "st\022\017\n\007regAddr\030\001 \001(\004\022\016\n\006regVal\030\002 \001(\r\" \n\rR"
+    "egGetRequest\022\017\n\007regAddr\030\001 \001(\004\"B\n\021PCIEReg"
+    "SetRequest\022\014\n\004chip\030\001 \001(\r\022\017\n\007regAddr\030\002 \001("
+    "\004\022\016\n\006regVal\030\003 \001(\r\"2\n\021PCIERegGetRequest\022\014"
+    "\n\004chip\030\001 \001(\r\022\017\n\007regAddr\030\002 \001(\004\",\n\024PCIEReg"
+    "ValueResponse\022\024\n\014PCIERegValue\030\001 \001(\r\"$\n\020R"
+    "egValueResponse\022\020\n\010regValue\030\001 \001(\r\" \n\rPar"
+    "amResponse\022\017\n\007success\030\001 \001(\010\"\240\001\n\024SetStrea"
+    "mDataRequest\022\014\n\004chip\030\001 \001(\r\022\020\n\010streamID\030\002"
+    " \001(\r\022\025\n\rtotalPackages\030\003 \001(\r\022\026\n\016currentPa"
+    "ckage\030\004 \001(\r\022\030\n\020currentPackBytes\030\005 \001(\r\022\021\n"
+    "\tstartAddr\030\006 \001(\004\022\014\n\004data\030\007 \001(\014\"$\n\017SetStr"
+    "eamResult\022\021\n\tresvTotal\030\001 \001(\r\"]\n\024GetStrea"
+    "mDataRequest\022\014\n\004chip\030\001 \001(\r\022\020\n\010streamID\030\002"
+    " \001(\r\022\021\n\tstartAddr\030\003 \001(\004\022\022\n\nrequestLen\030\004 "
+    "\001(\r\"\215\001\n\017GetStreamResult\022\020\n\010streamID\030\001 \001("
+    "\r\022\025\n\rtotalPackages\030\002 \001(\r\022\026\n\016currentPacka"
+    "ge\030\003 \001(\r\022\030\n\020currentPackBytes\030\004 \001(\r\022\021\n\tst"
+    "artAddr\030\005 \001(\004\022\014\n\004data\030\006 \001(\014\"\026\n\024SetTrigSo"
+    "urceRequest\"\026\n\024GetTrigSourceRequest\"\027\n\025G"
+    "etTrigSourceResponse\"y\n\023SetTrigParamRequ"
+    "est\022\022\n\ntrigSource\030\001 \001(\r\022\024\n\014trigContinue\030"
+    "\002 \001(\r\022\021\n\ttrigTimes\030\003 \001(\r\022\022\n\ntrigPeriod\030\004"
+    " \001(\r\022\021\n\ttrigDelay\030\005 \001(\r\"\025\n\023GetTrigParamR"
+    "equest\"z\n\024GetTrigParamResponse\022\022\n\ntrigSo"
+    "urce\030\001 \001(\r\022\024\n\014trigContinue\030\002 \001(\r\022\021\n\ttrig"
+    "Times\030\003 \001(\r\022\022\n\ntrigPeriod\030\004 \001(\r\022\021\n\ttrigD"
+    "elay\030\005 \001(\r\"$\n\023SetTrigStartRequest\022\r\n\005sta"
+    "te\030\001 \001(\r\"R\n\033SetRERIOFeadbackTestRequest\022"
+    "\014\n\004fbEn\030\001 \001(\r\022\023\n\013fbTrigDelay\030\002 \001(\r\022\020\n\010fb"
+    "SeqSel\030\003 \001(\r\"\035\n\033GetRERIOFeadbackTestRequ"
+    "est\"S\n\034GetRERIOFeadbackTestResponse\022\014\n\004f"
+    "bEn\030\001 \001(\r\022\023\n\013fbTrigDelay\030\002 \001(\r\022\020\n\010fbSeqS"
+    "el\030\003 \001(\r2\300\r\n\020CommonCMDService\022D\n\006SetIDN\022"
+    "\034.silicon_based.SetIDNRequest\032\034.silicon_"
+    "based.ParamResponse\022E\n\006GetIDN\022\034.silicon_"
+    "based.GetIDNRequest\032\035.silicon_based.GetI"
+    "DNResponse\022Z\n\rGetDeviceInfo\022#.silicon_ba"
+    "sed.GetDeviceInfoRequest\032$.silicon_based"
+    ".GetDeviceInfoResponse\022O\n\rSetDebugParam\022"
+    " .silicon_based.DebugParamRequest\032\034.sili"
+    "con_based.ParamResponse\022O\n\rSetGPIOStatus"
+    "\022 .silicon_based.GPIOStatusRequest\032\034.sil"
+    "icon_based.ParamResponse\022N\n\rSetNetCfgAdd"
+    "r\022\037.silicon_based.SetNetCfgRequest\032\034.sil"
+    "icon_based.ParamResponse\022O\n\rGetNetCfgAdd"
+    "r\022\037.silicon_based.GetNetCfgRequest\032\035.sil"
+    "icon_based.NetCfgResponse\022I\n\013SetRegValue"
+    "\022\034.silicon_based.RegSetRequest\032\034.silicon"
+    "_based.ParamResponse\022L\n\013GetRegValue\022\034.si"
+    "licon_based.RegGetRequest\032\037.silicon_base"
+    "d.RegValueResponse\022Q\n\017SetPCIERegValue\022 ."
+    "silicon_based.PCIERegSetRequest\032\034.silico"
+    "n_based.ParamResponse\022X\n\017GetPCIERegValue"
+    "\022 .silicon_based.PCIERegGetRequest\032#.sil"
+    "icon_based.PCIERegValueResponse\022V\n\rStrea"
+    "mDataSet\022#.silicon_based.SetStreamDataRe"
+    "quest\032\036.silicon_based.SetStreamResult(\001\022"
+    "V\n\rStreamDataGet\022#.silicon_based.GetStre"
+    "amDataRequest\032\036.silicon_based.GetStreamR"
+    "esult0\001\022U\n\020SetDevTrigSource\022#.silicon_ba"
+    "sed.SetTrigSourceRequest\032\034.silicon_based"
+    ".ParamResponse\022]\n\020GetDevTrigSource\022#.sil"
+    "icon_based.GetTrigSourceRequest\032$.silico"
+    "n_based.GetTrigSourceResponse\022S\n\017SetDevT"
+    "rigParam\022\".silicon_based.SetTrigParamReq"
+    "uest\032\034.silicon_based.ParamResponse\022Z\n\017Ge"
+    "tDevTrigParam\022\".silicon_based.GetTrigPar"
+    "amRequest\032#.silicon_based.GetTrigParamRe"
+    "sponse\022P\n\014SetTrigStart\022\".silicon_based.S"
+    "etTrigStartRequest\032\034.silicon_based.Param"
+    "Response\022`\n\024SetRERIOFeadbackTest\022*.silic"
+    "on_based.SetRERIOFeadbackTestRequest\032\034.s"
+    "ilicon_based.ParamResponse\022o\n\024GetRERIOFe"
+    "adbackTest\022*.silicon_based.GetRERIOFeadb"
+    "ackTestRequest\032+.silicon_based.GetRERIOF"
+    "eadbackTestResponseb\006proto3"
 };
 static ::absl::once_flag descriptor_table_common_5fcmd_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_common_5fcmd_2eproto = {
     false,
     false,
-    3673,
+    3707,
     descriptor_table_protodef_common_5fcmd_2eproto,
     "common_cmd.proto",
     &descriptor_table_common_5fcmd_2eproto_once,
@@ -2789,6 +2798,7 @@ inline PROTOBUF_NDEBUG_INLINE SetNetCfgRequest::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
     const Impl_& from, const ::silicon_based::SetNetCfgRequest& from_msg)
       : ipaddr_(arena, from.ipaddr_),
+        netmask_(arena, from.netmask_),
         gateway_(arena, from.gateway_),
         macaddr_(arena, from.macaddr_),
         _cached_size_{0} {}
@@ -2814,6 +2824,7 @@ inline PROTOBUF_NDEBUG_INLINE SetNetCfgRequest::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* arena)
       : ipaddr_(arena),
+        netmask_(arena),
         gateway_(arena),
         macaddr_(arena),
         _cached_size_{0} {}
@@ -2831,6 +2842,7 @@ inline void SetNetCfgRequest::SharedDtor(MessageLite& self) {
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.ipaddr_.Destroy();
+  this_._impl_.netmask_.Destroy();
   this_._impl_.gateway_.Destroy();
   this_._impl_.macaddr_.Destroy();
   this_._impl_.~Impl_();
@@ -2872,15 +2884,15 @@ const ::google::protobuf::internal::ClassData* SetNetCfgRequest::GetClassData() 
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 4, 0, 59, 2> SetNetCfgRequest::_table_ = {
+const ::_pbi::TcParseTable<3, 5, 0, 66, 2> SetNetCfgRequest::_table_ = {
   {
     0,  // no _has_bits_
     0, // no _extensions_
-    4, 24,  // max_field_number, fast_idx_mask
+    5, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967280,  // skipmap
+    4294967264,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    4,  // num_field_entries
+    5,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     _class_data_.base(),
@@ -2890,18 +2902,24 @@ const ::_pbi::TcParseTable<2, 4, 0, 59, 2> SetNetCfgRequest::_table_ = {
     ::_pbi::TcParser::GetTable<::silicon_based::SetNetCfgRequest>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string macAddr = 4;
-    {::_pbi::TcParser::FastUS1,
-     {34, 63, 0, PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.macaddr_)}},
+    {::_pbi::TcParser::MiniParse, {}},
     // uint32 dhcpEn = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SetNetCfgRequest, _impl_.dhcpen_), 63>(),
      {8, 63, 0, PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.dhcpen_)}},
     // string ipAddr = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 63, 0, PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.ipaddr_)}},
-    // string gateWay = 3;
+    // string netMask = 3;
     {::_pbi::TcParser::FastUS1,
-     {26, 63, 0, PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.gateway_)}},
+     {26, 63, 0, PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.netmask_)}},
+    // string gateWay = 4;
+    {::_pbi::TcParser::FastUS1,
+     {34, 63, 0, PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.gateway_)}},
+    // string macAddr = 5;
+    {::_pbi::TcParser::FastUS1,
+     {42, 63, 0, PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.macaddr_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
@@ -2911,18 +2929,22 @@ const ::_pbi::TcParseTable<2, 4, 0, 59, 2> SetNetCfgRequest::_table_ = {
     // string ipAddr = 2;
     {PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.ipaddr_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string gateWay = 3;
+    // string netMask = 3;
+    {PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.netmask_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string gateWay = 4;
     {PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.gateway_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string macAddr = 4;
+    // string macAddr = 5;
     {PROTOBUF_FIELD_OFFSET(SetNetCfgRequest, _impl_.macaddr_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
   {{
-    "\36\0\6\7\7\0\0\0"
+    "\36\0\6\7\7\7\0\0"
     "silicon_based.SetNetCfgRequest"
     "ipAddr"
+    "netMask"
     "gateWay"
     "macAddr"
   }},
@@ -2936,6 +2958,7 @@ PROTOBUF_NOINLINE void SetNetCfgRequest::Clear() {
   (void) cached_has_bits;
 
   _impl_.ipaddr_.ClearToEmpty();
+  _impl_.netmask_.ClearToEmpty();
   _impl_.gateway_.ClearToEmpty();
   _impl_.macaddr_.ClearToEmpty();
   _impl_.dhcpen_ = 0u;
@@ -2972,20 +2995,28 @@ PROTOBUF_NOINLINE void SetNetCfgRequest::Clear() {
             target = stream->WriteStringMaybeAliased(2, _s, target);
           }
 
-          // string gateWay = 3;
+          // string netMask = 3;
+          if (!this_._internal_netmask().empty()) {
+            const std::string& _s = this_._internal_netmask();
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "silicon_based.SetNetCfgRequest.netMask");
+            target = stream->WriteStringMaybeAliased(3, _s, target);
+          }
+
+          // string gateWay = 4;
           if (!this_._internal_gateway().empty()) {
             const std::string& _s = this_._internal_gateway();
             ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
                 _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "silicon_based.SetNetCfgRequest.gateWay");
-            target = stream->WriteStringMaybeAliased(3, _s, target);
+            target = stream->WriteStringMaybeAliased(4, _s, target);
           }
 
-          // string macAddr = 4;
+          // string macAddr = 5;
           if (!this_._internal_macaddr().empty()) {
             const std::string& _s = this_._internal_macaddr();
             ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
                 _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "silicon_based.SetNetCfgRequest.macAddr");
-            target = stream->WriteStringMaybeAliased(4, _s, target);
+            target = stream->WriteStringMaybeAliased(5, _s, target);
           }
 
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -3018,12 +3049,17 @@ PROTOBUF_NOINLINE void SetNetCfgRequest::Clear() {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                               this_._internal_ipaddr());
             }
-            // string gateWay = 3;
+            // string netMask = 3;
+            if (!this_._internal_netmask().empty()) {
+              total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                              this_._internal_netmask());
+            }
+            // string gateWay = 4;
             if (!this_._internal_gateway().empty()) {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                               this_._internal_gateway());
             }
-            // string macAddr = 4;
+            // string macAddr = 5;
             if (!this_._internal_macaddr().empty()) {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                               this_._internal_macaddr());
@@ -3048,6 +3084,9 @@ void SetNetCfgRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const 
 
   if (!from._internal_ipaddr().empty()) {
     _this->_internal_set_ipaddr(from._internal_ipaddr());
+  }
+  if (!from._internal_netmask().empty()) {
+    _this->_internal_set_netmask(from._internal_netmask());
   }
   if (!from._internal_gateway().empty()) {
     _this->_internal_set_gateway(from._internal_gateway());
@@ -3075,6 +3114,7 @@ void SetNetCfgRequest::InternalSwap(SetNetCfgRequest* PROTOBUF_RESTRICT other) {
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.ipaddr_, &other->_impl_.ipaddr_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.netmask_, &other->_impl_.netmask_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.gateway_, &other->_impl_.gateway_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.macaddr_, &other->_impl_.macaddr_, arena);
         swap(_impl_.dhcpen_, other->_impl_.dhcpen_);
@@ -3102,6 +3142,7 @@ inline PROTOBUF_NDEBUG_INLINE NetCfgResponse::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility, ::google::protobuf::Arena* arena,
     const Impl_& from, const ::silicon_based::NetCfgResponse& from_msg)
       : ipaddr_(arena, from.ipaddr_),
+        netmask_(arena, from.netmask_),
         gateway_(arena, from.gateway_),
         macaddr_(arena, from.macaddr_),
         _cached_size_{0} {}
@@ -3127,6 +3168,7 @@ inline PROTOBUF_NDEBUG_INLINE NetCfgResponse::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* arena)
       : ipaddr_(arena),
+        netmask_(arena),
         gateway_(arena),
         macaddr_(arena),
         _cached_size_{0} {}
@@ -3144,6 +3186,7 @@ inline void NetCfgResponse::SharedDtor(MessageLite& self) {
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.ipaddr_.Destroy();
+  this_._impl_.netmask_.Destroy();
   this_._impl_.gateway_.Destroy();
   this_._impl_.macaddr_.Destroy();
   this_._impl_.~Impl_();
@@ -3185,15 +3228,15 @@ const ::google::protobuf::internal::ClassData* NetCfgResponse::GetClassData() co
   return _class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 4, 0, 57, 2> NetCfgResponse::_table_ = {
+const ::_pbi::TcParseTable<3, 5, 0, 64, 2> NetCfgResponse::_table_ = {
   {
     0,  // no _has_bits_
     0, // no _extensions_
-    4, 24,  // max_field_number, fast_idx_mask
+    5, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967280,  // skipmap
+    4294967264,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    4,  // num_field_entries
+    5,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     _class_data_.base(),
@@ -3203,18 +3246,24 @@ const ::_pbi::TcParseTable<2, 4, 0, 57, 2> NetCfgResponse::_table_ = {
     ::_pbi::TcParser::GetTable<::silicon_based::NetCfgResponse>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // string macAddr = 4;
-    {::_pbi::TcParser::FastUS1,
-     {34, 63, 0, PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.macaddr_)}},
+    {::_pbi::TcParser::MiniParse, {}},
     // uint32 dhcpEn = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(NetCfgResponse, _impl_.dhcpen_), 63>(),
      {8, 63, 0, PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.dhcpen_)}},
     // string ipAddr = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 63, 0, PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.ipaddr_)}},
-    // string gateWay = 3;
+    // string netMask = 3;
     {::_pbi::TcParser::FastUS1,
-     {26, 63, 0, PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.gateway_)}},
+     {26, 63, 0, PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.netmask_)}},
+    // string gateWay = 4;
+    {::_pbi::TcParser::FastUS1,
+     {34, 63, 0, PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.gateway_)}},
+    // string macAddr = 5;
+    {::_pbi::TcParser::FastUS1,
+     {42, 63, 0, PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.macaddr_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
@@ -3224,18 +3273,22 @@ const ::_pbi::TcParseTable<2, 4, 0, 57, 2> NetCfgResponse::_table_ = {
     // string ipAddr = 2;
     {PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.ipaddr_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string gateWay = 3;
+    // string netMask = 3;
+    {PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.netmask_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string gateWay = 4;
     {PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.gateway_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string macAddr = 4;
+    // string macAddr = 5;
     {PROTOBUF_FIELD_OFFSET(NetCfgResponse, _impl_.macaddr_), 0, 0,
     (0 | ::_fl::kFcSingular | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
   {{
-    "\34\0\6\7\7\0\0\0"
+    "\34\0\6\7\7\7\0\0"
     "silicon_based.NetCfgResponse"
     "ipAddr"
+    "netMask"
     "gateWay"
     "macAddr"
   }},
@@ -3249,6 +3302,7 @@ PROTOBUF_NOINLINE void NetCfgResponse::Clear() {
   (void) cached_has_bits;
 
   _impl_.ipaddr_.ClearToEmpty();
+  _impl_.netmask_.ClearToEmpty();
   _impl_.gateway_.ClearToEmpty();
   _impl_.macaddr_.ClearToEmpty();
   _impl_.dhcpen_ = 0u;
@@ -3285,20 +3339,28 @@ PROTOBUF_NOINLINE void NetCfgResponse::Clear() {
             target = stream->WriteStringMaybeAliased(2, _s, target);
           }
 
-          // string gateWay = 3;
+          // string netMask = 3;
+          if (!this_._internal_netmask().empty()) {
+            const std::string& _s = this_._internal_netmask();
+            ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+                _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "silicon_based.NetCfgResponse.netMask");
+            target = stream->WriteStringMaybeAliased(3, _s, target);
+          }
+
+          // string gateWay = 4;
           if (!this_._internal_gateway().empty()) {
             const std::string& _s = this_._internal_gateway();
             ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
                 _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "silicon_based.NetCfgResponse.gateWay");
-            target = stream->WriteStringMaybeAliased(3, _s, target);
+            target = stream->WriteStringMaybeAliased(4, _s, target);
           }
 
-          // string macAddr = 4;
+          // string macAddr = 5;
           if (!this_._internal_macaddr().empty()) {
             const std::string& _s = this_._internal_macaddr();
             ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
                 _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "silicon_based.NetCfgResponse.macAddr");
-            target = stream->WriteStringMaybeAliased(4, _s, target);
+            target = stream->WriteStringMaybeAliased(5, _s, target);
           }
 
           if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -3331,12 +3393,17 @@ PROTOBUF_NOINLINE void NetCfgResponse::Clear() {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                               this_._internal_ipaddr());
             }
-            // string gateWay = 3;
+            // string netMask = 3;
+            if (!this_._internal_netmask().empty()) {
+              total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                              this_._internal_netmask());
+            }
+            // string gateWay = 4;
             if (!this_._internal_gateway().empty()) {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                               this_._internal_gateway());
             }
-            // string macAddr = 4;
+            // string macAddr = 5;
             if (!this_._internal_macaddr().empty()) {
               total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                               this_._internal_macaddr());
@@ -3361,6 +3428,9 @@ void NetCfgResponse::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::
 
   if (!from._internal_ipaddr().empty()) {
     _this->_internal_set_ipaddr(from._internal_ipaddr());
+  }
+  if (!from._internal_netmask().empty()) {
+    _this->_internal_set_netmask(from._internal_netmask());
   }
   if (!from._internal_gateway().empty()) {
     _this->_internal_set_gateway(from._internal_gateway());
@@ -3388,6 +3458,7 @@ void NetCfgResponse::InternalSwap(NetCfgResponse* PROTOBUF_RESTRICT other) {
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.ipaddr_, &other->_impl_.ipaddr_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.netmask_, &other->_impl_.netmask_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.gateway_, &other->_impl_.gateway_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.macaddr_, &other->_impl_.macaddr_, arena);
         swap(_impl_.dhcpen_, other->_impl_.dhcpen_);

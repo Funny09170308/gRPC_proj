@@ -1558,8 +1558,9 @@ class SetNetCfgRequest final
   // accessors -------------------------------------------------------
   enum : int {
     kIpAddrFieldNumber = 2,
-    kGateWayFieldNumber = 3,
-    kMacAddrFieldNumber = 4,
+    kNetMaskFieldNumber = 3,
+    kGateWayFieldNumber = 4,
+    kMacAddrFieldNumber = 5,
     kDhcpEnFieldNumber = 1,
   };
   // string ipAddr = 2;
@@ -1578,7 +1579,23 @@ class SetNetCfgRequest final
   std::string* _internal_mutable_ipaddr();
 
   public:
-  // string gateWay = 3;
+  // string netMask = 3;
+  void clear_netmask() ;
+  const std::string& netmask() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_netmask(Arg_&& arg, Args_... args);
+  std::string* mutable_netmask();
+  PROTOBUF_NODISCARD std::string* release_netmask();
+  void set_allocated_netmask(std::string* value);
+
+  private:
+  const std::string& _internal_netmask() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_netmask(
+      const std::string& value);
+  std::string* _internal_mutable_netmask();
+
+  public:
+  // string gateWay = 4;
   void clear_gateway() ;
   const std::string& gateway() const;
   template <typename Arg_ = const std::string&, typename... Args_>
@@ -1594,7 +1611,7 @@ class SetNetCfgRequest final
   std::string* _internal_mutable_gateway();
 
   public:
-  // string macAddr = 4;
+  // string macAddr = 5;
   void clear_macaddr() ;
   const std::string& macaddr() const;
   template <typename Arg_ = const std::string&, typename... Args_>
@@ -1625,8 +1642,8 @@ class SetNetCfgRequest final
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      2, 4, 0,
-      59, 2>
+      3, 5, 0,
+      66, 2>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -1644,6 +1661,7 @@ class SetNetCfgRequest final
                           ::google::protobuf::Arena* arena, const Impl_& from,
                           const SetNetCfgRequest& from_msg);
     ::google::protobuf::internal::ArenaStringPtr ipaddr_;
+    ::google::protobuf::internal::ArenaStringPtr netmask_;
     ::google::protobuf::internal::ArenaStringPtr gateway_;
     ::google::protobuf::internal::ArenaStringPtr macaddr_;
     ::uint32_t dhcpen_;
@@ -3385,8 +3403,9 @@ class NetCfgResponse final
   // accessors -------------------------------------------------------
   enum : int {
     kIpAddrFieldNumber = 2,
-    kGateWayFieldNumber = 3,
-    kMacAddrFieldNumber = 4,
+    kNetMaskFieldNumber = 3,
+    kGateWayFieldNumber = 4,
+    kMacAddrFieldNumber = 5,
     kDhcpEnFieldNumber = 1,
   };
   // string ipAddr = 2;
@@ -3405,7 +3424,23 @@ class NetCfgResponse final
   std::string* _internal_mutable_ipaddr();
 
   public:
-  // string gateWay = 3;
+  // string netMask = 3;
+  void clear_netmask() ;
+  const std::string& netmask() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_netmask(Arg_&& arg, Args_... args);
+  std::string* mutable_netmask();
+  PROTOBUF_NODISCARD std::string* release_netmask();
+  void set_allocated_netmask(std::string* value);
+
+  private:
+  const std::string& _internal_netmask() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_netmask(
+      const std::string& value);
+  std::string* _internal_mutable_netmask();
+
+  public:
+  // string gateWay = 4;
   void clear_gateway() ;
   const std::string& gateway() const;
   template <typename Arg_ = const std::string&, typename... Args_>
@@ -3421,7 +3456,7 @@ class NetCfgResponse final
   std::string* _internal_mutable_gateway();
 
   public:
-  // string macAddr = 4;
+  // string macAddr = 5;
   void clear_macaddr() ;
   const std::string& macaddr() const;
   template <typename Arg_ = const std::string&, typename... Args_>
@@ -3452,8 +3487,8 @@ class NetCfgResponse final
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      2, 4, 0,
-      57, 2>
+      3, 5, 0,
+      64, 2>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -3471,6 +3506,7 @@ class NetCfgResponse final
                           ::google::protobuf::Arena* arena, const Impl_& from,
                           const NetCfgResponse& from_msg);
     ::google::protobuf::internal::ArenaStringPtr ipaddr_;
+    ::google::protobuf::internal::ArenaStringPtr netmask_;
     ::google::protobuf::internal::ArenaStringPtr gateway_;
     ::google::protobuf::internal::ArenaStringPtr macaddr_;
     ::uint32_t dhcpen_;
@@ -6677,7 +6713,55 @@ inline void SetNetCfgRequest::set_allocated_ipaddr(std::string* value) {
   // @@protoc_insertion_point(field_set_allocated:silicon_based.SetNetCfgRequest.ipAddr)
 }
 
-// string gateWay = 3;
+// string netMask = 3;
+inline void SetNetCfgRequest::clear_netmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.netmask_.ClearToEmpty();
+}
+inline const std::string& SetNetCfgRequest::netmask() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:silicon_based.SetNetCfgRequest.netMask)
+  return _internal_netmask();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void SetNetCfgRequest::set_netmask(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.netmask_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:silicon_based.SetNetCfgRequest.netMask)
+}
+inline std::string* SetNetCfgRequest::mutable_netmask() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_netmask();
+  // @@protoc_insertion_point(field_mutable:silicon_based.SetNetCfgRequest.netMask)
+  return _s;
+}
+inline const std::string& SetNetCfgRequest::_internal_netmask() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.netmask_.Get();
+}
+inline void SetNetCfgRequest::_internal_set_netmask(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.netmask_.Set(value, GetArena());
+}
+inline std::string* SetNetCfgRequest::_internal_mutable_netmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.netmask_.Mutable( GetArena());
+}
+inline std::string* SetNetCfgRequest::release_netmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:silicon_based.SetNetCfgRequest.netMask)
+  return _impl_.netmask_.Release();
+}
+inline void SetNetCfgRequest::set_allocated_netmask(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.netmask_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.netmask_.IsDefault()) {
+    _impl_.netmask_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:silicon_based.SetNetCfgRequest.netMask)
+}
+
+// string gateWay = 4;
 inline void SetNetCfgRequest::clear_gateway() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.gateway_.ClearToEmpty();
@@ -6725,7 +6809,7 @@ inline void SetNetCfgRequest::set_allocated_gateway(std::string* value) {
   // @@protoc_insertion_point(field_set_allocated:silicon_based.SetNetCfgRequest.gateWay)
 }
 
-// string macAddr = 4;
+// string macAddr = 5;
 inline void SetNetCfgRequest::clear_macaddr() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.macaddr_.ClearToEmpty();
@@ -6847,7 +6931,55 @@ inline void NetCfgResponse::set_allocated_ipaddr(std::string* value) {
   // @@protoc_insertion_point(field_set_allocated:silicon_based.NetCfgResponse.ipAddr)
 }
 
-// string gateWay = 3;
+// string netMask = 3;
+inline void NetCfgResponse::clear_netmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.netmask_.ClearToEmpty();
+}
+inline const std::string& NetCfgResponse::netmask() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:silicon_based.NetCfgResponse.netMask)
+  return _internal_netmask();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void NetCfgResponse::set_netmask(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.netmask_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:silicon_based.NetCfgResponse.netMask)
+}
+inline std::string* NetCfgResponse::mutable_netmask() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_netmask();
+  // @@protoc_insertion_point(field_mutable:silicon_based.NetCfgResponse.netMask)
+  return _s;
+}
+inline const std::string& NetCfgResponse::_internal_netmask() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.netmask_.Get();
+}
+inline void NetCfgResponse::_internal_set_netmask(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.netmask_.Set(value, GetArena());
+}
+inline std::string* NetCfgResponse::_internal_mutable_netmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.netmask_.Mutable( GetArena());
+}
+inline std::string* NetCfgResponse::release_netmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:silicon_based.NetCfgResponse.netMask)
+  return _impl_.netmask_.Release();
+}
+inline void NetCfgResponse::set_allocated_netmask(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.netmask_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.netmask_.IsDefault()) {
+    _impl_.netmask_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:silicon_based.NetCfgResponse.netMask)
+}
+
+// string gateWay = 4;
 inline void NetCfgResponse::clear_gateway() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.gateway_.ClearToEmpty();
@@ -6895,7 +7027,7 @@ inline void NetCfgResponse::set_allocated_gateway(std::string* value) {
   // @@protoc_insertion_point(field_set_allocated:silicon_based.NetCfgResponse.gateWay)
 }
 
-// string macAddr = 4;
+// string macAddr = 5;
 inline void NetCfgResponse::clear_macaddr() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.macaddr_.ClearToEmpty();

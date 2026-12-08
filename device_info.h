@@ -10,7 +10,7 @@
 #define _IO volatile
 
 #include "stdint.h"
-#define CURRENT_SOFTWARE_VERSION "Ver0.2.0"
+#define SOFTWARE_VERSION "Ver0.2.0"
 #define VENDER_NAME "ZWDX"
 
 // ===================== 设备支持的子卡类型 ===================== //
@@ -31,26 +31,30 @@
 
 // 设备类型, 与设备型号对其, 用于区分机箱可识别的组合卡件类型
 #define DEV_AWG1010_08_LNQA1010 1 // 2通道AWG&4通道QA
-#define DEV_AWG3000LN_12 2        // 4通道AWG&
+#define DEV_AWG3000LN_12 2        // 4通道AWG
+#define DEV_QCS520 3
 
 // 最终设备定义, 设备特性由此区分
 #define DEVICE_TYPE DEV_AWG3000LN_12
 
 // 设备特性区分, 差异化的全局定义在此处
-#if (DEVICE_TYPE == DEV_AWG1010_08_LNQA1010)
 // 当前编译版本适合哪些子卡
-// 适配2AWG卡件和4通道QA组成的设备
+#if (DEVICE_TYPE == DEV_AWG1010_08_LNQA1010)
+// 适配2通道AWG卡件和4通道QA组成的设备
 #define CURRENT_DEV_SUPPORT "4chQA_2chAWG"
 #define DEVICE_AWG_CH_NUM BOARD_AWG_2CH_CHANNEL_NUM
 #define DEVICE_QA_IN_CH_NUM BOARD_QA_IN_CHANNEL_NUM
 #define DEVICE_QA_OUT_CH_NUM BOARD_QA_OUT_CHANNEL_NUM
 #elif (DEVICE_TYPE == DEV_AWG3000LN_12)
+// 适配4通道AWG卡件和4通道QA组成的设备
 #define CURRENT_DEV_SUPPORT "4chQA_4chAWG"
 #define DEVICE_AWG_CH_NUM BOARD_AWG_4CH_CHANNEL_NUM
 #define DEVICE_QA_IN_CH_NUM BOARD_QA_IN_CHANNEL_NUM
 #define DEVICE_QA_OUT_CH_NUM BOARD_QA_OUT_CHANNEL_NUM
 #else
 #endif
+
+#define CURRENT_SOFTWARE_VERSION  CURRENT_DEV_SUPPORT "_" SOFTWARE_VERSION
 // ===================== 设备类型定义 ===================== //
 
 #define SLAVE_USE_PCIE 1

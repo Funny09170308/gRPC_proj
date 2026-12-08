@@ -65,16 +65,18 @@ message SetNetCfgRequest
 {
     uint32 dhcpEn = 1;
     string ipAddr = 2;
-    string gateWay = 3;
-    string macAddr = 4;
+    string netMask = 3;
+    string gateWay = 4;
+    string macAddr = 5;
 }
 
 message NetCfgResponse
 {
     uint32 dhcpEn = 1;
     string ipAddr = 2;
-    string gateWay = 3;
-    string macAddr = 4;
+    string netMask = 3;
+    string gateWay = 4;
+    string macAddr = 5;
 }
 
 

@@ -263,102 +263,101 @@ int sys_gpio_set_value(int gpio_num, int value)
 }
 
 void set_static_ip_networkctl(const char *interface,
-    const char *ip,
-    const char *gateway,
-    const char *netmask,
-    const char *mac)
+                              const char *ip,
+                              const char *gateway,
+                              const char *netmask,
+                              const char *mac)
 {
-char conf_path[128];
+    char conf_path[128];
 
-// 配置文件路径
-snprintf(conf_path, sizeof(conf_path),
-"%s/10-%s.network",
-C_OVERLAY_NET_CONFIG_PATH,
-interface);
+    // 配置文件路径
+    snprintf(conf_path, sizeof(conf_path),
+             "%s/10-%s.network",
+             C_OVERLAY_NET_CONFIG_PATH,
+             interface);
 
-// 直接打开正式配置文件，存在则清空，不存在则创建
-FILE *fp = fopen(conf_path, "w");
+    // 直接打开正式配置文件，存在则清空，不存在则创建
+    FILE *fp = fopen(conf_path, "w");
 
-if (fp == NULL)
-{
-P_LOG_ERROR("open conf file failed: %s", conf_path);
-return;
+    if (fp == NULL)
+    {
+        P_LOG_ERROR("open conf file failed: %s", conf_path);
+        return;
+    }
+
+    /*
+     * systemd-networkd static IP configuration
+     *
+     * [Match]
+     * Name=end0
+     *
+     * [Link]
+     * MACAddress=xx:xx:xx:xx:xx:xx
+     *
+     * [Network]
+     * Address=192.168.1.100/24
+     * Gateway=192.168.1.1
+     */
+
+    fprintf(fp, "[Match]\n");
+    fprintf(fp, "Name=%s\n", interface);
+
+    fprintf(fp, "\n[Link]\n");
+    fprintf(fp, "MACAddress=%s\n", mac);
+
+    fprintf(fp, "\n[Network]\n");
+
+    if (strcmp(netmask, "255.255.255.0") == 0)
+    {
+        fprintf(fp, "Address=%s/24\n", ip);
+    }
+    else if (strcmp(netmask, "255.255.0.0") == 0)
+    {
+        fprintf(fp, "Address=%s/16\n", ip);
+    }
+    else if (strcmp(netmask, "255.0.0.0") == 0)
+    {
+        fprintf(fp, "Address=%s/8\n", ip);
+    }
+    else
+    {
+        P_LOG_WARNING("unsupported netmask %s, fallback /24", netmask);
+        fprintf(fp, "Address=%s/24\n", ip);
+    }
+
+    fprintf(fp, "Gateway=%s\n", gateway);
+
+    // 检查文件写入结果
+    if (ferror(fp))
+    {
+        P_LOG_ERROR("write conf file failed: %s", conf_path);
+        fclose(fp);
+        return;
+    }
+
+    if (fclose(fp) != 0)
+    {
+        P_LOG_ERROR("close conf file failed: %s", conf_path);
+        return;
+    }
+
+    // 通知 systemd-networkd 重载配置
+    int ret = system("networkctl reload");
+    ret += system("networkctl reconfigure end0");
+    if (ret != 0)
+    {
+        P_LOG_WARNING("networkctl reload failed, return: %d", ret);
+    }
+
+    P_LOG_INFO("systemd-networkd reload done, %s static ip: %s gw: %s",
+               interface, ip, gateway);
+
+    printf("Static IP config for %s completed:\n", interface);
+    printf("  IP: %s\n", ip);
+    printf("  Gateway: %s\n", gateway);
+    printf("  Netmask: %s\n", netmask);
+    printf("  MAC: %s\n", mac);
 }
-
-/*
-* systemd-networkd static IP configuration
-*
-* [Match]
-* Name=end0
-*
-* [Link]
-* MACAddress=xx:xx:xx:xx:xx:xx
-*
-* [Network]
-* Address=192.168.1.100/24
-* Gateway=192.168.1.1
-*/
-
-fprintf(fp, "[Match]\n");
-fprintf(fp, "Name=%s\n", interface);
-
-fprintf(fp, "\n[Link]\n");
-fprintf(fp, "MACAddress=%s\n", mac);
-
-fprintf(fp, "\n[Network]\n");
-
-if (strcmp(netmask, "255.255.255.0") == 0)
-{
-fprintf(fp, "Address=%s/24\n", ip);
-}
-else if (strcmp(netmask, "255.255.0.0") == 0)
-{
-fprintf(fp, "Address=%s/16\n", ip);
-}
-else if (strcmp(netmask, "255.0.0.0") == 0)
-{
-fprintf(fp, "Address=%s/8\n", ip);
-}
-else
-{
-P_LOG_WARNING("unsupported netmask %s, fallback /24", netmask);
-fprintf(fp, "Address=%s/24\n", ip);
-}
-
-fprintf(fp, "Gateway=%s\n", gateway);
-
-// 检查文件写入结果
-if (ferror(fp))
-{
-P_LOG_ERROR("write conf file failed: %s", conf_path);
-fclose(fp);
-return;
-}
-
-if (fclose(fp) != 0)
-{
-P_LOG_ERROR("close conf file failed: %s", conf_path);
-return;
-}
-
-// 通知 systemd-networkd 重载配置
-int ret = system("networkctl reload");
-ret += system("networkctl reconfigure end0");
-if (ret != 0)
-{
-P_LOG_WARNING("networkctl reload failed, return: %d", ret);
-}
-
-P_LOG_INFO("systemd-networkd reload done, %s static ip: %s gw: %s",
-interface, ip, gateway);
-
-printf("Static IP config for %s completed:\n", interface);
-printf("  IP: %s\n", ip);
-printf("  Gateway: %s\n", gateway);
-printf("  Netmask: %s\n", netmask);
-printf("  MAC: %s\n", mac);
-}
-
 
 int set_dhcp_ip_networkctl(const char *interface, const char *mac)
 {

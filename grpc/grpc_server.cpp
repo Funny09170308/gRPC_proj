@@ -126,19 +126,28 @@ Status CommonCMDServiceImpl::SetNetCfgAddr(ServerContext *context,
 {
     uint32_t dhcpEn = request->dhcpen();
     string ipAddr = request->ipaddr();
+    string netMask = request->netmask();
     string gateWay = request->gateway();
     string macAddr = request->macaddr();
-    P_LOG_DEBUG("Set Net Config: dhcpen = %s, ip = %s, gateway = %s, macaddr = %s",
+    P_LOG_DEBUG("Set Net Config: dhcpen = %s, ip = %s, netmask = %s, gateway = %s, macaddr = %s",
                 (dhcpEn == 1) ? "Enable" : "Disable",
                 ipAddr.c_str(),
+                netMask.c_str(),
                 gateWay.c_str(),
                 macAddr.c_str());
     systemConfig_t *deviceCfg;
     get_device_config(&deviceCfg);
     deviceCfg->dhcpen = dhcpEn;
-    memcpy(deviceCfg->ip, ipAddr.c_str(), sizeof(ipAddr));
-    memcpy(deviceCfg->gw, gateWay.c_str(), sizeof(gateWay));
-    memcpy(deviceCfg->mac, macAddr.c_str(), sizeof(macAddr));
+    snprintf(deviceCfg->ip, sizeof(deviceCfg->ip), "%s", ipAddr.c_str());
+    snprintf(deviceCfg->gw, sizeof(deviceCfg->gw), "%s", gateWay.c_str());
+    snprintf(deviceCfg->mask, sizeof(deviceCfg->mask), "%s", netMask.c_str());
+    snprintf(deviceCfg->mac, sizeof(deviceCfg->mac), "%s", macAddr.c_str());
+    P_LOG_DEBUG("Set Net Config: dhcpen = %s, ip = %s, netmask = %s, gateway = %s, macaddr = %s",
+                (dhcpEn == 1) ? "Enable" : "Disable",
+                ipAddr.c_str(),
+                netMask.c_str(),
+                gateWay.c_str(),
+                macAddr.c_str());
     save_device_config(DEVICE_CONFIG_PATH, deviceCfg);
     response->set_success(true);
     return Status::OK;
@@ -154,12 +163,15 @@ Status CommonCMDServiceImpl::GetNetCfgAddr(ServerContext *context,
     uint32_t dhcpEn = deviceCfg->dhcpen;
     char ipAddr[IP_STR_LEN];
     char gateWay[IP_STR_LEN];
+    char netMask[IP_STR_LEN];
     char macAddr[MAC_STR_LEN];
     memcpy(ipAddr, deviceCfg->ip, IP_STR_LEN);
+    memcpy(netMask, deviceCfg->mask, IP_STR_LEN);
     memcpy(gateWay, deviceCfg->gw, IP_STR_LEN);
     memcpy(macAddr, deviceCfg->mac, MAC_STR_LEN);
     response->set_dhcpen(dhcpEn);
     response->set_ipaddr(ipAddr);
+    response->set_netmask(netMask);
     response->set_gateway(gateWay);
     response->set_macaddr(macAddr);
     return Status::OK;
@@ -358,10 +370,10 @@ Status CommonCMDServiceImpl::GetIDN(ServerContext *context,
     systemConfig_t *deviceCfg;
     get_device_config(&deviceCfg);
     static char version_ext[STR_MEDIUM_LEN * 2];
-    snprintf(version_ext, sizeof(version_ext), "%s,%s", deviceCfg->version, deviceCfg->mac);
-    std::string idnRtn = std::string(deviceCfg->vendors) + "," +
-                         std::string(deviceCfg->model) + "," +
-                         std::string(deviceCfg->serial) + "," +
+    snprintf(version_ext, sizeof(version_ext), "%s, %s", deviceCfg->version, deviceCfg->mac);
+    std::string idnRtn = std::string(deviceCfg->vendors) + ", " +
+                         std::string(deviceCfg->model) + ", " +
+                         std::string(deviceCfg->serial) + ", " +
                          std::string(version_ext);
     response->set_idn(idnRtn);
     return Status::OK;
@@ -372,7 +384,7 @@ Status CommonCMDServiceImpl::SetIDN(ServerContext *context,
                                     ParamResponse *response)
 {
     string sn = request->sn();
-    P_LOG_DEBUG("Set IDN: SN = %s",sn.c_str());
+    P_LOG_DEBUG("Set IDN: SN = %s", sn.c_str());
     systemConfig_t *deviceCfg;
     get_device_config(&deviceCfg);
     memcpy(deviceCfg->serial, sn.c_str(), sizeof(sn));
