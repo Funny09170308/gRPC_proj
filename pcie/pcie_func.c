@@ -134,11 +134,17 @@ int get_subcard_count(void)
  * -------------------------------------------------------------------------- */
 static int get_awg_base_ch_by_index(int awg_count, int index)
 {
+#if (DEVICE_AWG_CH_NUM == BOARD_AWG_2CH_CHANNEL_NUM)
     static const int awg_base_1[1] = {1};
     static const int awg_base_2[2] = {1, 3};
     static const int awg_base_3[3] = {5, 1, 3};
     static const int awg_base_4[4] = {5, 1, 3, 7};
-
+#elif (DEVICE_AWG_CH_NUM == BOARD_AWG_4CH_CHANNEL_NUM)
+    static const int awg_base_1[1] = {1};
+    static const int awg_base_2[2] = {1, 5};
+    static const int awg_base_3[3] = {9, 1, 5};
+    static const int awg_base_4[4] = {9, 1, 5, 13};
+#endif
     if (index < 0)
     {
         return -1;
@@ -265,41 +271,29 @@ static void build_qa_map(PcieBoardInfo *info)
     }
 
     info->qa_board_num = qa_index;
-    info->qa_in_ch_num = qa_index * 4;
-    info->qa_out_ch_num = qa_index * 4;
+    info->qa_in_ch_num = qa_index * DEVICE_QA_IN_CH_NUM;
+    info->qa_out_ch_num = qa_index * DEVICE_QA_OUT_CH_NUM;
 
     /* Ã¿ÕÅ QA ¿¨Ó³Éä 4 ¸ö IN + 4 ¸ö OUT */
     for (i = 0; i < qa_index; i++)
     {
         int chip = qa_chip_list[i];
-        int base_in = i * 4 + 1;
-        int base_out = i * 4 + 1;
+        int base_in = i * DEVICE_QA_IN_CH_NUM + 1;
+        int base_out = i * DEVICE_QA_OUT_CH_NUM + 1;
 
-        /* IN1~IN4 */
-        info->qa_in_map[base_in + 0].chip_id = chip;
-        info->qa_in_map[base_in + 0].local_ch = 1;
+        /* IN */
+        for (uint8_t j = 0; j < DEVICE_QA_IN_CH_NUM; ++j)
+        {
+            info->qa_in_map[base_in + j].chip_id = chip;
+            info->qa_in_map[base_in + j].local_ch = j + 1;
+        }
 
-        info->qa_in_map[base_in + 1].chip_id = chip;
-        info->qa_in_map[base_in + 1].local_ch = 2;
-
-        info->qa_in_map[base_in + 2].chip_id = chip;
-        info->qa_in_map[base_in + 2].local_ch = 3;
-
-        info->qa_in_map[base_in + 3].chip_id = chip;
-        info->qa_in_map[base_in + 3].local_ch = 4;
-
-        /* OUT1~OUT4 */
-        info->qa_out_map[base_out + 0].chip_id = chip;
-        info->qa_out_map[base_out + 0].local_ch = 1;
-
-        info->qa_out_map[base_out + 1].chip_id = chip;
-        info->qa_out_map[base_out + 1].local_ch = 2;
-
-        info->qa_out_map[base_out + 2].chip_id = chip;
-        info->qa_out_map[base_out + 2].local_ch = 3;
-
-        info->qa_out_map[base_out + 3].chip_id = chip;
-        info->qa_out_map[base_out + 3].local_ch = 4;
+        /* OUT */
+        for (uint8_t j = 0; j < DEVICE_QA_OUT_CH_NUM; ++j)
+        {
+            info->qa_out_map[base_out + j].chip_id = chip;
+            info->qa_out_map[base_out + j].local_ch = j + 1;
+        }
     }
 }
 

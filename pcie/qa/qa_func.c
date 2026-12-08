@@ -430,7 +430,7 @@ int qa_get_sample_state(uint32_t logical_ch)
     P_LOG_DEBUG("logical_ch=%u, chip_id=%u, local_ch=%u\n",
                 logical_ch, chip_id, local_ch);
 
-    while (count-- > 0)
+    // while (count-- > 0)
     {
         ret = xdma_read_user_space(chip_id, s_QAUserRegs.m_adc_mem_status, &readVal);
         if (ret != 0)
@@ -438,7 +438,7 @@ int qa_get_sample_state(uint32_t logical_ch)
             P_LOG_ERROR("xdma_read_user_space failed, chip_id=%u\n", chip_id);
             return -1;
         }
-
+        P_LOG_DEBUG("Read No.%d times sample status...%d\n", count, readVal);
         if ((readVal & 0x03) == 0x03)
         {
             P_LOG_DEBUG("Sampling finished\n");
@@ -472,7 +472,7 @@ int qa_get_demo_state(uint32_t logical_ch)
     P_LOG_DEBUG("logical_ch=%u, chip_id=%u, local_ch=%u\n",
                 logical_ch, chip_id, local_ch);
 
-    while (count-- > 0)
+    // while (count-- > 0)
     {
         ret = xdma_read_user_space(chip_id, s_QAUserRegs.m_adc_corr_status, &readVal);
         if (ret != 0)
@@ -480,7 +480,7 @@ int qa_get_demo_state(uint32_t logical_ch)
             P_LOG_ERROR("xdma_read_user_space failed, chip_id=%u\n", chip_id);
             return -1;
         }
-
+        P_LOG_DEBUG("Read No.%d times demod status...%d\n", count, readVal);
         if ((readVal & 0x03) == 0x03)
         {
             P_LOG_DEBUG("demo finished\n");
@@ -539,11 +539,11 @@ void qa_soft_trig_signal(uint32_t logical_ch)
 
 void start_gain_trig()
 {
-    common_reg_data_set(SOFT_TIRGGER_BASEADDR + (5 * 4), 0);
+    common_reg_data_set(SOFT_TRIGGER_BASEADDR + (5 * 4), 0);
     usleep(100);
-    common_reg_data_set(SOFT_TIRGGER_BASEADDR + (5 * 4), 1);
+    common_reg_data_set(SOFT_TRIGGER_BASEADDR + (5 * 4), 1);
     usleep(100);
-    common_reg_data_set(SOFT_TIRGGER_BASEADDR + (5 * 4), 0);
+    common_reg_data_set(SOFT_TRIGGER_BASEADDR + (5 * 4), 0);
 }
 
 void qa_trig_source_init(void)

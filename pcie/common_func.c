@@ -29,7 +29,7 @@ static systemConfig_t *s_sysConfig;
 static axiDevice_t s_axiChipAddrCtx[CHIP_NUM] = {};
 static axiDevice_t s_publicPeripherlAddrCtx = {};
 static axiDevice_t s_rfPeripherlAddrCtx = {};
-uint8_t s_QALEDOffset[8] = {
+uint8_t s_QALEDOffset[12] = {
     E_LED_01_CTRL,
     E_LED_02_CTRL,
     E_LED_03_CTRL,
@@ -44,7 +44,7 @@ uint8_t s_QALEDOffset[8] = {
     E_LED_12_CTRL,
 };
 
-uint8_t s_AWGLEDOffset[8] = {
+uint8_t s_AWGLEDOffset[12] = {
     E_LED_01_CTRL,
     E_LED_02_CTRL,
     E_LED_03_CTRL,
@@ -53,6 +53,10 @@ uint8_t s_AWGLEDOffset[8] = {
     E_LED_06_CTRL,
     E_LED_07_CTRL,
     E_LED_08_CTRL,
+    E_LED_09_CTRL,
+    E_LED_10_CTRL,
+    E_LED_11_CTRL,
+    E_LED_12_CTRL,
 };
 
 void public_dev_init(void)
@@ -548,15 +552,15 @@ void set_awg_ch_led_status(int32_t logical_ch, int32_t status)
 void set_reaio_feadback_test(uint32_t en, uint32_t fb_trig_delay, uint32_t seq_sel)
 {
     P_LOG_DEBUG("Set rear io feadback test en:%d, delay: %d seqsel: %d", en, fb_trig_delay, seq_sel);
-    common_reg_data_set(SOFT_TIRGGER_BASEADDR + (0x100 * 4), en);
-    common_reg_data_set(SOFT_TIRGGER_BASEADDR + (0x103 * 4), fb_trig_delay);
-    common_reg_data_set(SOFT_TIRGGER_BASEADDR + (0x104 * 4), seq_sel);
+    common_reg_data_set(SOFT_TRIGGER_BASEADDR + (0x100 * 4), en);
+    common_reg_data_set(SOFT_TRIGGER_BASEADDR + (0x103 * 4), fb_trig_delay);
+    common_reg_data_set(SOFT_TRIGGER_BASEADDR + (0x104 * 4), seq_sel);
 }
 
 void get_reaio_feadback_test(uint32_t *en, uint32_t *fb_trig_delay, uint32_t *seq_sel)
 {
     P_LOG_DEBUG("Get rear io feadback test param");
-    *en = common_reg_data_get(SOFT_TIRGGER_BASEADDR + (0x100 * 4));
-    *fb_trig_delay = common_reg_data_get(SOFT_TIRGGER_BASEADDR + (0x103 * 4));
-    *seq_sel = common_reg_data_get(SOFT_TIRGGER_BASEADDR + (0x104 * 4));
+    *en = common_reg_data_get(SOFT_TRIGGER_BASEADDR + (0x100 * 4));
+    *fb_trig_delay = common_reg_data_get(SOFT_TRIGGER_BASEADDR + (0x103 * 4));
+    *seq_sel = common_reg_data_get(SOFT_TRIGGER_BASEADDR + (0x104 * 4));
 }

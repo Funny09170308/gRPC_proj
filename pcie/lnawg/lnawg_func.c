@@ -68,8 +68,10 @@ void AWGConfigRegisterInit(void)
 	s_ddsAddrMapCtx.m_ch_wave_base_addr[3] = 0x1980000000;
 #elif (DEVICE_AWG_CH_NUM == BOARD_AWG_2CH_CHANNEL_NUM)
 	// 兼容老版本2通道AWG卡件, 保留手动赋值
-	s_ddsAddrMapCtx.m_ch_en[0] = DDS_0_EN,
-	s_ddsAddrMapCtx.m_ch_mode[0] = CHANNEL_0_MODE,
+	s_ddsAddrMapCtx.m_ch_en[0] = CHANNEL_0_OUTPUT_EN;
+	s_ddsAddrMapCtx.m_ch_mode[0] = CHANNEL_0_MODE;
+
+	s_ddsAddrMapCtx.m_ch_dds_config[0].m_en = DDS_0_EN;
 	s_ddsAddrMapCtx.m_ch_dds_config[0].m_len_addr[0] = DDS_0_PART_1_LEN;
 	s_ddsAddrMapCtx.m_ch_dds_config[0].m_len_addr[1] = DDS_0_PART_2_LEN;
 	s_ddsAddrMapCtx.m_ch_dds_config[0].m_len_addr[2] = DDS_0_PART_3_LEN;
@@ -99,9 +101,10 @@ void AWGConfigRegisterInit(void)
 	s_ddsAddrMapCtx.m_ch_dds_config[0].m_delt_x_addr[2] = DDS_0_PART_3_DELT_X;
 	s_ddsAddrMapCtx.m_ch_dds_config[0].m_delt_x_addr[3] = DDS_0_PART_4_DELT_X;
 
-	s_ddsAddrMapCtx.m_ch_dds_config[0].m_en = DDS_1_EN;
-	s_ddsAddrMapCtx.m_ch_dds_config[0].m_mode = CHANNEL_1_MODE;
+	s_ddsAddrMapCtx.m_ch_en[1] = CHANNEL_1_OUTPUT_EN;
+	s_ddsAddrMapCtx.m_ch_mode[1] = CHANNEL_1_MODE;
 
+	s_ddsAddrMapCtx.m_ch_dds_config[1].m_en = DDS_1_EN;
 	s_ddsAddrMapCtx.m_ch_dds_config[1].m_len_addr[0] = DDS_1_PART_1_LEN;
 	s_ddsAddrMapCtx.m_ch_dds_config[1].m_len_addr[1] = DDS_1_PART_2_LEN;
 	s_ddsAddrMapCtx.m_ch_dds_config[1].m_len_addr[2] = DDS_1_PART_3_LEN;
@@ -298,27 +301,27 @@ void set_dev_trig(DevTrigCtrl devtrig)
 	gLocalParam.dev_trig_ctrl.trigger_continue = devtrig.trigger_continue;
 	gLocalParam.dev_trig_ctrl.trigger_delay = devtrig.trigger_delay;
 
-	common_reg_data_set(SOFT_TIRGGER_BASEADDR + (0 * 4), devtrig.trigger_source);
-	common_reg_data_set(SOFT_TIRGGER_BASEADDR + (1 * 4), (uint32_t)((devtrig.trigger_us - 1) * 25));
-	common_reg_data_set(SOFT_TIRGGER_BASEADDR + (2 * 4), devtrig.trigger_times);
-	common_reg_data_set(SOFT_TIRGGER_BASEADDR + (3 * 4), devtrig.trigger_continue);
-	common_reg_data_set(SOFT_TIRGGER_BASEADDR + (4 * 4), (uint32_t)((devtrig.trigger_delay) * 25));
+	common_reg_data_set(SOFT_TRIGGER_BASEADDR + (0 * 4), devtrig.trigger_source);
+	common_reg_data_set(SOFT_TRIGGER_BASEADDR + (1 * 4), (uint32_t)((devtrig.trigger_us * 25) - 1));
+	common_reg_data_set(SOFT_TRIGGER_BASEADDR + (2 * 4), devtrig.trigger_times);
+	common_reg_data_set(SOFT_TRIGGER_BASEADDR + (3 * 4), devtrig.trigger_continue);
+	common_reg_data_set(SOFT_TRIGGER_BASEADDR + (4 * 4), (uint32_t)(devtrig.trigger_delay * 25));
 }
 
 // 1:enable 0:disable
 void set_dev_trig_state(int32_t state)
 {
 	if (state)
-		common_reg_data_set(SOFT_TIRGGER_BASEADDR + (6 * 4), 0);
+		common_reg_data_set(SOFT_TRIGGER_BASEADDR + (6 * 4), 0);
 	else
-		common_reg_data_set(SOFT_TIRGGER_BASEADDR + (6 * 4), 1);
+		common_reg_data_set(SOFT_TRIGGER_BASEADDR + (6 * 4), 1);
 }
 
 void send_software_trig()
 {
-	common_reg_data_set(SOFT_TIRGGER_BASEADDR + (5 * 4), 0);
-	common_reg_data_set(SOFT_TIRGGER_BASEADDR + (5 * 4), 1);
-	common_reg_data_set(SOFT_TIRGGER_BASEADDR + (5 * 4), 0);
+	common_reg_data_set(SOFT_TRIGGER_BASEADDR + (5 * 4), 0);
+	common_reg_data_set(SOFT_TRIGGER_BASEADDR + (5 * 4), 1);
+	common_reg_data_set(SOFT_TRIGGER_BASEADDR + (5 * 4), 0);
 }
 
 void set_awg_ch_out_range(int32_t logical_ch, int32_t range)

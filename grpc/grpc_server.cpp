@@ -312,7 +312,7 @@ Status CommonCMDServiceImpl::StreamDataGet(ServerContext *context,
     }
     else if (streamID == DEVICE_TYPE_QA)
     {
-        get_qa_in_route(logicCh, &subid, &local_ch);
+        get_qa_out_route(logicCh, &subid, &local_ch);
     }
 
     P_LOG_DEBUG("StreamDataGet: logic_ch = %d, chip=%u, startAddr=0x%llx, requestLen=%u",
@@ -911,7 +911,7 @@ Status QACMDServiceImpl::GetSampleState(ServerContext *context,
                                         ParamResponse *response)
 {
     uint32_t ch = request->logicch();
-    P_LOG_DEBUG("GetSampleState: Get sample state...%d, %d.", ch);
+    P_LOG_DEBUG("GetSampleState: Get sample state...%d.", ch);
     if (qa_get_sample_state(ch) < 0)
     {
         response->set_success(false);
