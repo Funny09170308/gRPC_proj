@@ -17,10 +17,10 @@ void QAConfigRegisterInit(void)
     s_QAUserRegs.m_dac_trig_delay_tick = C_SLAVE_CARD_PCIE_BASEADDR + 5 * 4;
     s_QAUserRegs.m_digital_atten = C_SLAVE_CARD_PCIE_BASEADDR + 6 * 4;
     uint8_t index = 0;
-    for (uint8_t u8ChIndex = 0; u8ChIndex < CARD_LOCAL_CH_NUM; ++u8ChIndex)
+    for (uint8_t u8ChIndex = 0; u8ChIndex < DEVICE_QA_OUT_CH_NUM; ++u8ChIndex)
     {
         // DAC参数寄存器配置
-        for (index = 0; index < SIGNAL_MODULE_NUM; ++index)
+        for (index = 0; index < DEVICE_QA_DEMODEULATE_COMPONET_NUM; ++index)
         {
             s_QAUserRegs.m_DAC_config_reg[u8ChIndex].m_dac_en[index] = C_SLAVE_CARD_PCIE_BASEADDR + (DAC_CONFIG_BASE + u8ChIndex * 0x0100 + 0x0000 + index * 0x10) * 4;
             P_LOG_DEBUG("Channel %d DAC ch %d DAC_CFG_REG addr-m_dac_en = %#x", u8ChIndex, index, s_QAUserRegs.m_DAC_config_reg[u8ChIndex].m_dac_en[index]);
@@ -45,7 +45,7 @@ void QAConfigRegisterInit(void)
         P_LOG_DEBUG("Channel %d DAC DAC_CFG_REG addr-m_dac_start_play = %#x", u8ChIndex, s_QAUserRegs.m_DAC_config_reg[u8ChIndex].m_dac_start_play);
 
         // 解模参数寄存器配置
-        for (index = 0; index < SIGNAL_MODULE_NUM; ++index)
+        for (index = 0; index < DEVICE_QA_DEMODEULATE_COMPONET_NUM; ++index)
         {
             s_QAUserRegs.m_ADC_config_reg[u8ChIndex].m_adc_en[index] = C_SLAVE_CARD_PCIE_BASEADDR + (ADC_CONFIG_BASE + u8ChIndex * 0x0100 + 0x0000 + index * 0x10) * 4;
             P_LOG_DEBUG("Channel %d ADC ch %d ADC_CFG_REG addr-m_adc_en = %#x", u8ChIndex, index, s_QAUserRegs.m_ADC_config_reg[u8ChIndex].m_adc_en[index]);
@@ -157,6 +157,19 @@ int dac_localch_to_phych(uint32_t localch)
     case 4:
         phych = 3;
         break;
+#if (DEVICE_QA_OUT_CH_NUM == BOARD_QA_OUT_8CH_CHANNEL_NUM)
+    case 5:
+        phych = 4;
+        break;
+    case 6:
+        phych = 5;
+        break;
+    case 7:
+        phych = 6;
+        break;
+    case 8:
+        phych = 7;
+#endif
     default:
         P_LOG_ERROR("no suppurt ch: %d\r\n", localch);
         break;
@@ -579,11 +592,16 @@ uint8_t reverse8bit(uint8_t data)
 void qa_set_rf_da_atten(uint32_t logical_ch, float attenVal)
 {
     uint8_t chip_id, local_ch;
+#if (DEVICE_QA_OUT_CH_NUM == BOARD_QA_OUT_8CH_CHANNEL_NUM)
+    logical_ch = logical_ch;
+#elif (DEVICE_QA_OUT_CH_NUM == BOARD_QA_OUT_4CH_CHANNEL_NUM)
     logical_ch = 5 - logical_ch;
+#endif
+
     get_qa_out_route(logical_ch, &chip_id, &local_ch);
     P_LOG_DEBUG("Analize physcial ch: %d, to chip: %d, local ch:%d", logical_ch, chip_id, local_ch);
     int phych;
-    phych = adc_localch_to_phych(local_ch);
+    phych = dac_localch_to_phych(local_ch);
     uint8_t setAttenVal = (uint8_t)(attenVal / C_ATTEN_STEP);
     P_LOG_DEBUG("Set atten total value:%d", setAttenVal);
     uint8_t setStage1AttenVal = C_ATTEN_SET_MIN_VAL;

@@ -6,7 +6,9 @@
 #include <sys/mman.h>
 #include <sys/types.h>
 #include <dirent.h>
+#include "./qa/qa_func.h"
 #include "../device_info.h"
+#include "./lnawg/lnawg_func.h"
 #include "../lib/include/platform_log/platform_log.h"
 
 static xdmaDevContext_t s_xdmaDevContx[CHIP_NUM] = {
@@ -115,23 +117,6 @@ int get_subcard_count(void)
     return count;
 }
 
-/* --------------------------------------------------------------------------
- * AWG æ˜ å°„è§„åˆ™è¯´æ˜Ž
- *
- * ä½ çŽ°åœ¨ç»™å‡ºçš„å›ºå®šé€»è¾‘å¯ä»¥ç†è§£ä¸ºï¼š
- * - xdma æ˜¯æŒ‰å½“å‰å­˜åœ¨è®¾å¤‡ä»Žå°åˆ°å¤§åˆ†é…
- * - AWG åœ¨ç”¨æˆ·å±‚æœ€ç»ˆçœ‹åˆ°çš„æ˜¯é€»è¾‘é€šé“
- *
- * è¿™é‡Œç”¨ä¸€ä¸ªâ€œæŒ‰å½“å‰ AWG å¡æ•°é‡â€æ¥ç”Ÿæˆé€»è¾‘é€šé“åŸºå€çš„è§„åˆ™è¡¨ã€‚
- *
- * å½“å‰é‡‡ç”¨çš„è§„åˆ™ï¼š
- * 1å¼ AWG: (CH1,CH2)
- * 2å¼ AWG: (CH1,CH2)(CH3,CH4)
- * 3å¼ AWG: (CH5,CH6)(CH1,CH2)(CH3,CH4)
- * 4å¼ AWG: (CH5,CH6)(CH1,CH2)(CH3,CH4)(CH7,CH8)
- *
- * å¦‚æžœä½ åŽé¢ç¡®è®¤ 3 å¼ å¡åœºæ™¯ä¸æ˜¯è¿™ä¸ªé¡ºåºï¼Œåªéœ€è¦æ”¹ä¸‹é¢è¿™ä¸ªè¡¨ã€‚
- * -------------------------------------------------------------------------- */
 static int get_awg_base_ch_by_index(int awg_count, int index)
 {
 #if (DEVICE_AWG_CH_NUM == BOARD_AWG_2CH_CHANNEL_NUM)
@@ -165,20 +150,6 @@ static int get_awg_base_ch_by_index(int awg_count, int index)
     }
 }
 
-/* --------------------------------------------------------------------------
- * QA æ˜ å°„è§„åˆ™è¯´æ˜Ž
- *
- * æ¯å¼  QA å¡æ˜¯ 4 é€šé“ã€‚
- * è¿™é‡Œæ²¿ç”¨å’Œ AWG åŒæ ·çš„æ§½ä½é¡ºåºæ€æƒ³ï¼Œåªæ˜¯æ¯å¼ å¡å  4 ä¸ªé€»è¾‘é€šé“ã€‚
- *
- * å½“å‰é‡‡ç”¨çš„è§„åˆ™ï¼š
- * 1å¼ QA: CH1~CH4
- * 2å¼ QA: CH1~CH4, CH5~CH8
- * 3å¼ QA: CH9~CH12, CH1~CH4, CH5~CH8
- * 4å¼ QA: CH9~CH12, CH1~CH4, CH5~CH8, CH13~CH16
- *
- * å¦‚æžœä½ åŽé¢ç¡®è®¤ QA çš„ 3/4 å¡é€»è¾‘é¡ºåºä¸åŒï¼Œä¹Ÿåªæ”¹è¿™ä¸ªè¡¨ã€‚
- * -------------------------------------------------------------------------- */
 static int get_qa_base_ch_by_index(int qa_count, int index)
 {
     static const int qa_base_1[1] = {1};
@@ -261,7 +232,6 @@ static void build_qa_map(PcieBoardInfo *info)
     info->qa_in_ch_num = 0;
     info->qa_out_ch_num = 0;
 
-    /* ÏÈ°´ xdma ´ÓÐ¡µ½´óÊÕ¼¯ËùÓÐ QA Éè±¸ */
     for (i = 0; i < info->board_num; i++)
     {
         if (info->items[i].dev_type == DEV_TYPE_QA)
@@ -274,7 +244,6 @@ static void build_qa_map(PcieBoardInfo *info)
     info->qa_in_ch_num = qa_index * DEVICE_QA_IN_CH_NUM;
     info->qa_out_ch_num = qa_index * DEVICE_QA_OUT_CH_NUM;
 
-    /* Ã¿ÕÅ QA ¿¨Ó³Éä 4 ¸ö IN + 4 ¸ö OUT */
     for (i = 0; i < qa_index; i++)
     {
         int chip = qa_chip_list[i];

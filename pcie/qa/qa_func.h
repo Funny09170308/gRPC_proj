@@ -4,8 +4,7 @@
 #include <stdint.h>
 #include "../../device_info.h"
 #include "../common_func.h"
-#define CARD_LOCAL_CH_NUM 4
-#define SIGNAL_MODULE_NUM 16
+
 
 // ============ XDMA-user space偏移地址 ============//
 #define SYSTEM_CONFIG_BASE 0x0000
@@ -38,10 +37,10 @@ extern "C"
 
     typedef struct
     {
-        uint32_t m_dac_en[SIGNAL_MODULE_NUM];
-        uint32_t m_dac_freq[SIGNAL_MODULE_NUM];
-        uint32_t m_dac_phase[SIGNAL_MODULE_NUM];
-        uint32_t m_dac_amp[SIGNAL_MODULE_NUM];
+        uint32_t m_dac_en[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
+        uint32_t m_dac_freq[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
+        uint32_t m_dac_phase[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
+        uint32_t m_dac_amp[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
         uint32_t m_dac_data_len;
         uint32_t m_dac_play_times;
         uint32_t m_dac_play_delay;
@@ -52,9 +51,9 @@ extern "C"
 
     typedef struct
     {
-        uint32_t m_adc_en[SIGNAL_MODULE_NUM];
-        uint32_t m_adc_freq[SIGNAL_MODULE_NUM];
-        uint32_t m_adc_phase[SIGNAL_MODULE_NUM];
+        uint32_t m_adc_en[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
+        uint32_t m_adc_freq[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
+        uint32_t m_adc_phase[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
         uint32_t m_adc_data_len;
         uint32_t m_adc_play_times;
         uint32_t m_adc_play_delay;
@@ -64,10 +63,10 @@ extern "C"
 
     typedef struct
     {
-        uint32_t m_de_real[SIGNAL_MODULE_NUM];
-        uint32_t m_de_imag[SIGNAL_MODULE_NUM];
-        uint32_t m_de_value_l[SIGNAL_MODULE_NUM];
-        uint32_t m_de_value_h[SIGNAL_MODULE_NUM];
+        uint32_t m_de_real[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
+        uint32_t m_de_imag[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
+        uint32_t m_de_value_l[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
+        uint32_t m_de_value_h[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
         uint32_t m_de_result;
     } DEConfigReg_t;
 
@@ -82,7 +81,7 @@ extern "C"
 
     typedef struct
     {
-        uint32_t m_decision_cnt[SIGNAL_MODULE_NUM];
+        uint32_t m_decision_cnt[DEVICE_QA_DEMODEULATE_COMPONET_NUM];
     } decisionCntReg_t;
 
     typedef struct
@@ -94,19 +93,19 @@ extern "C"
         uint32_t m_dac_trig_delay_tick;
         uint32_t m_digital_atten;
         uint32_t m_temperature;
-        DACConfigReg_t m_DAC_config_reg[CARD_LOCAL_CH_NUM];
-        ADCConfigReg_t m_ADC_config_reg[CARD_LOCAL_CH_NUM];
-        DEConfigReg_t m_DE_config_reg[CARD_LOCAL_CH_NUM];
-        SampleConfigReg_t m_sample_config_reg[CARD_LOCAL_CH_NUM];
-        decisionCntReg_t m_decision_cnt_reg[CARD_LOCAL_CH_NUM];
+        DACConfigReg_t m_DAC_config_reg[DEVICE_QA_OUT_CH_NUM];
+        ADCConfigReg_t m_ADC_config_reg[DEVICE_QA_OUT_CH_NUM];
+        DEConfigReg_t m_DE_config_reg[DEVICE_QA_OUT_CH_NUM];
+        SampleConfigReg_t m_sample_config_reg[DEVICE_QA_OUT_CH_NUM];
+        decisionCntReg_t m_decision_cnt_reg[DEVICE_QA_OUT_CH_NUM];
         uint32_t m_device_id;
         uint32_t m_adc_mem_status;  // adc采集状态
         uint32_t m_adc_corr_status; // adc解调状态
         uint32_t m_dac_play_status; // dac播放状态
-        uint64_t m_dac_ram_base[CARD_LOCAL_CH_NUM];
-        uint64_t m_adc_data_save_base[CARD_LOCAL_CH_NUM];
-        uint64_t m_adc_decision_res_base[CARD_LOCAL_CH_NUM];
-        uint64_t m_adc_ddr_base[CARD_LOCAL_CH_NUM];
+        uint64_t m_dac_ram_base[DEVICE_QA_OUT_CH_NUM];
+        uint64_t m_adc_data_save_base[DEVICE_QA_OUT_CH_NUM];
+        uint64_t m_adc_decision_res_base[DEVICE_QA_OUT_CH_NUM];
+        uint64_t m_adc_ddr_base[DEVICE_QA_OUT_CH_NUM];
     } QAUserReg_t;
 
     typedef struct
