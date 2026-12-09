@@ -34,6 +34,8 @@ static const char* LNAWGCMDService_method_names[] = {
   "/silicon_based.LNAWGCMDService/GetRange",
   "/silicon_based.LNAWGCMDService/SetOffset",
   "/silicon_based.LNAWGCMDService/GetOffset",
+  "/silicon_based.LNAWGCMDService/SetStepBlockParam",
+  "/silicon_based.LNAWGCMDService/GetStepBlockParam",
   "/silicon_based.LNAWGCMDService/SetSegmentCount",
   "/silicon_based.LNAWGCMDService/GetSegmentCount",
   "/silicon_based.LNAWGCMDService/SetLoopCount",
@@ -67,18 +69,20 @@ LNAWGCMDService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& ch
   , rpcmethod_GetRange_(LNAWGCMDService_method_names[9], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_SetOffset_(LNAWGCMDService_method_names[10], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_GetOffset_(LNAWGCMDService_method_names[11], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetSegmentCount_(LNAWGCMDService_method_names[12], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetSegmentCount_(LNAWGCMDService_method_names[13], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetLoopCount_(LNAWGCMDService_method_names[14], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetLoopCount_(LNAWGCMDService_method_names[15], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetDDSParam_(LNAWGCMDService_method_names[16], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDDSParam_(LNAWGCMDService_method_names[17], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetChirpOutParam_(LNAWGCMDService_method_names[18], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetChirpOutParam_(LNAWGCMDService_method_names[19], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetDDSEnable_(LNAWGCMDService_method_names[20], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDDSEnable_(LNAWGCMDService_method_names[21], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetFeadbackEnable_(LNAWGCMDService_method_names[22], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetFeadbackEnable_(LNAWGCMDService_method_names[23], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetStepBlockParam_(LNAWGCMDService_method_names[12], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetStepBlockParam_(LNAWGCMDService_method_names[13], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetSegmentCount_(LNAWGCMDService_method_names[14], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetSegmentCount_(LNAWGCMDService_method_names[15], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetLoopCount_(LNAWGCMDService_method_names[16], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetLoopCount_(LNAWGCMDService_method_names[17], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDDSParam_(LNAWGCMDService_method_names[18], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDDSParam_(LNAWGCMDService_method_names[19], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetChirpOutParam_(LNAWGCMDService_method_names[20], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetChirpOutParam_(LNAWGCMDService_method_names[21], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDDSEnable_(LNAWGCMDService_method_names[22], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDDSEnable_(LNAWGCMDService_method_names[23], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetFeadbackEnable_(LNAWGCMDService_method_names[24], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetFeadbackEnable_(LNAWGCMDService_method_names[25], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
 ::grpc::Status LNAWGCMDService::Stub::SetMode(::grpc::ClientContext* context, const ::silicon_based::ModeSetRequest& request, ::silicon_based::ParamResponse* response) {
@@ -353,6 +357,52 @@ void LNAWGCMDService::Stub::async::GetOffset(::grpc::ClientContext* context, con
 ::grpc::ClientAsyncResponseReader< ::silicon_based::OffsetGetResponse>* LNAWGCMDService::Stub::AsyncGetOffsetRaw(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest& request, ::grpc::CompletionQueue* cq) {
   auto* result =
     this->PrepareAsyncGetOffsetRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status LNAWGCMDService::Stub::SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::silicon_based::ParamResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::silicon_based::StepBlockParamSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_SetStepBlockParam_, context, request, response);
+}
+
+void LNAWGCMDService::Stub::async::SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::silicon_based::StepBlockParamSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetStepBlockParam_, context, request, response, std::move(f));
+}
+
+void LNAWGCMDService::Stub::async::SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetStepBlockParam_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* LNAWGCMDService::Stub::PrepareAsyncSetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::silicon_based::ParamResponse, ::silicon_based::StepBlockParamSetRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_SetStepBlockParam_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* LNAWGCMDService::Stub::AsyncSetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncSetStepBlockParamRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status LNAWGCMDService::Stub::GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::silicon_based::StepBlockParamGetResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::silicon_based::SetEmptyRequest, ::silicon_based::StepBlockParamGetResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_GetStepBlockParam_, context, request, response);
+}
+
+void LNAWGCMDService::Stub::async::GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::silicon_based::SetEmptyRequest, ::silicon_based::StepBlockParamGetResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_GetStepBlockParam_, context, request, response, std::move(f));
+}
+
+void LNAWGCMDService::Stub::async::GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_GetStepBlockParam_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::StepBlockParamGetResponse>* LNAWGCMDService::Stub::PrepareAsyncGetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::silicon_based::StepBlockParamGetResponse, ::silicon_based::SetEmptyRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_GetStepBlockParam_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::StepBlockParamGetResponse>* LNAWGCMDService::Stub::AsyncGetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncGetStepBlockParamRaw(context, request, cq);
   result->StartCall();
   return result;
 }
@@ -757,6 +807,26 @@ LNAWGCMDService::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       LNAWGCMDService_method_names[12],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::StepBlockParamSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](LNAWGCMDService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::silicon_based::StepBlockParamSetRequest* req,
+             ::silicon_based::ParamResponse* resp) {
+               return service->SetStepBlockParam(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      LNAWGCMDService_method_names[13],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::SetEmptyRequest, ::silicon_based::StepBlockParamGetResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](LNAWGCMDService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::silicon_based::SetEmptyRequest* req,
+             ::silicon_based::StepBlockParamGetResponse* resp) {
+               return service->GetStepBlockParam(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      LNAWGCMDService_method_names[14],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::SegmentCountSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
              ::grpc::ServerContext* ctx,
@@ -765,7 +835,7 @@ LNAWGCMDService::Service::Service() {
                return service->SetSegmentCount(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[13],
+      LNAWGCMDService_method_names[15],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::SegmentCountGetRequest, ::silicon_based::SegmentCountGetResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -775,7 +845,7 @@ LNAWGCMDService::Service::Service() {
                return service->GetSegmentCount(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[14],
+      LNAWGCMDService_method_names[16],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::LoopCountSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -785,7 +855,7 @@ LNAWGCMDService::Service::Service() {
                return service->SetLoopCount(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[15],
+      LNAWGCMDService_method_names[17],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::LoopCountGetRequest, ::silicon_based::LoopCountGetResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -795,7 +865,7 @@ LNAWGCMDService::Service::Service() {
                return service->GetLoopCount(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[16],
+      LNAWGCMDService_method_names[18],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::DDSParamSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -805,7 +875,7 @@ LNAWGCMDService::Service::Service() {
                return service->SetDDSParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[17],
+      LNAWGCMDService_method_names[19],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::DDSParamGetRequest, ::silicon_based::DDSParamGetResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -815,7 +885,7 @@ LNAWGCMDService::Service::Service() {
                return service->GetDDSParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[18],
+      LNAWGCMDService_method_names[20],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::ChirpOutParamSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -825,7 +895,7 @@ LNAWGCMDService::Service::Service() {
                return service->SetChirpOutParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[19],
+      LNAWGCMDService_method_names[21],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::ChirpOutParamGetRequest, ::silicon_based::ChirpOutParamGetResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -835,7 +905,7 @@ LNAWGCMDService::Service::Service() {
                return service->GetChirpOutParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[20],
+      LNAWGCMDService_method_names[22],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::DDSEnableSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -845,7 +915,7 @@ LNAWGCMDService::Service::Service() {
                return service->SetDDSEnable(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[21],
+      LNAWGCMDService_method_names[23],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::DDSEnableGetRequest, ::silicon_based::DDSEnableGetResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -855,7 +925,7 @@ LNAWGCMDService::Service::Service() {
                return service->GetDDSEnable(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[22],
+      LNAWGCMDService_method_names[24],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::FeadbackEnableSetRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -865,7 +935,7 @@ LNAWGCMDService::Service::Service() {
                return service->SetFeadbackEnable(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      LNAWGCMDService_method_names[23],
+      LNAWGCMDService_method_names[25],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< LNAWGCMDService::Service, ::silicon_based::FeadbackEnableGetRequest, ::silicon_based::FeadbackEnableGetRespone, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](LNAWGCMDService::Service* service,
@@ -957,6 +1027,20 @@ LNAWGCMDService::Service::~Service() {
 }
 
 ::grpc::Status LNAWGCMDService::Service::GetOffset(::grpc::ServerContext* context, const ::silicon_based::OffsetGetRequest* request, ::silicon_based::OffsetGetResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status LNAWGCMDService::Service::SetStepBlockParam(::grpc::ServerContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status LNAWGCMDService::Service::GetStepBlockParam(::grpc::ServerContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response) {
   (void) context;
   (void) request;
   (void) response;

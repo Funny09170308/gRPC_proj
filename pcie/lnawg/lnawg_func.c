@@ -21,6 +21,10 @@ void AWGConfigRegisterInit(void)
 	s_ddsAddrMapCtx.m_temp = C_SLAVE_CARD_PCIE_BASEADDR + (C_SYSTEM_BASE_ADDR + 0x7) * 4;
 	for (chIndex = 0; chIndex < C_LNAWG_CHANNEL_NUM; ++chIndex)
 	{
+		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_amp_start = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 12)) * 4;
+		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_amp_delta = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 13)) * 4;
+		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_step_length = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 14)) * 4;
+		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_step_length = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 15)) * 4;
 		// AWG波形参数
 		s_ddsAddrMapCtx.m_ch_mode[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x0) * 4;
 		P_LOG_DEBUG("Channel %d addr-m_ch_mode = %#x", chIndex, s_ddsAddrMapCtx.m_ch_mode[chIndex]);
@@ -575,12 +579,12 @@ void set_chirp_out_param(int32_t logical_ch, ChirpOutParam_t config)
 		"trig_delay: %d(0x%08x), delt_x_val: %d(0x%08x)",
 		freq_start_val, freq_end_val, phase_val, amp_val, config.m_len, config.m_trig_delay, delt_x_val);
 
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_freq_addr[set_index], freq_start_val);// 设置频率
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_phase_addr[set_index], phase_val);// 设置相位
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_amp_addr[set_index], amp_val);// 设置幅度
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_len_addr[set_index], config.m_len);// 设置长度
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_trig_delay_addr[set_index], config.m_trig_delay);// 设置触达时延
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_delt_x_addr[set_index], delt_x_val);// 设置delt
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_freq_addr[set_index], freq_start_val);			 // 设置频率
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_phase_addr[set_index], phase_val);				 // 设置相位
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_amp_addr[set_index], amp_val);					 // 设置幅度
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_len_addr[set_index], config.m_len);				 // 设置长度
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_trig_delay_addr[set_index], config.m_trig_delay); // 设置触达时延
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_ch_dds_config[local_ch - 1].m_delt_x_addr[set_index], delt_x_val);				 // 设置delt
 }
 
 ChirpOutParam_t get_chirp_out_param(int32_t logical_ch, uint32_t index)
@@ -648,4 +652,25 @@ uint32_t get_awg_feadback_enable(int32_t logical_ch)
 	uint32_t enable;
 	xdma_read_user_space(chip_id, s_ddsAddrMapCtx.m_fb_config[local_ch - 1].m_fb_en, &enable);
 	return enable;
+}
+
+void set_step_wave_param(int32_t logical_ch, StepWaveConfigParam_t cfg)
+{
+	PcieBoardInfo *pBoardInfo = NULL;
+	pBoardInfo = get_pcie_board_info();
+	uint8_t chip_id;  // 子卡id
+	uint8_t local_ch; // 通道数
+	get_awg_route(logical_ch, &chip_id, &local_ch);
+	int fs = pBoardInfo->awg_board_dac_sample_freq[chip_id];
+	uint32_t amp_val = (uint32_t)(cfg.m_start * (pow(2, 15) - 1));
+	uint32_t delta_val = (uint32_t)(cfg.m_delta * (pow(2, 15) - 1));
+	delta_val &= 0xFFFF;
+	uint32_t length_val = (uint32_t)(cfg.m_length * fs / 16);
+	uint32_t cnt_val = cfg.m_cnt;
+	P_LOG_DEBUG("AWG channel %d set step_param: amp_val:%d, delta_val:%d, length_val:%d, cnt_val:%d",
+				logical_ch, amp_val, delta_val, length_val, cnt_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_amp_start, amp_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_amp_delta, delta_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_step_length, length_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_step_length, cnt_val);
 }

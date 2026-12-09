@@ -192,7 +192,7 @@ void device_info_init(void)
 			P_LOG_INFO("Current file is not newest setting, rewrite the file.");
 			// 当前设备信息写入文件中
 			get_mac_address_ifconfig(g_deviceCfg.interface, g_deviceCfg.mac);
-			snprintf(g_deviceCfg.version, sizeof(g_deviceCfg.version), "%s_%s", CURRENT_DEV_SUPPORT, CURRENT_SOFTWARE_VERSION);
+			snprintf(g_deviceCfg.version, sizeof(g_deviceCfg.version), "%s", CURRENT_SOFTWARE_VERSION);
 			save_device_config(DEVICE_CONFIG_PATH, &g_deviceCfg);
 		}
 	}

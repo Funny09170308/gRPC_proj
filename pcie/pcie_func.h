@@ -51,6 +51,10 @@ extern "C"
         int qa_sub_type[BOARD_NUM_MAX]; /* QA子类型 */
         BoardItem items[BOARD_NUM_MAX];
 
+        int awg_board_dac_sample_freq[BOARD_NUM_MAX];
+        int qa_board_dac_sample_freq[BOARD_NUM_MAX];
+        int qa_board_adc_sample_freq[BOARD_NUM_MAX];
+
         ChannelRoute awg_map[AWG_CH_MAX + 1];       /* AWG逻辑通道从1开始 */
         ChannelRoute qa_in_map[QA_IN_CH_MAX + 1];   /* QA IN逻辑通道从1开始 */
         ChannelRoute qa_out_map[QA_OUT_CH_MAX + 1]; /* QA OUT逻辑通道从1开始 */

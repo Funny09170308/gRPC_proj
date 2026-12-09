@@ -60,7 +60,13 @@ extern "C"
         double m_phase;
         double m_amp;
     } DDSConfigParam_t;
-
+    typedef struct
+    {
+        double m_start;
+        double m_delta;
+        double m_length; //  8ns的步进  范围:8ns~8ns*(2^32-1) 8ns~34s
+        uint32_t m_cnt;  // 阶梯个数 1~(2^16-1)
+    } StepWaveConfigParam_t;
     typedef struct
     {
         uint32_t m_index;
@@ -71,7 +77,13 @@ extern "C"
         double m_phase;
         double m_amp;
     } ChirpOutParam_t;
-
+    typedef struct
+    {
+        uint32_t m_amp_start;
+        uint32_t m_amp_delta;
+        uint32_t m_step_length;
+        uint32_t m_step_cnt;
+    } StepWaveParamAddrMap_t;
     typedef struct
     {
         uint32_t m_en;
@@ -100,6 +112,7 @@ extern "C"
         uint32_t m_dac_output_rst;
         uint32_t m_temp;
         uint32_t m_ext_source;
+        StepWaveParamAddrMap_t m_step_wave_param[C_LNAWG_CHANNEL_NUM];
         uint32_t m_ch_mode[C_LNAWG_CHANNEL_NUM];
         uint32_t m_ch_en[C_LNAWG_CHANNEL_NUM];
         uint32_t m_ch_seq_cnt[C_LNAWG_CHANNEL_NUM];
@@ -111,7 +124,6 @@ extern "C"
         feedbackConfig_t m_fb_config[C_LNAWG_CHANNEL_NUM];
         uint32_t m_ch_wave_base_addr[C_LNAWG_CHANNEL_NUM];
     } AWGUserReg_t;
-
 
     // 兼容4通道AWG版本, 使用4通道版本使调用此初始化, 初始化寄存器map
     void AWGConfigRegisterInit(void);
@@ -158,6 +170,8 @@ extern "C"
 
     void set_awg_feadback_enable(int32_t logical_ch, uint32_t enable);
     uint32_t get_awg_feadback_enable(int32_t logical_ch);
+
+    void set_step_wave_param(int32_t logical_ch, StepWaveConfigParam_t cfg);
 
 #ifdef __cplusplus
 }

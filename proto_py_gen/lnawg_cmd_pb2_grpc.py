@@ -76,6 +76,16 @@ class LNAWGCMDServiceStub(object):
                 request_serializer=lnawg__cmd__pb2.OffsetGetRequest.SerializeToString,
                 response_deserializer=lnawg__cmd__pb2.OffsetGetResponse.FromString,
                 _registered_method=True)
+        self.SetStepBlockParam = channel.unary_unary(
+                '/silicon_based.LNAWGCMDService/SetStepBlockParam',
+                request_serializer=lnawg__cmd__pb2.StepBlockParamSetRequest.SerializeToString,
+                response_deserializer=common__cmd__pb2.ParamResponse.FromString,
+                _registered_method=True)
+        self.GetStepBlockParam = channel.unary_unary(
+                '/silicon_based.LNAWGCMDService/GetStepBlockParam',
+                request_serializer=lnawg__cmd__pb2.SetEmptyRequest.SerializeToString,
+                response_deserializer=lnawg__cmd__pb2.StepBlockParamGetResponse.FromString,
+                _registered_method=True)
         self.SetSegmentCount = channel.unary_unary(
                 '/silicon_based.LNAWGCMDService/SetSegmentCount',
                 request_serializer=lnawg__cmd__pb2.SegmentCountSetRequest.SerializeToString,
@@ -209,6 +219,18 @@ class LNAWGCMDServiceServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def GetOffset(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetStepBlockParam(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetStepBlockParam(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -348,6 +370,16 @@ def add_LNAWGCMDServiceServicer_to_server(servicer, server):
                     servicer.GetOffset,
                     request_deserializer=lnawg__cmd__pb2.OffsetGetRequest.FromString,
                     response_serializer=lnawg__cmd__pb2.OffsetGetResponse.SerializeToString,
+            ),
+            'SetStepBlockParam': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetStepBlockParam,
+                    request_deserializer=lnawg__cmd__pb2.StepBlockParamSetRequest.FromString,
+                    response_serializer=common__cmd__pb2.ParamResponse.SerializeToString,
+            ),
+            'GetStepBlockParam': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetStepBlockParam,
+                    request_deserializer=lnawg__cmd__pb2.SetEmptyRequest.FromString,
+                    response_serializer=lnawg__cmd__pb2.StepBlockParamGetResponse.SerializeToString,
             ),
             'SetSegmentCount': grpc.unary_unary_rpc_method_handler(
                     servicer.SetSegmentCount,
@@ -735,6 +767,60 @@ class LNAWGCMDService(object):
             '/silicon_based.LNAWGCMDService/GetOffset',
             lnawg__cmd__pb2.OffsetGetRequest.SerializeToString,
             lnawg__cmd__pb2.OffsetGetResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetStepBlockParam(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/silicon_based.LNAWGCMDService/SetStepBlockParam',
+            lnawg__cmd__pb2.StepBlockParamSetRequest.SerializeToString,
+            common__cmd__pb2.ParamResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetStepBlockParam(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/silicon_based.LNAWGCMDService/GetStepBlockParam',
+            lnawg__cmd__pb2.SetEmptyRequest.SerializeToString,
+            lnawg__cmd__pb2.StepBlockParamGetResponse.FromString,
             options,
             channel_credentials,
             insecure,

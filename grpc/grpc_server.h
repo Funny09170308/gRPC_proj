@@ -106,6 +106,7 @@ public: // QA function
     Status GetExtSource(ServerContext *context,
                         const ExtSourceGetRequest *request,
                         ExtSourceGetResponse *response) override;
+
     Status SetOutRange(ServerContext *context,
                        const RangeSetRequest *request,
                        ParamResponse *response) override;
@@ -168,6 +169,14 @@ public: // QA function
     Status GetDDSEnable(ServerContext *context,
                         const DDSEnableGetRequest *request,
                         DDSEnableGetResponse *response) override;
+
+    Status SetStepBlockParam(ServerContext *context,
+                             const StepBlockParamSetRequest *request,
+                             ParamResponse *response) override;
+
+    Status GetStepBlockParam(ServerContext *context,
+                             const SetEmptyRequest *request,
+                             StepBlockParamGetResponse *response) override;
 
     Status SetFeadbackEnable(ServerContext *context,
                              const FeadbackEnableSetRequest *request,

@@ -20,6 +20,7 @@
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/arena.h"
 #include "google/protobuf/arenastring.h"
+#include "google/protobuf/generated_message_bases.h"
 #include "google/protobuf/generated_message_tctable_decl.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/metadata_lite.h"
@@ -158,6 +159,15 @@ extern SegmentCountGetResponseDefaultTypeInternal _SegmentCountGetResponse_defau
 class SegmentCountSetRequest;
 struct SegmentCountSetRequestDefaultTypeInternal;
 extern SegmentCountSetRequestDefaultTypeInternal _SegmentCountSetRequest_default_instance_;
+class SetEmptyRequest;
+struct SetEmptyRequestDefaultTypeInternal;
+extern SetEmptyRequestDefaultTypeInternal _SetEmptyRequest_default_instance_;
+class StepBlockParamGetResponse;
+struct StepBlockParamGetResponseDefaultTypeInternal;
+extern StepBlockParamGetResponseDefaultTypeInternal _StepBlockParamGetResponse_default_instance_;
+class StepBlockParamSetRequest;
+struct StepBlockParamSetRequestDefaultTypeInternal;
+extern StepBlockParamSetRequestDefaultTypeInternal _StepBlockParamSetRequest_default_instance_;
 }  // namespace silicon_based
 namespace google {
 namespace protobuf {
@@ -169,6 +179,618 @@ namespace silicon_based {
 // ===================================================================
 
 
+// -------------------------------------------------------------------
+
+class StepBlockParamSetRequest final
+    : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:silicon_based.StepBlockParamSetRequest) */ {
+ public:
+  inline StepBlockParamSetRequest() : StepBlockParamSetRequest(nullptr) {}
+  ~StepBlockParamSetRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(StepBlockParamSetRequest* msg, std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(StepBlockParamSetRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR StepBlockParamSetRequest(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline StepBlockParamSetRequest(const StepBlockParamSetRequest& from) : StepBlockParamSetRequest(nullptr, from) {}
+  inline StepBlockParamSetRequest(StepBlockParamSetRequest&& from) noexcept
+      : StepBlockParamSetRequest(nullptr, std::move(from)) {}
+  inline StepBlockParamSetRequest& operator=(const StepBlockParamSetRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline StepBlockParamSetRequest& operator=(StepBlockParamSetRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const StepBlockParamSetRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const StepBlockParamSetRequest* internal_default_instance() {
+    return reinterpret_cast<const StepBlockParamSetRequest*>(
+        &_StepBlockParamSetRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 16;
+  friend void swap(StepBlockParamSetRequest& a, StepBlockParamSetRequest& b) { a.Swap(&b); }
+  inline void Swap(StepBlockParamSetRequest* other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(StepBlockParamSetRequest* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  StepBlockParamSetRequest* New(::google::protobuf::Arena* arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<StepBlockParamSetRequest>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const StepBlockParamSetRequest& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const StepBlockParamSetRequest& from) { StepBlockParamSetRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(StepBlockParamSetRequest* other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(
+      ::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "silicon_based.StepBlockParamSetRequest"; }
+
+ protected:
+  explicit StepBlockParamSetRequest(::google::protobuf::Arena* arena);
+  StepBlockParamSetRequest(::google::protobuf::Arena* arena, const StepBlockParamSetRequest& from);
+  StepBlockParamSetRequest(::google::protobuf::Arena* arena, StepBlockParamSetRequest&& from) noexcept
+      : StepBlockParamSetRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static void* PlacementNew_(const void*, void* mem,
+                             ::google::protobuf::Arena* arena);
+  static constexpr auto InternalNewImpl_();
+  static const ::google::protobuf::internal::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kStartValFieldNumber = 2,
+    kStepDeltaFieldNumber = 3,
+    kLogicalChFieldNumber = 1,
+    kSetpCountFieldNumber = 5,
+    kStepLengthFieldNumber = 4,
+  };
+  // double start_val = 2;
+  void clear_start_val() ;
+  double start_val() const;
+  void set_start_val(double value);
+
+  private:
+  double _internal_start_val() const;
+  void _internal_set_start_val(double value);
+
+  public:
+  // double step_delta = 3;
+  void clear_step_delta() ;
+  double step_delta() const;
+  void set_step_delta(double value);
+
+  private:
+  double _internal_step_delta() const;
+  void _internal_set_step_delta(double value);
+
+  public:
+  // uint32 logical_ch = 1;
+  void clear_logical_ch() ;
+  ::uint32_t logical_ch() const;
+  void set_logical_ch(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_logical_ch() const;
+  void _internal_set_logical_ch(::uint32_t value);
+
+  public:
+  // uint32 setp_count = 5;
+  void clear_setp_count() ;
+  ::uint32_t setp_count() const;
+  void set_setp_count(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_setp_count() const;
+  void _internal_set_setp_count(::uint32_t value);
+
+  public:
+  // double step_length = 4;
+  void clear_step_length() ;
+  double step_length() const;
+  void set_step_length(double value);
+
+  private:
+  double _internal_step_length() const;
+  void _internal_set_step_length(double value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:silicon_based.StepBlockParamSetRequest)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      3, 5, 0,
+      0, 2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const StepBlockParamSetRequest& from_msg);
+    double start_val_;
+    double step_delta_;
+    ::uint32_t logical_ch_;
+    ::uint32_t setp_count_;
+    double step_length_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_lnawg_5fcmd_2eproto;
+};
+// -------------------------------------------------------------------
+
+class StepBlockParamGetResponse final
+    : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:silicon_based.StepBlockParamGetResponse) */ {
+ public:
+  inline StepBlockParamGetResponse() : StepBlockParamGetResponse(nullptr) {}
+  ~StepBlockParamGetResponse() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(StepBlockParamGetResponse* msg, std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(StepBlockParamGetResponse));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR StepBlockParamGetResponse(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline StepBlockParamGetResponse(const StepBlockParamGetResponse& from) : StepBlockParamGetResponse(nullptr, from) {}
+  inline StepBlockParamGetResponse(StepBlockParamGetResponse&& from) noexcept
+      : StepBlockParamGetResponse(nullptr, std::move(from)) {}
+  inline StepBlockParamGetResponse& operator=(const StepBlockParamGetResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline StepBlockParamGetResponse& operator=(StepBlockParamGetResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const StepBlockParamGetResponse& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const StepBlockParamGetResponse* internal_default_instance() {
+    return reinterpret_cast<const StepBlockParamGetResponse*>(
+        &_StepBlockParamGetResponse_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 17;
+  friend void swap(StepBlockParamGetResponse& a, StepBlockParamGetResponse& b) { a.Swap(&b); }
+  inline void Swap(StepBlockParamGetResponse* other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(StepBlockParamGetResponse* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  StepBlockParamGetResponse* New(::google::protobuf::Arena* arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<StepBlockParamGetResponse>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const StepBlockParamGetResponse& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const StepBlockParamGetResponse& from) { StepBlockParamGetResponse::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(StepBlockParamGetResponse* other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(
+      ::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "silicon_based.StepBlockParamGetResponse"; }
+
+ protected:
+  explicit StepBlockParamGetResponse(::google::protobuf::Arena* arena);
+  StepBlockParamGetResponse(::google::protobuf::Arena* arena, const StepBlockParamGetResponse& from);
+  StepBlockParamGetResponse(::google::protobuf::Arena* arena, StepBlockParamGetResponse&& from) noexcept
+      : StepBlockParamGetResponse(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static void* PlacementNew_(const void*, void* mem,
+                             ::google::protobuf::Arena* arena);
+  static constexpr auto InternalNewImpl_();
+  static const ::google::protobuf::internal::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kStartValFieldNumber = 1,
+    kStepDeltaFieldNumber = 2,
+    kStepLengthFieldNumber = 3,
+    kSetpCountFieldNumber = 4,
+  };
+  // double start_val = 1;
+  void clear_start_val() ;
+  double start_val() const;
+  void set_start_val(double value);
+
+  private:
+  double _internal_start_val() const;
+  void _internal_set_start_val(double value);
+
+  public:
+  // double step_delta = 2;
+  void clear_step_delta() ;
+  double step_delta() const;
+  void set_step_delta(double value);
+
+  private:
+  double _internal_step_delta() const;
+  void _internal_set_step_delta(double value);
+
+  public:
+  // double step_length = 3;
+  void clear_step_length() ;
+  double step_length() const;
+  void set_step_length(double value);
+
+  private:
+  double _internal_step_length() const;
+  void _internal_set_step_length(double value);
+
+  public:
+  // uint32 setp_count = 4;
+  void clear_setp_count() ;
+  ::uint32_t setp_count() const;
+  void set_setp_count(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_setp_count() const;
+  void _internal_set_setp_count(::uint32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:silicon_based.StepBlockParamGetResponse)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      2, 4, 0,
+      0, 2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const StepBlockParamGetResponse& from_msg);
+    double start_val_;
+    double step_delta_;
+    double step_length_;
+    ::uint32_t setp_count_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_lnawg_5fcmd_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SetEmptyRequest final
+    : public ::google::protobuf::internal::ZeroFieldsBase
+/* @@protoc_insertion_point(class_definition:silicon_based.SetEmptyRequest) */ {
+ public:
+  inline SetEmptyRequest() : SetEmptyRequest(nullptr) {}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(SetEmptyRequest* msg, std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(SetEmptyRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SetEmptyRequest(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline SetEmptyRequest(const SetEmptyRequest& from) : SetEmptyRequest(nullptr, from) {}
+  inline SetEmptyRequest(SetEmptyRequest&& from) noexcept
+      : SetEmptyRequest(nullptr, std::move(from)) {}
+  inline SetEmptyRequest& operator=(const SetEmptyRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetEmptyRequest& operator=(SetEmptyRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetEmptyRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetEmptyRequest* internal_default_instance() {
+    return reinterpret_cast<const SetEmptyRequest*>(
+        &_SetEmptyRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 0;
+  friend void swap(SetEmptyRequest& a, SetEmptyRequest& b) { a.Swap(&b); }
+  inline void Swap(SetEmptyRequest* other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetEmptyRequest* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetEmptyRequest* New(::google::protobuf::Arena* arena = nullptr) const {
+    return ::google::protobuf::internal::ZeroFieldsBase::DefaultConstruct<SetEmptyRequest>(arena);
+  }
+  using ::google::protobuf::internal::ZeroFieldsBase::CopyFrom;
+  inline void CopyFrom(const SetEmptyRequest& from) {
+    ::google::protobuf::internal::ZeroFieldsBase::CopyImpl(*this, from);
+  }
+  using ::google::protobuf::internal::ZeroFieldsBase::MergeFrom;
+  void MergeFrom(const SetEmptyRequest& from) {
+    ::google::protobuf::internal::ZeroFieldsBase::MergeImpl(*this, from);
+  }
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+ private:
+  template <typename T>
+  friend ::absl::string_view(
+      ::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "silicon_based.SetEmptyRequest"; }
+
+ protected:
+  explicit SetEmptyRequest(::google::protobuf::Arena* arena);
+  SetEmptyRequest(::google::protobuf::Arena* arena, const SetEmptyRequest& from);
+  SetEmptyRequest(::google::protobuf::Arena* arena, SetEmptyRequest&& from) noexcept
+      : SetEmptyRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static void* PlacementNew_(const void*, void* mem,
+                             ::google::protobuf::Arena* arena);
+  static constexpr auto InternalNewImpl_();
+  static const ::google::protobuf::internal::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  // @@protoc_insertion_point(class_scope:silicon_based.SetEmptyRequest)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      0, 0, 0,
+      0, 2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const SetEmptyRequest& from_msg);
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  friend struct ::TableStruct_lnawg_5fcmd_2eproto;
+};
 // -------------------------------------------------------------------
 
 class SegmentCountSetRequest final
@@ -231,7 +853,7 @@ class SegmentCountSetRequest final
     return reinterpret_cast<const SegmentCountSetRequest*>(
         &_SegmentCountSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 15;
+  static constexpr int kIndexInFileMessages = 18;
   friend void swap(SegmentCountSetRequest& a, SegmentCountSetRequest& b) { a.Swap(&b); }
   inline void Swap(SegmentCountSetRequest* other) {
     if (other == this) return;
@@ -434,7 +1056,7 @@ class SegmentCountGetResponse final
     return reinterpret_cast<const SegmentCountGetResponse*>(
         &_SegmentCountGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 17;
+  static constexpr int kIndexInFileMessages = 20;
   friend void swap(SegmentCountGetResponse& a, SegmentCountGetResponse& b) { a.Swap(&b); }
   inline void Swap(SegmentCountGetResponse* other) {
     if (other == this) return;
@@ -625,7 +1247,7 @@ class SegmentCountGetRequest final
     return reinterpret_cast<const SegmentCountGetRequest*>(
         &_SegmentCountGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 16;
+  static constexpr int kIndexInFileMessages = 19;
   friend void swap(SegmentCountGetRequest& a, SegmentCountGetRequest& b) { a.Swap(&b); }
   inline void Swap(SegmentCountGetRequest* other) {
     if (other == this) return;
@@ -816,7 +1438,7 @@ class RunSetRequest final
     return reinterpret_cast<const RunSetRequest*>(
         &_RunSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 3;
+  static constexpr int kIndexInFileMessages = 4;
   friend void swap(RunSetRequest& a, RunSetRequest& b) { a.Swap(&b); }
   inline void Swap(RunSetRequest* other) {
     if (other == this) return;
@@ -1019,7 +1641,7 @@ class RunGetResponse final
     return reinterpret_cast<const RunGetResponse*>(
         &_RunGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(RunGetResponse& a, RunGetResponse& b) { a.Swap(&b); }
   inline void Swap(RunGetResponse* other) {
     if (other == this) return;
@@ -1210,7 +1832,7 @@ class RunGetRequest final
     return reinterpret_cast<const RunGetRequest*>(
         &_RunGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 4;
+  static constexpr int kIndexInFileMessages = 5;
   friend void swap(RunGetRequest& a, RunGetRequest& b) { a.Swap(&b); }
   inline void Swap(RunGetRequest* other) {
     if (other == this) return;
@@ -1401,7 +2023,7 @@ class RangeSetRequest final
     return reinterpret_cast<const RangeSetRequest*>(
         &_RangeSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(RangeSetRequest& a, RangeSetRequest& b) { a.Swap(&b); }
   inline void Swap(RangeSetRequest* other) {
     if (other == this) return;
@@ -1604,7 +2226,7 @@ class RangeGetResponse final
     return reinterpret_cast<const RangeGetResponse*>(
         &_RangeGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(RangeGetResponse& a, RangeGetResponse& b) { a.Swap(&b); }
   inline void Swap(RangeGetResponse* other) {
     if (other == this) return;
@@ -1795,7 +2417,7 @@ class RangeGetRequest final
     return reinterpret_cast<const RangeGetRequest*>(
         &_RangeGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(RangeGetRequest& a, RangeGetRequest& b) { a.Swap(&b); }
   inline void Swap(RangeGetRequest* other) {
     if (other == this) return;
@@ -1986,7 +2608,7 @@ class OffsetSetRequest final
     return reinterpret_cast<const OffsetSetRequest*>(
         &_OffsetSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(OffsetSetRequest& a, OffsetSetRequest& b) { a.Swap(&b); }
   inline void Swap(OffsetSetRequest* other) {
     if (other == this) return;
@@ -2189,7 +2811,7 @@ class OffsetGetResponse final
     return reinterpret_cast<const OffsetGetResponse*>(
         &_OffsetGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 14;
+  static constexpr int kIndexInFileMessages = 15;
   friend void swap(OffsetGetResponse& a, OffsetGetResponse& b) { a.Swap(&b); }
   inline void Swap(OffsetGetResponse* other) {
     if (other == this) return;
@@ -2380,7 +3002,7 @@ class OffsetGetRequest final
     return reinterpret_cast<const OffsetGetRequest*>(
         &_OffsetGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 13;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(OffsetGetRequest& a, OffsetGetRequest& b) { a.Swap(&b); }
   inline void Swap(OffsetGetRequest* other) {
     if (other == this) return;
@@ -2571,7 +3193,7 @@ class ModeSetRequest final
     return reinterpret_cast<const ModeSetRequest*>(
         &_ModeSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 0;
+  static constexpr int kIndexInFileMessages = 1;
   friend void swap(ModeSetRequest& a, ModeSetRequest& b) { a.Swap(&b); }
   inline void Swap(ModeSetRequest* other) {
     if (other == this) return;
@@ -2774,7 +3396,7 @@ class ModeGetResponse final
     return reinterpret_cast<const ModeGetResponse*>(
         &_ModeGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 2;
+  static constexpr int kIndexInFileMessages = 3;
   friend void swap(ModeGetResponse& a, ModeGetResponse& b) { a.Swap(&b); }
   inline void Swap(ModeGetResponse* other) {
     if (other == this) return;
@@ -2965,7 +3587,7 @@ class ModeGetRequest final
     return reinterpret_cast<const ModeGetRequest*>(
         &_ModeGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 1;
+  static constexpr int kIndexInFileMessages = 2;
   friend void swap(ModeGetRequest& a, ModeGetRequest& b) { a.Swap(&b); }
   inline void Swap(ModeGetRequest* other) {
     if (other == this) return;
@@ -3156,7 +3778,7 @@ class LoopCountSetRequest final
     return reinterpret_cast<const LoopCountSetRequest*>(
         &_LoopCountSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 18;
+  static constexpr int kIndexInFileMessages = 21;
   friend void swap(LoopCountSetRequest& a, LoopCountSetRequest& b) { a.Swap(&b); }
   inline void Swap(LoopCountSetRequest* other) {
     if (other == this) return;
@@ -3359,7 +3981,7 @@ class LoopCountGetResponse final
     return reinterpret_cast<const LoopCountGetResponse*>(
         &_LoopCountGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 20;
+  static constexpr int kIndexInFileMessages = 23;
   friend void swap(LoopCountGetResponse& a, LoopCountGetResponse& b) { a.Swap(&b); }
   inline void Swap(LoopCountGetResponse* other) {
     if (other == this) return;
@@ -3550,7 +4172,7 @@ class LoopCountGetRequest final
     return reinterpret_cast<const LoopCountGetRequest*>(
         &_LoopCountGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 19;
+  static constexpr int kIndexInFileMessages = 22;
   friend void swap(LoopCountGetRequest& a, LoopCountGetRequest& b) { a.Swap(&b); }
   inline void Swap(LoopCountGetRequest* other) {
     if (other == this) return;
@@ -3741,7 +4363,7 @@ class FeadbackEnableSetRequest final
     return reinterpret_cast<const FeadbackEnableSetRequest*>(
         &_FeadbackEnableSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 32;
+  static constexpr int kIndexInFileMessages = 35;
   friend void swap(FeadbackEnableSetRequest& a, FeadbackEnableSetRequest& b) { a.Swap(&b); }
   inline void Swap(FeadbackEnableSetRequest* other) {
     if (other == this) return;
@@ -3944,7 +4566,7 @@ class FeadbackEnableGetRespone final
     return reinterpret_cast<const FeadbackEnableGetRespone*>(
         &_FeadbackEnableGetRespone_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 34;
+  static constexpr int kIndexInFileMessages = 37;
   friend void swap(FeadbackEnableGetRespone& a, FeadbackEnableGetRespone& b) { a.Swap(&b); }
   inline void Swap(FeadbackEnableGetRespone* other) {
     if (other == this) return;
@@ -4135,7 +4757,7 @@ class FeadbackEnableGetRequest final
     return reinterpret_cast<const FeadbackEnableGetRequest*>(
         &_FeadbackEnableGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 33;
+  static constexpr int kIndexInFileMessages = 36;
   friend void swap(FeadbackEnableGetRequest& a, FeadbackEnableGetRequest& b) { a.Swap(&b); }
   inline void Swap(FeadbackEnableGetRequest* other) {
     if (other == this) return;
@@ -4326,7 +4948,7 @@ class ExtSourceSetRequest final
     return reinterpret_cast<const ExtSourceSetRequest*>(
         &_ExtSourceSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(ExtSourceSetRequest& a, ExtSourceSetRequest& b) { a.Swap(&b); }
   inline void Swap(ExtSourceSetRequest* other) {
     if (other == this) return;
@@ -4529,7 +5151,7 @@ class ExtSourceGetResponse final
     return reinterpret_cast<const ExtSourceGetResponse*>(
         &_ExtSourceGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(ExtSourceGetResponse& a, ExtSourceGetResponse& b) { a.Swap(&b); }
   inline void Swap(ExtSourceGetResponse* other) {
     if (other == this) return;
@@ -4720,7 +5342,7 @@ class ExtSourceGetRequest final
     return reinterpret_cast<const ExtSourceGetRequest*>(
         &_ExtSourceGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(ExtSourceGetRequest& a, ExtSourceGetRequest& b) { a.Swap(&b); }
   inline void Swap(ExtSourceGetRequest* other) {
     if (other == this) return;
@@ -4911,7 +5533,7 @@ class DDSParamGetRequest final
     return reinterpret_cast<const DDSParamGetRequest*>(
         &_DDSParamGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 23;
+  static constexpr int kIndexInFileMessages = 26;
   friend void swap(DDSParamGetRequest& a, DDSParamGetRequest& b) { a.Swap(&b); }
   inline void Swap(DDSParamGetRequest* other) {
     if (other == this) return;
@@ -5114,7 +5736,7 @@ class DDSEnableSetRequest final
     return reinterpret_cast<const DDSEnableSetRequest*>(
         &_DDSEnableSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 29;
+  static constexpr int kIndexInFileMessages = 32;
   friend void swap(DDSEnableSetRequest& a, DDSEnableSetRequest& b) { a.Swap(&b); }
   inline void Swap(DDSEnableSetRequest* other) {
     if (other == this) return;
@@ -5317,7 +5939,7 @@ class DDSEnableGetResponse final
     return reinterpret_cast<const DDSEnableGetResponse*>(
         &_DDSEnableGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 31;
+  static constexpr int kIndexInFileMessages = 34;
   friend void swap(DDSEnableGetResponse& a, DDSEnableGetResponse& b) { a.Swap(&b); }
   inline void Swap(DDSEnableGetResponse* other) {
     if (other == this) return;
@@ -5508,7 +6130,7 @@ class DDSEnableGetRequest final
     return reinterpret_cast<const DDSEnableGetRequest*>(
         &_DDSEnableGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 30;
+  static constexpr int kIndexInFileMessages = 33;
   friend void swap(DDSEnableGetRequest& a, DDSEnableGetRequest& b) { a.Swap(&b); }
   inline void Swap(DDSEnableGetRequest* other) {
     if (other == this) return;
@@ -5699,7 +6321,7 @@ class DDSConfigParam final
     return reinterpret_cast<const DDSConfigParam*>(
         &_DDSConfigParam_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 21;
+  static constexpr int kIndexInFileMessages = 24;
   friend void swap(DDSConfigParam& a, DDSConfigParam& b) { a.Swap(&b); }
   inline void Swap(DDSConfigParam* other) {
     if (other == this) return;
@@ -5950,7 +6572,7 @@ class ChirpOutParamGetRequest final
     return reinterpret_cast<const ChirpOutParamGetRequest*>(
         &_ChirpOutParamGetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 27;
+  static constexpr int kIndexInFileMessages = 30;
   friend void swap(ChirpOutParamGetRequest& a, ChirpOutParamGetRequest& b) { a.Swap(&b); }
   inline void Swap(ChirpOutParamGetRequest* other) {
     if (other == this) return;
@@ -6153,7 +6775,7 @@ class ChirpOutParam final
     return reinterpret_cast<const ChirpOutParam*>(
         &_ChirpOutParam_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 25;
+  static constexpr int kIndexInFileMessages = 28;
   friend void swap(ChirpOutParam& a, ChirpOutParam& b) { a.Swap(&b); }
   inline void Swap(ChirpOutParam* other) {
     if (other == this) return;
@@ -6416,7 +7038,7 @@ class DDSParamSetRequest final
     return reinterpret_cast<const DDSParamSetRequest*>(
         &_DDSParamSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 22;
+  static constexpr int kIndexInFileMessages = 25;
   friend void swap(DDSParamSetRequest& a, DDSParamSetRequest& b) { a.Swap(&b); }
   inline void Swap(DDSParamSetRequest* other) {
     if (other == this) return;
@@ -6625,7 +7247,7 @@ class DDSParamGetResponse final
     return reinterpret_cast<const DDSParamGetResponse*>(
         &_DDSParamGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 24;
+  static constexpr int kIndexInFileMessages = 27;
   friend void swap(DDSParamGetResponse& a, DDSParamGetResponse& b) { a.Swap(&b); }
   inline void Swap(DDSParamGetResponse* other) {
     if (other == this) return;
@@ -6822,7 +7444,7 @@ class ChirpOutParamSetRequest final
     return reinterpret_cast<const ChirpOutParamSetRequest*>(
         &_ChirpOutParamSetRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 26;
+  static constexpr int kIndexInFileMessages = 29;
   friend void swap(ChirpOutParamSetRequest& a, ChirpOutParamSetRequest& b) { a.Swap(&b); }
   inline void Swap(ChirpOutParamSetRequest* other) {
     if (other == this) return;
@@ -7031,7 +7653,7 @@ class ChirpOutParamGetResponse final
     return reinterpret_cast<const ChirpOutParamGetResponse*>(
         &_ChirpOutParamGetResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 28;
+  static constexpr int kIndexInFileMessages = 31;
   friend void swap(ChirpOutParamGetResponse& a, ChirpOutParamGetResponse& b) { a.Swap(&b); }
   inline void Swap(ChirpOutParamGetResponse* other) {
     if (other == this) return;
@@ -7179,6 +7801,10 @@ class ChirpOutParamGetResponse final
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wstrict-aliasing"
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// SetEmptyRequest
+
 // -------------------------------------------------------------------
 
 // ModeSetRequest
@@ -7677,6 +8303,212 @@ inline double OffsetGetResponse::_internal_offset() const {
 inline void OffsetGetResponse::_internal_set_offset(double value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.offset_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// StepBlockParamSetRequest
+
+// uint32 logical_ch = 1;
+inline void StepBlockParamSetRequest::clear_logical_ch() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.logical_ch_ = 0u;
+}
+inline ::uint32_t StepBlockParamSetRequest::logical_ch() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamSetRequest.logical_ch)
+  return _internal_logical_ch();
+}
+inline void StepBlockParamSetRequest::set_logical_ch(::uint32_t value) {
+  _internal_set_logical_ch(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamSetRequest.logical_ch)
+}
+inline ::uint32_t StepBlockParamSetRequest::_internal_logical_ch() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.logical_ch_;
+}
+inline void StepBlockParamSetRequest::_internal_set_logical_ch(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.logical_ch_ = value;
+}
+
+// double start_val = 2;
+inline void StepBlockParamSetRequest::clear_start_val() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.start_val_ = 0;
+}
+inline double StepBlockParamSetRequest::start_val() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamSetRequest.start_val)
+  return _internal_start_val();
+}
+inline void StepBlockParamSetRequest::set_start_val(double value) {
+  _internal_set_start_val(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamSetRequest.start_val)
+}
+inline double StepBlockParamSetRequest::_internal_start_val() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.start_val_;
+}
+inline void StepBlockParamSetRequest::_internal_set_start_val(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.start_val_ = value;
+}
+
+// double step_delta = 3;
+inline void StepBlockParamSetRequest::clear_step_delta() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.step_delta_ = 0;
+}
+inline double StepBlockParamSetRequest::step_delta() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamSetRequest.step_delta)
+  return _internal_step_delta();
+}
+inline void StepBlockParamSetRequest::set_step_delta(double value) {
+  _internal_set_step_delta(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamSetRequest.step_delta)
+}
+inline double StepBlockParamSetRequest::_internal_step_delta() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.step_delta_;
+}
+inline void StepBlockParamSetRequest::_internal_set_step_delta(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.step_delta_ = value;
+}
+
+// double step_length = 4;
+inline void StepBlockParamSetRequest::clear_step_length() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.step_length_ = 0;
+}
+inline double StepBlockParamSetRequest::step_length() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamSetRequest.step_length)
+  return _internal_step_length();
+}
+inline void StepBlockParamSetRequest::set_step_length(double value) {
+  _internal_set_step_length(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamSetRequest.step_length)
+}
+inline double StepBlockParamSetRequest::_internal_step_length() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.step_length_;
+}
+inline void StepBlockParamSetRequest::_internal_set_step_length(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.step_length_ = value;
+}
+
+// uint32 setp_count = 5;
+inline void StepBlockParamSetRequest::clear_setp_count() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.setp_count_ = 0u;
+}
+inline ::uint32_t StepBlockParamSetRequest::setp_count() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamSetRequest.setp_count)
+  return _internal_setp_count();
+}
+inline void StepBlockParamSetRequest::set_setp_count(::uint32_t value) {
+  _internal_set_setp_count(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamSetRequest.setp_count)
+}
+inline ::uint32_t StepBlockParamSetRequest::_internal_setp_count() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.setp_count_;
+}
+inline void StepBlockParamSetRequest::_internal_set_setp_count(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.setp_count_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// StepBlockParamGetResponse
+
+// double start_val = 1;
+inline void StepBlockParamGetResponse::clear_start_val() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.start_val_ = 0;
+}
+inline double StepBlockParamGetResponse::start_val() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamGetResponse.start_val)
+  return _internal_start_val();
+}
+inline void StepBlockParamGetResponse::set_start_val(double value) {
+  _internal_set_start_val(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamGetResponse.start_val)
+}
+inline double StepBlockParamGetResponse::_internal_start_val() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.start_val_;
+}
+inline void StepBlockParamGetResponse::_internal_set_start_val(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.start_val_ = value;
+}
+
+// double step_delta = 2;
+inline void StepBlockParamGetResponse::clear_step_delta() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.step_delta_ = 0;
+}
+inline double StepBlockParamGetResponse::step_delta() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamGetResponse.step_delta)
+  return _internal_step_delta();
+}
+inline void StepBlockParamGetResponse::set_step_delta(double value) {
+  _internal_set_step_delta(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamGetResponse.step_delta)
+}
+inline double StepBlockParamGetResponse::_internal_step_delta() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.step_delta_;
+}
+inline void StepBlockParamGetResponse::_internal_set_step_delta(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.step_delta_ = value;
+}
+
+// double step_length = 3;
+inline void StepBlockParamGetResponse::clear_step_length() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.step_length_ = 0;
+}
+inline double StepBlockParamGetResponse::step_length() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamGetResponse.step_length)
+  return _internal_step_length();
+}
+inline void StepBlockParamGetResponse::set_step_length(double value) {
+  _internal_set_step_length(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamGetResponse.step_length)
+}
+inline double StepBlockParamGetResponse::_internal_step_length() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.step_length_;
+}
+inline void StepBlockParamGetResponse::_internal_set_step_length(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.step_length_ = value;
+}
+
+// uint32 setp_count = 4;
+inline void StepBlockParamGetResponse::clear_setp_count() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.setp_count_ = 0u;
+}
+inline ::uint32_t StepBlockParamGetResponse::setp_count() const {
+  // @@protoc_insertion_point(field_get:silicon_based.StepBlockParamGetResponse.setp_count)
+  return _internal_setp_count();
+}
+inline void StepBlockParamGetResponse::set_setp_count(::uint32_t value) {
+  _internal_set_setp_count(value);
+  // @@protoc_insertion_point(field_set:silicon_based.StepBlockParamGetResponse.setp_count)
+}
+inline ::uint32_t StepBlockParamGetResponse::_internal_setp_count() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.setp_count_;
+}
+inline void StepBlockParamGetResponse::_internal_set_setp_count(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.setp_count_ = value;
 }
 
 // -------------------------------------------------------------------

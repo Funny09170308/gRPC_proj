@@ -40,11 +40,21 @@
 // 设备类型, 与设备型号对其, 用于区分机箱可识别的组合卡件类型
 #define DEV_AWG1010_08_LNQA1010 1 // 2通道AWG&4通道QA
 #define DEV_AWG3000LN_12 2        // 4通道AWG
-#define DEV_QCS520 3
-#define DEV_LNRFAWG1010 4 // 4通道AWG&8通道QA
+#define DEV_QCS520 3              // 4通道QA&4通道AWG
+#define DEV_LNRFAWG1010 4         // 4通道AWG&8通道QA
 
+
+/*
+ * 新增设备先分清设备的AWG卡件类型
+ * 添加设备的时候注意替换所有条件分支
+ * 1. #if (DEVICE_TYPE = xxx)
+ * 2. #if (DEVICE_AWG_CH_NUM = xxx)
+ * 3. #if (DEVICE_QA_OUT_CH_NUM = xxx)
+ * 4. #if (DEVICE_QA_IN_CH_NUM = xxx)
+ */
 // 最终设备定义, 设备特性由此区分
-#define DEVICE_TYPE DEV_LNRFAWG1010
+#define DEVICE_TYPE DEV_AWG1010_08_LNQA1010
+
 
 // 设备特性区分, 差异化的全局定义在此处
 // 当前编译版本适合哪些子卡
@@ -72,10 +82,11 @@
 #define DEVICE_QA_OUT_CH_NUM BOARD_QA_OUT_8CH_CHANNEL_NUM
 #define DEVICE_QA_DEMODEULATE_COMPONET_NUM BOARD_QA_DEMODEULATE_16COMPONET_NUM
 #define DEVICE_AWG_DEMODEULATE_COMPONET_NUM DEVICE_AWG_DEMODEULATE_4COMPONET_NUM
+#elif (DEVICE_TYPE == DEV_QCS520)
 #else
 #endif
 
-#define CURRENT_SOFTWARE_VERSION  CURRENT_DEV_SUPPORT "_" SOFTWARE_VERSION
+#define CURRENT_SOFTWARE_VERSION CURRENT_DEV_SUPPORT "_" SOFTWARE_VERSION
 // ===================== 设备类型定义 ===================== //
 
 #define SLAVE_USE_PCIE 1

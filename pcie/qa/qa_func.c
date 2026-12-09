@@ -102,22 +102,6 @@ void QAConfigRegisterInit(void)
     s_QAUserRegs.m_adc_ddr_base[2] = 0x1ce0000000;
     s_QAUserRegs.m_adc_ddr_base[3] = 0x1d10000000;
 
-    /*
-    for (index = 0; index < SIGNAL_MODULE_NUM; ++index)
-    {
-        s_QAUserRegs.m_DE_config_reg[0].m_de_real[index] = C_SLAVE_CARD_PCIE_BASEADDR + ADC1_RES_BASE + (0x0000 + index * 0x10) * 4;
-        s_QAUserRegs.m_DE_config_reg[0].m_de_imag[index] = C_SLAVE_CARD_PCIE_BASEADDR + ADC1_RES_BASE + (0x0001 + index * 0x10) * 4;
-        s_QAUserRegs.m_DE_config_reg[0].m_de_value_l[index] = C_SLAVE_CARD_PCIE_BASEADDR + ADC1_RES_BASE + (0x0002 + index * 0x10) * 4;
-        s_QAUserRegs.m_DE_config_reg[0].m_de_value_h[index] = C_SLAVE_CARD_PCIE_BASEADDR + ADC1_RES_BASE + (0x0003 + index * 0x10) * 4;
-    }
-    s_QAUserRegs.m_DE_config_reg[0].m_de_result = C_SLAVE_CARD_PCIE_BASEADDR + ADC1_RES_BASE + 0x0004;
-
-    for (index = 0; index < SIGNAL_MODULE_NUM; ++index)
-    {
-        s_QAUserRegs.m_decision_cnt_reg[0].m_decision_cnt[index] = C_SLAVE_CARD_PCIE_BASEADDR + ADC1_RES_BASE + index * 4;
-        s_QAUserRegs.m_decision_cnt_reg[1].m_decision_cnt[index] = C_SLAVE_CARD_PCIE_BASEADDR + ADC2_RES_BASE + index * 4;
-    }
-    */
 }
 
 void qa_trigger_source_ctrl(uint32_t logical_ch, uint32_t source)
@@ -594,10 +578,9 @@ void qa_set_rf_da_atten(uint32_t logical_ch, float attenVal)
     uint8_t chip_id, local_ch;
 #if (DEVICE_QA_OUT_CH_NUM == BOARD_QA_OUT_8CH_CHANNEL_NUM)
     logical_ch = logical_ch;
-#elif (DEVICE_QA_OUT_CH_NUM == BOARD_QA_OUT_4CH_CHANNEL_NUM)
+#elif (DEVICE_TYPE == DEV_AWG1010_08_LNQA1010)
     logical_ch = 5 - logical_ch;
 #endif
-
     get_qa_out_route(logical_ch, &chip_id, &local_ch);
     P_LOG_DEBUG("Analize physcial ch: %d, to chip: %d, local ch:%d", logical_ch, chip_id, local_ch);
     int phych;

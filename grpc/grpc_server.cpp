@@ -685,6 +685,32 @@ Status LNAWGCMDServiceImpl::GetDDSEnable(ServerContext *context,
     P_LOG_DEBUG("Get awg ch dds enable status, ch:%d, enable:%d", request->logical_ch(), enable);
     return Status::OK;
 }
+
+Status LNAWGCMDServiceImpl::SetStepBlockParam(ServerContext *context,
+                         const StepBlockParamSetRequest *request,
+                         ParamResponse *response)
+{
+    uint32_t logical_ch = request->logical_ch();
+    StepWaveConfigParam_t cfg;
+    cfg.m_start = request->start_val();
+    cfg.m_delta = request->step_delta();
+    cfg.m_length = request->step_length();
+    cfg.m_cnt = request->setp_count();
+    P_LOG_DEBUG("Set awg ch %d step param, start_val:%lf, delta:%lf, step_length:%lf, step_count:%d",
+                logical_ch, cfg.m_start, cfg.m_delta, cfg.m_length, cfg.m_cnt);
+    set_step_wave_param(logical_ch, cfg);
+    return Status::OK;
+}
+
+Status LNAWGCMDServiceImpl::GetStepBlockParam(ServerContext *context,
+                         const SetEmptyRequest *request,
+                         StepBlockParamGetResponse *response)
+{
+    // P_LOG_DEBUG("Get awg ch %d step param, start_val:%lf, delta:%lf, step_length:%lf, step_count:%d",
+    //             logical_ch, start_val, step_delta, step_length, setp_count);
+    return Status::OK;
+}
+
 Status LNAWGCMDServiceImpl::SetFeadbackEnable(ServerContext *context,
                                               const FeadbackEnableSetRequest *request,
                                               ParamResponse *response)

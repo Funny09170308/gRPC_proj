@@ -26,6 +26,81 @@ namespace _pbi = ::google::protobuf::internal;
 namespace _fl = ::google::protobuf::internal::field_layout;
 namespace silicon_based {
 
+inline constexpr StepBlockParamSetRequest::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : start_val_{0},
+        step_delta_{0},
+        logical_ch_{0u},
+        setp_count_{0u},
+        step_length_{0},
+        _cached_size_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR StepBlockParamSetRequest::StepBlockParamSetRequest(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct StepBlockParamSetRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR StepBlockParamSetRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~StepBlockParamSetRequestDefaultTypeInternal() {}
+  union {
+    StepBlockParamSetRequest _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 StepBlockParamSetRequestDefaultTypeInternal _StepBlockParamSetRequest_default_instance_;
+
+inline constexpr StepBlockParamGetResponse::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : start_val_{0},
+        step_delta_{0},
+        step_length_{0},
+        setp_count_{0u},
+        _cached_size_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR StepBlockParamGetResponse::StepBlockParamGetResponse(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct StepBlockParamGetResponseDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR StepBlockParamGetResponseDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~StepBlockParamGetResponseDefaultTypeInternal() {}
+  union {
+    StepBlockParamGetResponse _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 StepBlockParamGetResponseDefaultTypeInternal _StepBlockParamGetResponse_default_instance_;
+              template <typename>
+PROTOBUF_CONSTEXPR SetEmptyRequest::SetEmptyRequest(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::internal::ZeroFieldsBase(_class_data_.base()){}
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::internal::ZeroFieldsBase() {
+}
+#endif  // PROTOBUF_CUSTOM_VTABLE
+struct SetEmptyRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SetEmptyRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SetEmptyRequestDefaultTypeInternal() {}
+  union {
+    SetEmptyRequest _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SetEmptyRequestDefaultTypeInternal _SetEmptyRequest_default_instance_;
+
 inline constexpr SegmentCountSetRequest::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : logical_ch_{0u},
@@ -933,6 +1008,14 @@ const ::uint32_t
     TableStruct_lnawg_5fcmd_2eproto::offsets[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
         protodesc_cold) = {
         ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetEmptyRequest, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        ~0u,  // no _has_bits_
         PROTOBUF_FIELD_OFFSET(::silicon_based::ModeSetRequest, _internal_metadata_),
         ~0u,  // no _extensions_
         ~0u,  // no _oneof_case_
@@ -1072,6 +1155,31 @@ const ::uint32_t
         ~0u,  // no _split_
         ~0u,  // no sizeof(Split)
         PROTOBUF_FIELD_OFFSET(::silicon_based::OffsetGetResponse, _impl_.offset_),
+        ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamSetRequest, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamSetRequest, _impl_.logical_ch_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamSetRequest, _impl_.start_val_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamSetRequest, _impl_.step_delta_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamSetRequest, _impl_.step_length_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamSetRequest, _impl_.setp_count_),
+        ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamGetResponse, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamGetResponse, _impl_.start_val_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamGetResponse, _impl_.step_delta_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamGetResponse, _impl_.step_length_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::StepBlockParamGetResponse, _impl_.setp_count_),
         ~0u,  // no _has_bits_
         PROTOBUF_FIELD_OFFSET(::silicon_based::SegmentCountSetRequest, _internal_metadata_),
         ~0u,  // no _extensions_
@@ -1281,43 +1389,47 @@ const ::uint32_t
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
-        {0, -1, -1, sizeof(::silicon_based::ModeSetRequest)},
-        {10, -1, -1, sizeof(::silicon_based::ModeGetRequest)},
-        {19, -1, -1, sizeof(::silicon_based::ModeGetResponse)},
-        {28, -1, -1, sizeof(::silicon_based::RunSetRequest)},
-        {38, -1, -1, sizeof(::silicon_based::RunGetRequest)},
-        {47, -1, -1, sizeof(::silicon_based::RunGetResponse)},
-        {56, -1, -1, sizeof(::silicon_based::ExtSourceSetRequest)},
-        {66, -1, -1, sizeof(::silicon_based::ExtSourceGetRequest)},
-        {75, -1, -1, sizeof(::silicon_based::ExtSourceGetResponse)},
-        {84, -1, -1, sizeof(::silicon_based::RangeSetRequest)},
-        {94, -1, -1, sizeof(::silicon_based::RangeGetRequest)},
-        {103, -1, -1, sizeof(::silicon_based::RangeGetResponse)},
-        {112, -1, -1, sizeof(::silicon_based::OffsetSetRequest)},
-        {122, -1, -1, sizeof(::silicon_based::OffsetGetRequest)},
-        {131, -1, -1, sizeof(::silicon_based::OffsetGetResponse)},
-        {140, -1, -1, sizeof(::silicon_based::SegmentCountSetRequest)},
-        {150, -1, -1, sizeof(::silicon_based::SegmentCountGetRequest)},
-        {159, -1, -1, sizeof(::silicon_based::SegmentCountGetResponse)},
-        {168, -1, -1, sizeof(::silicon_based::LoopCountSetRequest)},
-        {178, -1, -1, sizeof(::silicon_based::LoopCountGetRequest)},
-        {187, -1, -1, sizeof(::silicon_based::LoopCountGetResponse)},
-        {196, -1, -1, sizeof(::silicon_based::DDSConfigParam)},
-        {210, 220, -1, sizeof(::silicon_based::DDSParamSetRequest)},
-        {222, -1, -1, sizeof(::silicon_based::DDSParamGetRequest)},
-        {232, 241, -1, sizeof(::silicon_based::DDSParamGetResponse)},
-        {242, -1, -1, sizeof(::silicon_based::ChirpOutParam)},
-        {257, 267, -1, sizeof(::silicon_based::ChirpOutParamSetRequest)},
-        {269, -1, -1, sizeof(::silicon_based::ChirpOutParamGetRequest)},
-        {279, 288, -1, sizeof(::silicon_based::ChirpOutParamGetResponse)},
-        {289, -1, -1, sizeof(::silicon_based::DDSEnableSetRequest)},
-        {299, -1, -1, sizeof(::silicon_based::DDSEnableGetRequest)},
-        {308, -1, -1, sizeof(::silicon_based::DDSEnableGetResponse)},
-        {317, -1, -1, sizeof(::silicon_based::FeadbackEnableSetRequest)},
-        {327, -1, -1, sizeof(::silicon_based::FeadbackEnableGetRequest)},
-        {336, -1, -1, sizeof(::silicon_based::FeadbackEnableGetRespone)},
+        {0, -1, -1, sizeof(::silicon_based::SetEmptyRequest)},
+        {8, -1, -1, sizeof(::silicon_based::ModeSetRequest)},
+        {18, -1, -1, sizeof(::silicon_based::ModeGetRequest)},
+        {27, -1, -1, sizeof(::silicon_based::ModeGetResponse)},
+        {36, -1, -1, sizeof(::silicon_based::RunSetRequest)},
+        {46, -1, -1, sizeof(::silicon_based::RunGetRequest)},
+        {55, -1, -1, sizeof(::silicon_based::RunGetResponse)},
+        {64, -1, -1, sizeof(::silicon_based::ExtSourceSetRequest)},
+        {74, -1, -1, sizeof(::silicon_based::ExtSourceGetRequest)},
+        {83, -1, -1, sizeof(::silicon_based::ExtSourceGetResponse)},
+        {92, -1, -1, sizeof(::silicon_based::RangeSetRequest)},
+        {102, -1, -1, sizeof(::silicon_based::RangeGetRequest)},
+        {111, -1, -1, sizeof(::silicon_based::RangeGetResponse)},
+        {120, -1, -1, sizeof(::silicon_based::OffsetSetRequest)},
+        {130, -1, -1, sizeof(::silicon_based::OffsetGetRequest)},
+        {139, -1, -1, sizeof(::silicon_based::OffsetGetResponse)},
+        {148, -1, -1, sizeof(::silicon_based::StepBlockParamSetRequest)},
+        {161, -1, -1, sizeof(::silicon_based::StepBlockParamGetResponse)},
+        {173, -1, -1, sizeof(::silicon_based::SegmentCountSetRequest)},
+        {183, -1, -1, sizeof(::silicon_based::SegmentCountGetRequest)},
+        {192, -1, -1, sizeof(::silicon_based::SegmentCountGetResponse)},
+        {201, -1, -1, sizeof(::silicon_based::LoopCountSetRequest)},
+        {211, -1, -1, sizeof(::silicon_based::LoopCountGetRequest)},
+        {220, -1, -1, sizeof(::silicon_based::LoopCountGetResponse)},
+        {229, -1, -1, sizeof(::silicon_based::DDSConfigParam)},
+        {243, 253, -1, sizeof(::silicon_based::DDSParamSetRequest)},
+        {255, -1, -1, sizeof(::silicon_based::DDSParamGetRequest)},
+        {265, 274, -1, sizeof(::silicon_based::DDSParamGetResponse)},
+        {275, -1, -1, sizeof(::silicon_based::ChirpOutParam)},
+        {290, 300, -1, sizeof(::silicon_based::ChirpOutParamSetRequest)},
+        {302, -1, -1, sizeof(::silicon_based::ChirpOutParamGetRequest)},
+        {312, 321, -1, sizeof(::silicon_based::ChirpOutParamGetResponse)},
+        {322, -1, -1, sizeof(::silicon_based::DDSEnableSetRequest)},
+        {332, -1, -1, sizeof(::silicon_based::DDSEnableGetRequest)},
+        {341, -1, -1, sizeof(::silicon_based::DDSEnableGetResponse)},
+        {350, -1, -1, sizeof(::silicon_based::FeadbackEnableSetRequest)},
+        {360, -1, -1, sizeof(::silicon_based::FeadbackEnableGetRequest)},
+        {369, -1, -1, sizeof(::silicon_based::FeadbackEnableGetRespone)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
+    &::silicon_based::_SetEmptyRequest_default_instance_._instance,
     &::silicon_based::_ModeSetRequest_default_instance_._instance,
     &::silicon_based::_ModeGetRequest_default_instance_._instance,
     &::silicon_based::_ModeGetResponse_default_instance_._instance,
@@ -1333,6 +1445,8 @@ static const ::_pb::Message* const file_default_instances[] = {
     &::silicon_based::_OffsetSetRequest_default_instance_._instance,
     &::silicon_based::_OffsetGetRequest_default_instance_._instance,
     &::silicon_based::_OffsetGetResponse_default_instance_._instance,
+    &::silicon_based::_StepBlockParamSetRequest_default_instance_._instance,
+    &::silicon_based::_StepBlockParamGetResponse_default_instance_._instance,
     &::silicon_based::_SegmentCountSetRequest_default_instance_._instance,
     &::silicon_based::_SegmentCountGetRequest_default_instance_._instance,
     &::silicon_based::_SegmentCountGetResponse_default_instance_._instance,
@@ -1357,106 +1471,117 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_lnawg_5fcmd_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\017lnawg_cmd.proto\022\rsilicon_based\032\020common"
-    "_cmd.proto\"2\n\016ModeSetRequest\022\022\n\nlogical_"
-    "ch\030\001 \001(\r\022\014\n\004mode\030\002 \001(\004\"$\n\016ModeGetRequest"
-    "\022\022\n\nlogical_ch\030\001 \001(\r\"\037\n\017ModeGetResponse\022"
-    "\014\n\004mode\030\001 \001(\004\"2\n\rRunSetRequest\022\022\n\nlogica"
-    "l_ch\030\001 \001(\r\022\r\n\005state\030\002 \001(\r\"#\n\rRunGetReque"
-    "st\022\022\n\nlogical_ch\030\001 \001(\r\"\037\n\016RunGetResponse"
-    "\022\r\n\005state\030\001 \001(\r\"9\n\023ExtSourceSetRequest\022\022"
-    "\n\nlogical_ch\030\001 \001(\r\022\016\n\006source\030\002 \001(\r\")\n\023Ex"
-    "tSourceGetRequest\022\022\n\nlogical_ch\030\001 \001(\r\"&\n"
-    "\024ExtSourceGetResponse\022\016\n\006source\030\001 \001(\r\"4\n"
-    "\017RangeSetRequest\022\022\n\nlogical_ch\030\001 \001(\r\022\r\n\005"
-    "range\030\002 \001(\r\"%\n\017RangeGetRequest\022\022\n\nlogica"
-    "l_ch\030\001 \001(\r\"!\n\020RangeGetResponse\022\r\n\005range\030"
-    "\001 \001(\r\"6\n\020OffsetSetRequest\022\022\n\nlogical_ch\030"
-    "\001 \001(\r\022\016\n\006offset\030\002 \001(\001\"&\n\020OffsetGetReques"
-    "t\022\022\n\nlogical_ch\030\001 \001(\r\"#\n\021OffsetGetRespon"
-    "se\022\016\n\006offset\030\001 \001(\001\"C\n\026SegmentCountSetReq"
-    "uest\022\022\n\nlogical_ch\030\001 \001(\r\022\025\n\rsegment_coun"
-    "t\030\002 \001(\r\",\n\026SegmentCountGetRequest\022\022\n\nlog"
-    "ical_ch\030\001 \001(\r\"0\n\027SegmentCountGetResponse"
-    "\022\025\n\rsegment_count\030\001 \001(\r\"=\n\023LoopCountSetR"
-    "equest\022\022\n\nlogical_ch\030\001 \001(\005\022\022\n\nloop_count"
-    "\030\002 \001(\005\")\n\023LoopCountGetRequest\022\022\n\nlogical"
-    "_ch\030\001 \001(\005\"*\n\024LoopCountGetResponse\022\022\n\nloo"
-    "p_count\030\001 \001(\r\"j\n\016DDSConfigParam\022\r\n\005index"
-    "\030\001 \001(\r\022\013\n\003len\030\002 \001(\r\022\022\n\ntrig_delay\030\003 \001(\r\022"
-    "\014\n\004freq\030\004 \001(\001\022\r\n\005phase\030\005 \001(\001\022\013\n\003amp\030\006 \001("
-    "\001\"W\n\022DDSParamSetRequest\022\022\n\nlogical_ch\030\001 "
-    "\001(\r\022-\n\006config\030\002 \001(\0132\035.silicon_based.DDSC"
-    "onfigParam\"7\n\022DDSParamGetRequest\022\022\n\nlogi"
-    "cal_ch\030\001 \001(\r\022\r\n\005index\030\002 \001(\r\"D\n\023DDSParamG"
-    "etResponse\022-\n\006config\030\001 \001(\0132\035.silicon_bas"
-    "ed.DDSConfigParam\"\201\001\n\rChirpOutParam\022\r\n\005i"
-    "ndex\030\001 \001(\r\022\013\n\003len\030\002 \001(\r\022\022\n\ntrig_delay\030\003 "
-    "\001(\r\022\022\n\nfreq_start\030\004 \001(\001\022\020\n\010freq_end\030\005 \001("
-    "\001\022\r\n\005phase\030\006 \001(\001\022\013\n\003amp\030\007 \001(\001\"[\n\027ChirpOu"
-    "tParamSetRequest\022\022\n\nlogical_ch\030\001 \001(\r\022,\n\006"
-    "config\030\002 \001(\0132\034.silicon_based.ChirpOutPar"
-    "am\"<\n\027ChirpOutParamGetRequest\022\022\n\nlogical"
-    "_ch\030\001 \001(\r\022\r\n\005index\030\002 \001(\r\"H\n\030ChirpOutPara"
-    "mGetResponse\022,\n\006config\030\001 \001(\0132\034.silicon_b"
-    "ased.ChirpOutParam\"9\n\023DDSEnableSetReques"
-    "t\022\022\n\nlogical_ch\030\001 \001(\r\022\016\n\006enable\030\002 \001(\r\")\n"
-    "\023DDSEnableGetRequest\022\022\n\nlogical_ch\030\001 \001(\r"
-    "\"&\n\024DDSEnableGetResponse\022\016\n\006enable\030\001 \001(\r"
-    "\">\n\030FeadbackEnableSetRequest\022\022\n\nlogical_"
-    "ch\030\001 \001(\r\022\016\n\006enable\030\002 \001(\r\".\n\030FeadbackEnab"
-    "leGetRequest\022\022\n\nlogical_ch\030\001 \001(\r\"*\n\030Fead"
-    "backEnableGetRespone\022\016\n\006enable\030\001 \001(\r2\343\017\n"
-    "\017LNAWGCMDService\022F\n\007SetMode\022\035.silicon_ba"
-    "sed.ModeSetRequest\032\034.silicon_based.Param"
-    "Response\022H\n\007GetMode\022\035.silicon_based.Mode"
-    "GetRequest\032\036.silicon_based.ModeGetRespon"
-    "se\022D\n\006SetRun\022\034.silicon_based.RunSetReque"
-    "st\032\034.silicon_based.ParamResponse\022E\n\006GetR"
-    "un\022\034.silicon_based.RunGetRequest\032\035.silic"
-    "on_based.RunGetResponse\022P\n\014SetExtSource\022"
-    "\".silicon_based.ExtSourceSetRequest\032\034.si"
-    "licon_based.ParamResponse\022W\n\014GetExtSourc"
-    "e\022\".silicon_based.ExtSourceGetRequest\032#."
-    "silicon_based.ExtSourceGetResponse\022K\n\013Se"
-    "tOutRange\022\036.silicon_based.RangeSetReques"
-    "t\032\034.silicon_based.ParamResponse\022N\n\013GetOu"
-    "tRange\022\036.silicon_based.RangeGetRequest\032\037"
-    ".silicon_based.RangeGetResponse\022H\n\010SetRa"
-    "nge\022\036.silicon_based.RangeSetRequest\032\034.si"
-    "licon_based.ParamResponse\022K\n\010GetRange\022\036."
-    "silicon_based.RangeGetRequest\032\037.silicon_"
-    "based.RangeGetResponse\022J\n\tSetOffset\022\037.si"
-    "licon_based.OffsetSetRequest\032\034.silicon_b"
-    "ased.ParamResponse\022N\n\tGetOffset\022\037.silico"
-    "n_based.OffsetGetRequest\032 .silicon_based"
-    ".OffsetGetResponse\022V\n\017SetSegmentCount\022%."
-    "silicon_based.SegmentCountSetRequest\032\034.s"
-    "ilicon_based.ParamResponse\022`\n\017GetSegment"
-    "Count\022%.silicon_based.SegmentCountGetReq"
-    "uest\032&.silicon_based.SegmentCountGetResp"
-    "onse\022P\n\014SetLoopCount\022\".silicon_based.Loo"
-    "pCountSetRequest\032\034.silicon_based.ParamRe"
-    "sponse\022W\n\014GetLoopCount\022\".silicon_based.L"
-    "oopCountGetRequest\032#.silicon_based.LoopC"
-    "ountGetResponse\022N\n\013SetDDSParam\022!.silicon"
-    "_based.DDSParamSetRequest\032\034.silicon_base"
-    "d.ParamResponse\022T\n\013GetDDSParam\022!.silicon"
-    "_based.DDSParamGetRequest\032\".silicon_base"
-    "d.DDSParamGetResponse\022X\n\020SetChirpOutPara"
-    "m\022&.silicon_based.ChirpOutParamSetReques"
-    "t\032\034.silicon_based.ParamResponse\022c\n\020GetCh"
-    "irpOutParam\022&.silicon_based.ChirpOutPara"
-    "mGetRequest\032\'.silicon_based.ChirpOutPara"
-    "mGetResponse\022P\n\014SetDDSEnable\022\".silicon_b"
-    "ased.DDSEnableSetRequest\032\034.silicon_based"
-    ".ParamResponse\022W\n\014GetDDSEnable\022\".silicon"
-    "_based.DDSEnableGetRequest\032#.silicon_bas"
-    "ed.DDSEnableGetResponse\022Z\n\021SetFeadbackEn"
-    "able\022\'.silicon_based.FeadbackEnableSetRe"
-    "quest\032\034.silicon_based.ParamResponse\022e\n\021G"
-    "etFeadbackEnable\022\'.silicon_based.Feadbac"
-    "kEnableGetRequest\032\'.silicon_based.Feadba"
-    "ckEnableGetResponeb\006proto3"
+    "_cmd.proto\"\021\n\017SetEmptyRequest\"2\n\016ModeSet"
+    "Request\022\022\n\nlogical_ch\030\001 \001(\r\022\014\n\004mode\030\002 \001("
+    "\004\"$\n\016ModeGetRequest\022\022\n\nlogical_ch\030\001 \001(\r\""
+    "\037\n\017ModeGetResponse\022\014\n\004mode\030\001 \001(\004\"2\n\rRunS"
+    "etRequest\022\022\n\nlogical_ch\030\001 \001(\r\022\r\n\005state\030\002"
+    " \001(\r\"#\n\rRunGetRequest\022\022\n\nlogical_ch\030\001 \001("
+    "\r\"\037\n\016RunGetResponse\022\r\n\005state\030\001 \001(\r\"9\n\023Ex"
+    "tSourceSetRequest\022\022\n\nlogical_ch\030\001 \001(\r\022\016\n"
+    "\006source\030\002 \001(\r\")\n\023ExtSourceGetRequest\022\022\n\n"
+    "logical_ch\030\001 \001(\r\"&\n\024ExtSourceGetResponse"
+    "\022\016\n\006source\030\001 \001(\r\"4\n\017RangeSetRequest\022\022\n\nl"
+    "ogical_ch\030\001 \001(\r\022\r\n\005range\030\002 \001(\r\"%\n\017RangeG"
+    "etRequest\022\022\n\nlogical_ch\030\001 \001(\r\"!\n\020RangeGe"
+    "tResponse\022\r\n\005range\030\001 \001(\r\"6\n\020OffsetSetReq"
+    "uest\022\022\n\nlogical_ch\030\001 \001(\r\022\016\n\006offset\030\002 \001(\001"
+    "\"&\n\020OffsetGetRequest\022\022\n\nlogical_ch\030\001 \001(\r"
+    "\"#\n\021OffsetGetResponse\022\016\n\006offset\030\001 \001(\001\"~\n"
+    "\030StepBlockParamSetRequest\022\022\n\nlogical_ch\030"
+    "\001 \001(\r\022\021\n\tstart_val\030\002 \001(\001\022\022\n\nstep_delta\030\003"
+    " \001(\001\022\023\n\013step_length\030\004 \001(\001\022\022\n\nsetp_count\030"
+    "\005 \001(\r\"k\n\031StepBlockParamGetResponse\022\021\n\tst"
+    "art_val\030\001 \001(\001\022\022\n\nstep_delta\030\002 \001(\001\022\023\n\013ste"
+    "p_length\030\003 \001(\001\022\022\n\nsetp_count\030\004 \001(\r\"C\n\026Se"
+    "gmentCountSetRequest\022\022\n\nlogical_ch\030\001 \001(\r"
+    "\022\025\n\rsegment_count\030\002 \001(\r\",\n\026SegmentCountG"
+    "etRequest\022\022\n\nlogical_ch\030\001 \001(\r\"0\n\027Segment"
+    "CountGetResponse\022\025\n\rsegment_count\030\001 \001(\r\""
+    "=\n\023LoopCountSetRequest\022\022\n\nlogical_ch\030\001 \001"
+    "(\005\022\022\n\nloop_count\030\002 \001(\005\")\n\023LoopCountGetRe"
+    "quest\022\022\n\nlogical_ch\030\001 \001(\005\"*\n\024LoopCountGe"
+    "tResponse\022\022\n\nloop_count\030\001 \001(\r\"j\n\016DDSConf"
+    "igParam\022\r\n\005index\030\001 \001(\r\022\013\n\003len\030\002 \001(\r\022\022\n\nt"
+    "rig_delay\030\003 \001(\r\022\014\n\004freq\030\004 \001(\001\022\r\n\005phase\030\005"
+    " \001(\001\022\013\n\003amp\030\006 \001(\001\"W\n\022DDSParamSetRequest\022"
+    "\022\n\nlogical_ch\030\001 \001(\r\022-\n\006config\030\002 \001(\0132\035.si"
+    "licon_based.DDSConfigParam\"7\n\022DDSParamGe"
+    "tRequest\022\022\n\nlogical_ch\030\001 \001(\r\022\r\n\005index\030\002 "
+    "\001(\r\"D\n\023DDSParamGetResponse\022-\n\006config\030\001 \001"
+    "(\0132\035.silicon_based.DDSConfigParam\"\201\001\n\rCh"
+    "irpOutParam\022\r\n\005index\030\001 \001(\r\022\013\n\003len\030\002 \001(\r\022"
+    "\022\n\ntrig_delay\030\003 \001(\r\022\022\n\nfreq_start\030\004 \001(\001\022"
+    "\020\n\010freq_end\030\005 \001(\001\022\r\n\005phase\030\006 \001(\001\022\013\n\003amp\030"
+    "\007 \001(\001\"[\n\027ChirpOutParamSetRequest\022\022\n\nlogi"
+    "cal_ch\030\001 \001(\r\022,\n\006config\030\002 \001(\0132\034.silicon_b"
+    "ased.ChirpOutParam\"<\n\027ChirpOutParamGetRe"
+    "quest\022\022\n\nlogical_ch\030\001 \001(\r\022\r\n\005index\030\002 \001(\r"
+    "\"H\n\030ChirpOutParamGetResponse\022,\n\006config\030\001"
+    " \001(\0132\034.silicon_based.ChirpOutParam\"9\n\023DD"
+    "SEnableSetRequest\022\022\n\nlogical_ch\030\001 \001(\r\022\016\n"
+    "\006enable\030\002 \001(\r\")\n\023DDSEnableGetRequest\022\022\n\n"
+    "logical_ch\030\001 \001(\r\"&\n\024DDSEnableGetResponse"
+    "\022\016\n\006enable\030\001 \001(\r\">\n\030FeadbackEnableSetReq"
+    "uest\022\022\n\nlogical_ch\030\001 \001(\r\022\016\n\006enable\030\002 \001(\r"
+    "\".\n\030FeadbackEnableGetRequest\022\022\n\nlogical_"
+    "ch\030\001 \001(\r\"*\n\030FeadbackEnableGetRespone\022\016\n\006"
+    "enable\030\001 \001(\r2\236\021\n\017LNAWGCMDService\022F\n\007SetM"
+    "ode\022\035.silicon_based.ModeSetRequest\032\034.sil"
+    "icon_based.ParamResponse\022H\n\007GetMode\022\035.si"
+    "licon_based.ModeGetRequest\032\036.silicon_bas"
+    "ed.ModeGetResponse\022D\n\006SetRun\022\034.silicon_b"
+    "ased.RunSetRequest\032\034.silicon_based.Param"
+    "Response\022E\n\006GetRun\022\034.silicon_based.RunGe"
+    "tRequest\032\035.silicon_based.RunGetResponse\022"
+    "P\n\014SetExtSource\022\".silicon_based.ExtSourc"
+    "eSetRequest\032\034.silicon_based.ParamRespons"
+    "e\022W\n\014GetExtSource\022\".silicon_based.ExtSou"
+    "rceGetRequest\032#.silicon_based.ExtSourceG"
+    "etResponse\022K\n\013SetOutRange\022\036.silicon_base"
+    "d.RangeSetRequest\032\034.silicon_based.ParamR"
+    "esponse\022N\n\013GetOutRange\022\036.silicon_based.R"
+    "angeGetRequest\032\037.silicon_based.RangeGetR"
+    "esponse\022H\n\010SetRange\022\036.silicon_based.Rang"
+    "eSetRequest\032\034.silicon_based.ParamRespons"
+    "e\022K\n\010GetRange\022\036.silicon_based.RangeGetRe"
+    "quest\032\037.silicon_based.RangeGetResponse\022J"
+    "\n\tSetOffset\022\037.silicon_based.OffsetSetReq"
+    "uest\032\034.silicon_based.ParamResponse\022N\n\tGe"
+    "tOffset\022\037.silicon_based.OffsetGetRequest"
+    "\032 .silicon_based.OffsetGetResponse\022Z\n\021Se"
+    "tStepBlockParam\022\'.silicon_based.StepBloc"
+    "kParamSetRequest\032\034.silicon_based.ParamRe"
+    "sponse\022]\n\021GetStepBlockParam\022\036.silicon_ba"
+    "sed.SetEmptyRequest\032(.silicon_based.Step"
+    "BlockParamGetResponse\022V\n\017SetSegmentCount"
+    "\022%.silicon_based.SegmentCountSetRequest\032"
+    "\034.silicon_based.ParamResponse\022`\n\017GetSegm"
+    "entCount\022%.silicon_based.SegmentCountGet"
+    "Request\032&.silicon_based.SegmentCountGetR"
+    "esponse\022P\n\014SetLoopCount\022\".silicon_based."
+    "LoopCountSetRequest\032\034.silicon_based.Para"
+    "mResponse\022W\n\014GetLoopCount\022\".silicon_base"
+    "d.LoopCountGetRequest\032#.silicon_based.Lo"
+    "opCountGetResponse\022N\n\013SetDDSParam\022!.sili"
+    "con_based.DDSParamSetRequest\032\034.silicon_b"
+    "ased.ParamResponse\022T\n\013GetDDSParam\022!.sili"
+    "con_based.DDSParamGetRequest\032\".silicon_b"
+    "ased.DDSParamGetResponse\022X\n\020SetChirpOutP"
+    "aram\022&.silicon_based.ChirpOutParamSetReq"
+    "uest\032\034.silicon_based.ParamResponse\022c\n\020Ge"
+    "tChirpOutParam\022&.silicon_based.ChirpOutP"
+    "aramGetRequest\032\'.silicon_based.ChirpOutP"
+    "aramGetResponse\022P\n\014SetDDSEnable\022\".silico"
+    "n_based.DDSEnableSetRequest\032\034.silicon_ba"
+    "sed.ParamResponse\022W\n\014GetDDSEnable\022\".sili"
+    "con_based.DDSEnableGetRequest\032#.silicon_"
+    "based.DDSEnableGetResponse\022Z\n\021SetFeadbac"
+    "kEnable\022\'.silicon_based.FeadbackEnableSe"
+    "tRequest\032\034.silicon_based.ParamResponse\022e"
+    "\n\021GetFeadbackEnable\022\'.silicon_based.Fead"
+    "backEnableGetRequest\032\'.silicon_based.Fea"
+    "dbackEnableGetResponeb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_lnawg_5fcmd_2eproto_deps[1] =
     {
@@ -1466,13 +1591,13 @@ static ::absl::once_flag descriptor_table_lnawg_5fcmd_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_lnawg_5fcmd_2eproto = {
     false,
     false,
-    4026,
+    4469,
     descriptor_table_protodef_lnawg_5fcmd_2eproto,
     "lnawg_cmd.proto",
     &descriptor_table_lnawg_5fcmd_2eproto_once,
     descriptor_table_lnawg_5fcmd_2eproto_deps,
     1,
-    35,
+    38,
     schemas,
     file_default_instances,
     TableStruct_lnawg_5fcmd_2eproto::offsets,
@@ -1480,6 +1605,109 @@ PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_lnawg_5fcmd_2e
     file_level_service_descriptors_lnawg_5fcmd_2eproto,
 };
 namespace silicon_based {
+// ===================================================================
+
+class SetEmptyRequest::_Internal {
+ public:
+};
+
+SetEmptyRequest::SetEmptyRequest(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::internal::ZeroFieldsBase(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::internal::ZeroFieldsBase(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(arena_constructor:silicon_based.SetEmptyRequest)
+}
+SetEmptyRequest::SetEmptyRequest(
+    ::google::protobuf::Arena* arena,
+    const SetEmptyRequest& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::internal::ZeroFieldsBase(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::internal::ZeroFieldsBase(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SetEmptyRequest* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+
+  // @@protoc_insertion_point(copy_constructor:silicon_based.SetEmptyRequest)
+}
+
+inline void* SetEmptyRequest::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) SetEmptyRequest(arena);
+}
+constexpr auto SetEmptyRequest::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(SetEmptyRequest),
+                                            alignof(SetEmptyRequest));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull SetEmptyRequest::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_SetEmptyRequest_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &SetEmptyRequest::MergeImpl,
+        ::google::protobuf::internal::ZeroFieldsBase::GetNewImpl<SetEmptyRequest>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &SetEmptyRequest::SharedDtor,
+        ::google::protobuf::internal::ZeroFieldsBase::GetClearImpl<SetEmptyRequest>(), &SetEmptyRequest::ByteSizeLong,
+            &SetEmptyRequest::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(SetEmptyRequest, _impl_._cached_size_),
+        false,
+    },
+    &SetEmptyRequest::kDescriptorMethods,
+    &descriptor_table_lnawg_5fcmd_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* SetEmptyRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 0, 0, 0, 2> SetEmptyRequest::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    0, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967295,  // skipmap
+    offsetof(decltype(_table_), field_names),  // no field_entries
+    0,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::silicon_based::SetEmptyRequest>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }},
+  // no field_entries, or aux_entries
+  {{
+  }},
+};
+
+
+
+
+
+
+
+
+::google::protobuf::Metadata SetEmptyRequest::GetMetadata() const {
+  return ::google::protobuf::internal::ZeroFieldsBase::GetMetadataImpl(GetClassData()->full());
+}
 // ===================================================================
 
 class ModeSetRequest::_Internal {
@@ -4751,6 +4979,590 @@ void OffsetGetResponse::InternalSwap(OffsetGetResponse* PROTOBUF_RESTRICT other)
 }
 
 ::google::protobuf::Metadata OffsetGetResponse::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class StepBlockParamSetRequest::_Internal {
+ public:
+};
+
+StepBlockParamSetRequest::StepBlockParamSetRequest(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:silicon_based.StepBlockParamSetRequest)
+}
+StepBlockParamSetRequest::StepBlockParamSetRequest(
+    ::google::protobuf::Arena* arena, const StepBlockParamSetRequest& from)
+    : StepBlockParamSetRequest(arena) {
+  MergeFrom(from);
+}
+inline PROTOBUF_NDEBUG_INLINE StepBlockParamSetRequest::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : _cached_size_{0} {}
+
+inline void StepBlockParamSetRequest::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char *>(&_impl_) +
+               offsetof(Impl_, start_val_),
+           0,
+           offsetof(Impl_, step_length_) -
+               offsetof(Impl_, start_val_) +
+               sizeof(Impl_::step_length_));
+}
+StepBlockParamSetRequest::~StepBlockParamSetRequest() {
+  // @@protoc_insertion_point(destructor:silicon_based.StepBlockParamSetRequest)
+  SharedDtor(*this);
+}
+inline void StepBlockParamSetRequest::SharedDtor(MessageLite& self) {
+  StepBlockParamSetRequest& this_ = static_cast<StepBlockParamSetRequest&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* StepBlockParamSetRequest::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) StepBlockParamSetRequest(arena);
+}
+constexpr auto StepBlockParamSetRequest::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(StepBlockParamSetRequest),
+                                            alignof(StepBlockParamSetRequest));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull StepBlockParamSetRequest::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_StepBlockParamSetRequest_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &StepBlockParamSetRequest::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<StepBlockParamSetRequest>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &StepBlockParamSetRequest::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<StepBlockParamSetRequest>(), &StepBlockParamSetRequest::ByteSizeLong,
+            &StepBlockParamSetRequest::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_._cached_size_),
+        false,
+    },
+    &StepBlockParamSetRequest::kDescriptorMethods,
+    &descriptor_table_lnawg_5fcmd_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* StepBlockParamSetRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 5, 0, 0, 2> StepBlockParamSetRequest::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    5, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967264,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    5,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::silicon_based::StepBlockParamSetRequest>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // uint32 logical_ch = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(StepBlockParamSetRequest, _impl_.logical_ch_), 63>(),
+     {8, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.logical_ch_)}},
+    // double start_val = 2;
+    {::_pbi::TcParser::FastF64S1,
+     {17, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.start_val_)}},
+    // double step_delta = 3;
+    {::_pbi::TcParser::FastF64S1,
+     {25, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.step_delta_)}},
+    // double step_length = 4;
+    {::_pbi::TcParser::FastF64S1,
+     {33, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.step_length_)}},
+    // uint32 setp_count = 5;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(StepBlockParamSetRequest, _impl_.setp_count_), 63>(),
+     {40, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.setp_count_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // uint32 logical_ch = 1;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.logical_ch_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUInt32)},
+    // double start_val = 2;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.start_val_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kDouble)},
+    // double step_delta = 3;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.step_delta_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kDouble)},
+    // double step_length = 4;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.step_length_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kDouble)},
+    // uint32 setp_count = 5;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.setp_count_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUInt32)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+
+PROTOBUF_NOINLINE void StepBlockParamSetRequest::Clear() {
+// @@protoc_insertion_point(message_clear_start:silicon_based.StepBlockParamSetRequest)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.start_val_, 0, static_cast<::size_t>(
+      reinterpret_cast<char*>(&_impl_.step_length_) -
+      reinterpret_cast<char*>(&_impl_.start_val_)) + sizeof(_impl_.step_length_));
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* StepBlockParamSetRequest::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const StepBlockParamSetRequest& this_ = static_cast<const StepBlockParamSetRequest&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* StepBlockParamSetRequest::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const StepBlockParamSetRequest& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:silicon_based.StepBlockParamSetRequest)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // uint32 logical_ch = 1;
+          if (this_._internal_logical_ch() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+                1, this_._internal_logical_ch(), target);
+          }
+
+          // double start_val = 2;
+          if (::absl::bit_cast<::uint64_t>(this_._internal_start_val()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+                2, this_._internal_start_val(), target);
+          }
+
+          // double step_delta = 3;
+          if (::absl::bit_cast<::uint64_t>(this_._internal_step_delta()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+                3, this_._internal_step_delta(), target);
+          }
+
+          // double step_length = 4;
+          if (::absl::bit_cast<::uint64_t>(this_._internal_step_length()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+                4, this_._internal_step_length(), target);
+          }
+
+          // uint32 setp_count = 5;
+          if (this_._internal_setp_count() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+                5, this_._internal_setp_count(), target);
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:silicon_based.StepBlockParamSetRequest)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t StepBlockParamSetRequest::ByteSizeLong(const MessageLite& base) {
+          const StepBlockParamSetRequest& this_ = static_cast<const StepBlockParamSetRequest&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t StepBlockParamSetRequest::ByteSizeLong() const {
+          const StepBlockParamSetRequest& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:silicon_based.StepBlockParamSetRequest)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // double start_val = 2;
+            if (::absl::bit_cast<::uint64_t>(this_._internal_start_val()) != 0) {
+              total_size += 9;
+            }
+            // double step_delta = 3;
+            if (::absl::bit_cast<::uint64_t>(this_._internal_step_delta()) != 0) {
+              total_size += 9;
+            }
+            // uint32 logical_ch = 1;
+            if (this_._internal_logical_ch() != 0) {
+              total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+                  this_._internal_logical_ch());
+            }
+            // uint32 setp_count = 5;
+            if (this_._internal_setp_count() != 0) {
+              total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+                  this_._internal_setp_count());
+            }
+            // double step_length = 4;
+            if (::absl::bit_cast<::uint64_t>(this_._internal_step_length()) != 0) {
+              total_size += 9;
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void StepBlockParamSetRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<StepBlockParamSetRequest*>(&to_msg);
+  auto& from = static_cast<const StepBlockParamSetRequest&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:silicon_based.StepBlockParamSetRequest)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (::absl::bit_cast<::uint64_t>(from._internal_start_val()) != 0) {
+    _this->_impl_.start_val_ = from._impl_.start_val_;
+  }
+  if (::absl::bit_cast<::uint64_t>(from._internal_step_delta()) != 0) {
+    _this->_impl_.step_delta_ = from._impl_.step_delta_;
+  }
+  if (from._internal_logical_ch() != 0) {
+    _this->_impl_.logical_ch_ = from._impl_.logical_ch_;
+  }
+  if (from._internal_setp_count() != 0) {
+    _this->_impl_.setp_count_ = from._impl_.setp_count_;
+  }
+  if (::absl::bit_cast<::uint64_t>(from._internal_step_length()) != 0) {
+    _this->_impl_.step_length_ = from._impl_.step_length_;
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void StepBlockParamSetRequest::CopyFrom(const StepBlockParamSetRequest& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:silicon_based.StepBlockParamSetRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void StepBlockParamSetRequest::InternalSwap(StepBlockParamSetRequest* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.step_length_)
+      + sizeof(StepBlockParamSetRequest::_impl_.step_length_)
+      - PROTOBUF_FIELD_OFFSET(StepBlockParamSetRequest, _impl_.start_val_)>(
+          reinterpret_cast<char*>(&_impl_.start_val_),
+          reinterpret_cast<char*>(&other->_impl_.start_val_));
+}
+
+::google::protobuf::Metadata StepBlockParamSetRequest::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class StepBlockParamGetResponse::_Internal {
+ public:
+};
+
+StepBlockParamGetResponse::StepBlockParamGetResponse(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:silicon_based.StepBlockParamGetResponse)
+}
+StepBlockParamGetResponse::StepBlockParamGetResponse(
+    ::google::protobuf::Arena* arena, const StepBlockParamGetResponse& from)
+    : StepBlockParamGetResponse(arena) {
+  MergeFrom(from);
+}
+inline PROTOBUF_NDEBUG_INLINE StepBlockParamGetResponse::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : _cached_size_{0} {}
+
+inline void StepBlockParamGetResponse::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char *>(&_impl_) +
+               offsetof(Impl_, start_val_),
+           0,
+           offsetof(Impl_, setp_count_) -
+               offsetof(Impl_, start_val_) +
+               sizeof(Impl_::setp_count_));
+}
+StepBlockParamGetResponse::~StepBlockParamGetResponse() {
+  // @@protoc_insertion_point(destructor:silicon_based.StepBlockParamGetResponse)
+  SharedDtor(*this);
+}
+inline void StepBlockParamGetResponse::SharedDtor(MessageLite& self) {
+  StepBlockParamGetResponse& this_ = static_cast<StepBlockParamGetResponse&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* StepBlockParamGetResponse::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) StepBlockParamGetResponse(arena);
+}
+constexpr auto StepBlockParamGetResponse::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(StepBlockParamGetResponse),
+                                            alignof(StepBlockParamGetResponse));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull StepBlockParamGetResponse::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_StepBlockParamGetResponse_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &StepBlockParamGetResponse::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<StepBlockParamGetResponse>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &StepBlockParamGetResponse::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<StepBlockParamGetResponse>(), &StepBlockParamGetResponse::ByteSizeLong,
+            &StepBlockParamGetResponse::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_._cached_size_),
+        false,
+    },
+    &StepBlockParamGetResponse::kDescriptorMethods,
+    &descriptor_table_lnawg_5fcmd_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* StepBlockParamGetResponse::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 4, 0, 0, 2> StepBlockParamGetResponse::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    4, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967280,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    4,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::silicon_based::StepBlockParamGetResponse>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // uint32 setp_count = 4;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(StepBlockParamGetResponse, _impl_.setp_count_), 63>(),
+     {32, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.setp_count_)}},
+    // double start_val = 1;
+    {::_pbi::TcParser::FastF64S1,
+     {9, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.start_val_)}},
+    // double step_delta = 2;
+    {::_pbi::TcParser::FastF64S1,
+     {17, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.step_delta_)}},
+    // double step_length = 3;
+    {::_pbi::TcParser::FastF64S1,
+     {25, 63, 0, PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.step_length_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // double start_val = 1;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.start_val_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kDouble)},
+    // double step_delta = 2;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.step_delta_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kDouble)},
+    // double step_length = 3;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.step_length_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kDouble)},
+    // uint32 setp_count = 4;
+    {PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.setp_count_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUInt32)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+
+PROTOBUF_NOINLINE void StepBlockParamGetResponse::Clear() {
+// @@protoc_insertion_point(message_clear_start:silicon_based.StepBlockParamGetResponse)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.start_val_, 0, static_cast<::size_t>(
+      reinterpret_cast<char*>(&_impl_.setp_count_) -
+      reinterpret_cast<char*>(&_impl_.start_val_)) + sizeof(_impl_.setp_count_));
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* StepBlockParamGetResponse::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const StepBlockParamGetResponse& this_ = static_cast<const StepBlockParamGetResponse&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* StepBlockParamGetResponse::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const StepBlockParamGetResponse& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:silicon_based.StepBlockParamGetResponse)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // double start_val = 1;
+          if (::absl::bit_cast<::uint64_t>(this_._internal_start_val()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+                1, this_._internal_start_val(), target);
+          }
+
+          // double step_delta = 2;
+          if (::absl::bit_cast<::uint64_t>(this_._internal_step_delta()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+                2, this_._internal_step_delta(), target);
+          }
+
+          // double step_length = 3;
+          if (::absl::bit_cast<::uint64_t>(this_._internal_step_length()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+                3, this_._internal_step_length(), target);
+          }
+
+          // uint32 setp_count = 4;
+          if (this_._internal_setp_count() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+                4, this_._internal_setp_count(), target);
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:silicon_based.StepBlockParamGetResponse)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t StepBlockParamGetResponse::ByteSizeLong(const MessageLite& base) {
+          const StepBlockParamGetResponse& this_ = static_cast<const StepBlockParamGetResponse&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t StepBlockParamGetResponse::ByteSizeLong() const {
+          const StepBlockParamGetResponse& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:silicon_based.StepBlockParamGetResponse)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // double start_val = 1;
+            if (::absl::bit_cast<::uint64_t>(this_._internal_start_val()) != 0) {
+              total_size += 9;
+            }
+            // double step_delta = 2;
+            if (::absl::bit_cast<::uint64_t>(this_._internal_step_delta()) != 0) {
+              total_size += 9;
+            }
+            // double step_length = 3;
+            if (::absl::bit_cast<::uint64_t>(this_._internal_step_length()) != 0) {
+              total_size += 9;
+            }
+            // uint32 setp_count = 4;
+            if (this_._internal_setp_count() != 0) {
+              total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+                  this_._internal_setp_count());
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void StepBlockParamGetResponse::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<StepBlockParamGetResponse*>(&to_msg);
+  auto& from = static_cast<const StepBlockParamGetResponse&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:silicon_based.StepBlockParamGetResponse)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (::absl::bit_cast<::uint64_t>(from._internal_start_val()) != 0) {
+    _this->_impl_.start_val_ = from._impl_.start_val_;
+  }
+  if (::absl::bit_cast<::uint64_t>(from._internal_step_delta()) != 0) {
+    _this->_impl_.step_delta_ = from._impl_.step_delta_;
+  }
+  if (::absl::bit_cast<::uint64_t>(from._internal_step_length()) != 0) {
+    _this->_impl_.step_length_ = from._impl_.step_length_;
+  }
+  if (from._internal_setp_count() != 0) {
+    _this->_impl_.setp_count_ = from._impl_.setp_count_;
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void StepBlockParamGetResponse::CopyFrom(const StepBlockParamGetResponse& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:silicon_based.StepBlockParamGetResponse)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void StepBlockParamGetResponse::InternalSwap(StepBlockParamGetResponse* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.setp_count_)
+      + sizeof(StepBlockParamGetResponse::_impl_.setp_count_)
+      - PROTOBUF_FIELD_OFFSET(StepBlockParamGetResponse, _impl_.start_val_)>(
+          reinterpret_cast<char*>(&_impl_.start_val_),
+          reinterpret_cast<char*>(&other->_impl_.start_val_));
+}
+
+::google::protobuf::Metadata StepBlockParamGetResponse::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================

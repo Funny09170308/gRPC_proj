@@ -121,6 +121,20 @@ class LNAWGCMDService final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::OffsetGetResponse>> PrepareAsyncGetOffset(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::OffsetGetResponse>>(PrepareAsyncGetOffsetRaw(context, request, cq));
     }
+    virtual ::grpc::Status SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::silicon_based::ParamResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> AsyncSetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(AsyncSetStepBlockParamRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> PrepareAsyncSetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(PrepareAsyncSetStepBlockParamRaw(context, request, cq));
+    }
+    virtual ::grpc::Status GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::silicon_based::StepBlockParamGetResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::StepBlockParamGetResponse>> AsyncGetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::StepBlockParamGetResponse>>(AsyncGetStepBlockParamRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::StepBlockParamGetResponse>> PrepareAsyncGetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::StepBlockParamGetResponse>>(PrepareAsyncGetStepBlockParamRaw(context, request, cq));
+    }
     virtual ::grpc::Status SetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest& request, ::silicon_based::ParamResponse* response) = 0;
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> AsyncSetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(AsyncSetSegmentCountRaw(context, request, cq));
@@ -232,6 +246,10 @@ class LNAWGCMDService final {
       virtual void SetOffset(::grpc::ClientContext* context, const ::silicon_based::OffsetSetRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void GetOffset(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest* request, ::silicon_based::OffsetGetResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void GetOffset(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest* request, ::silicon_based::OffsetGetResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void SetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void SetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void GetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountGetRequest* request, ::silicon_based::SegmentCountGetResponse* response, std::function<void(::grpc::Status)>) = 0;
@@ -285,6 +303,10 @@ class LNAWGCMDService final {
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetOffsetRaw(::grpc::ClientContext* context, const ::silicon_based::OffsetSetRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::OffsetGetResponse>* AsyncGetOffsetRaw(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::OffsetGetResponse>* PrepareAsyncGetOffsetRaw(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncSetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::StepBlockParamGetResponse>* AsyncGetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::StepBlockParamGetResponse>* PrepareAsyncGetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncSetSegmentCountRaw(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetSegmentCountRaw(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::SegmentCountGetResponse>* AsyncGetSegmentCountRaw(::grpc::ClientContext* context, const ::silicon_based::SegmentCountGetRequest& request, ::grpc::CompletionQueue* cq) = 0;
@@ -397,6 +419,20 @@ class LNAWGCMDService final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::OffsetGetResponse>> PrepareAsyncGetOffset(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::OffsetGetResponse>>(PrepareAsyncGetOffsetRaw(context, request, cq));
     }
+    ::grpc::Status SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::silicon_based::ParamResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> AsyncSetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(AsyncSetStepBlockParamRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> PrepareAsyncSetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(PrepareAsyncSetStepBlockParamRaw(context, request, cq));
+    }
+    ::grpc::Status GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::silicon_based::StepBlockParamGetResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::StepBlockParamGetResponse>> AsyncGetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::StepBlockParamGetResponse>>(AsyncGetStepBlockParamRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::StepBlockParamGetResponse>> PrepareAsyncGetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::StepBlockParamGetResponse>>(PrepareAsyncGetStepBlockParamRaw(context, request, cq));
+    }
     ::grpc::Status SetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest& request, ::silicon_based::ParamResponse* response) override;
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> AsyncSetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(AsyncSetSegmentCountRaw(context, request, cq));
@@ -508,6 +544,10 @@ class LNAWGCMDService final {
       void SetOffset(::grpc::ClientContext* context, const ::silicon_based::OffsetSetRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void GetOffset(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest* request, ::silicon_based::OffsetGetResponse* response, std::function<void(::grpc::Status)>) override;
       void GetOffset(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest* request, ::silicon_based::OffsetGetResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
+      void SetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response, std::function<void(::grpc::Status)>) override;
+      void GetStepBlockParam(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void SetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
       void SetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void GetSegmentCount(::grpc::ClientContext* context, const ::silicon_based::SegmentCountGetRequest* request, ::silicon_based::SegmentCountGetResponse* response, std::function<void(::grpc::Status)>) override;
@@ -567,6 +607,10 @@ class LNAWGCMDService final {
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetOffsetRaw(::grpc::ClientContext* context, const ::silicon_based::OffsetSetRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::OffsetGetResponse>* AsyncGetOffsetRaw(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::OffsetGetResponse>* PrepareAsyncGetOffsetRaw(::grpc::ClientContext* context, const ::silicon_based::OffsetGetRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncSetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::StepBlockParamSetRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::StepBlockParamGetResponse>* AsyncGetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::StepBlockParamGetResponse>* PrepareAsyncGetStepBlockParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetEmptyRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncSetSegmentCountRaw(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetSegmentCountRaw(::grpc::ClientContext* context, const ::silicon_based::SegmentCountSetRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::SegmentCountGetResponse>* AsyncGetSegmentCountRaw(::grpc::ClientContext* context, const ::silicon_based::SegmentCountGetRequest& request, ::grpc::CompletionQueue* cq) override;
@@ -603,6 +647,8 @@ class LNAWGCMDService final {
     const ::grpc::internal::RpcMethod rpcmethod_GetRange_;
     const ::grpc::internal::RpcMethod rpcmethod_SetOffset_;
     const ::grpc::internal::RpcMethod rpcmethod_GetOffset_;
+    const ::grpc::internal::RpcMethod rpcmethod_SetStepBlockParam_;
+    const ::grpc::internal::RpcMethod rpcmethod_GetStepBlockParam_;
     const ::grpc::internal::RpcMethod rpcmethod_SetSegmentCount_;
     const ::grpc::internal::RpcMethod rpcmethod_GetSegmentCount_;
     const ::grpc::internal::RpcMethod rpcmethod_SetLoopCount_;
@@ -634,6 +680,8 @@ class LNAWGCMDService final {
     virtual ::grpc::Status GetRange(::grpc::ServerContext* context, const ::silicon_based::RangeGetRequest* request, ::silicon_based::RangeGetResponse* response);
     virtual ::grpc::Status SetOffset(::grpc::ServerContext* context, const ::silicon_based::OffsetSetRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status GetOffset(::grpc::ServerContext* context, const ::silicon_based::OffsetGetRequest* request, ::silicon_based::OffsetGetResponse* response);
+    virtual ::grpc::Status SetStepBlockParam(::grpc::ServerContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response);
+    virtual ::grpc::Status GetStepBlockParam(::grpc::ServerContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response);
     virtual ::grpc::Status SetSegmentCount(::grpc::ServerContext* context, const ::silicon_based::SegmentCountSetRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status GetSegmentCount(::grpc::ServerContext* context, const ::silicon_based::SegmentCountGetRequest* request, ::silicon_based::SegmentCountGetResponse* response);
     virtual ::grpc::Status SetLoopCount(::grpc::ServerContext* context, const ::silicon_based::LoopCountSetRequest* request, ::silicon_based::ParamResponse* response);
@@ -888,12 +936,52 @@ class LNAWGCMDService final {
     }
   };
   template <class BaseClass>
+  class WithAsyncMethod_SetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_SetStepBlockParam() {
+      ::grpc::Service::MarkMethodAsync(12);
+    }
+    ~WithAsyncMethod_SetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::StepBlockParamSetRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetStepBlockParam(::grpc::ServerContext* context, ::silicon_based::StepBlockParamSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_GetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_GetStepBlockParam() {
+      ::grpc::Service::MarkMethodAsync(13);
+    }
+    ~WithAsyncMethod_GetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetEmptyRequest* /*request*/, ::silicon_based::StepBlockParamGetResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestGetStepBlockParam(::grpc::ServerContext* context, ::silicon_based::SetEmptyRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::StepBlockParamGetResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
   class WithAsyncMethod_SetSegmentCount : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetSegmentCount() {
-      ::grpc::Service::MarkMethodAsync(12);
+      ::grpc::Service::MarkMethodAsync(14);
     }
     ~WithAsyncMethod_SetSegmentCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -904,7 +992,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetSegmentCount(::grpc::ServerContext* context, ::silicon_based::SegmentCountSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -913,7 +1001,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetSegmentCount() {
-      ::grpc::Service::MarkMethodAsync(13);
+      ::grpc::Service::MarkMethodAsync(15);
     }
     ~WithAsyncMethod_GetSegmentCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -924,7 +1012,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetSegmentCount(::grpc::ServerContext* context, ::silicon_based::SegmentCountGetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::SegmentCountGetResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -933,7 +1021,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetLoopCount() {
-      ::grpc::Service::MarkMethodAsync(14);
+      ::grpc::Service::MarkMethodAsync(16);
     }
     ~WithAsyncMethod_SetLoopCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -944,7 +1032,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetLoopCount(::grpc::ServerContext* context, ::silicon_based::LoopCountSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -953,7 +1041,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetLoopCount() {
-      ::grpc::Service::MarkMethodAsync(15);
+      ::grpc::Service::MarkMethodAsync(17);
     }
     ~WithAsyncMethod_GetLoopCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -964,7 +1052,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetLoopCount(::grpc::ServerContext* context, ::silicon_based::LoopCountGetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::LoopCountGetResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -973,7 +1061,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDDSParam() {
-      ::grpc::Service::MarkMethodAsync(16);
+      ::grpc::Service::MarkMethodAsync(18);
     }
     ~WithAsyncMethod_SetDDSParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -984,7 +1072,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDDSParam(::grpc::ServerContext* context, ::silicon_based::DDSParamSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -993,7 +1081,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDDSParam() {
-      ::grpc::Service::MarkMethodAsync(17);
+      ::grpc::Service::MarkMethodAsync(19);
     }
     ~WithAsyncMethod_GetDDSParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1004,7 +1092,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDDSParam(::grpc::ServerContext* context, ::silicon_based::DDSParamGetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::DDSParamGetResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1013,7 +1101,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetChirpOutParam() {
-      ::grpc::Service::MarkMethodAsync(18);
+      ::grpc::Service::MarkMethodAsync(20);
     }
     ~WithAsyncMethod_SetChirpOutParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1024,7 +1112,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetChirpOutParam(::grpc::ServerContext* context, ::silicon_based::ChirpOutParamSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(20, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1033,7 +1121,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetChirpOutParam() {
-      ::grpc::Service::MarkMethodAsync(19);
+      ::grpc::Service::MarkMethodAsync(21);
     }
     ~WithAsyncMethod_GetChirpOutParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1044,7 +1132,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetChirpOutParam(::grpc::ServerContext* context, ::silicon_based::ChirpOutParamGetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ChirpOutParamGetResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(21, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1053,7 +1141,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDDSEnable() {
-      ::grpc::Service::MarkMethodAsync(20);
+      ::grpc::Service::MarkMethodAsync(22);
     }
     ~WithAsyncMethod_SetDDSEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1064,7 +1152,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDDSEnable(::grpc::ServerContext* context, ::silicon_based::DDSEnableSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(20, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(22, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1073,7 +1161,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDDSEnable() {
-      ::grpc::Service::MarkMethodAsync(21);
+      ::grpc::Service::MarkMethodAsync(23);
     }
     ~WithAsyncMethod_GetDDSEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1084,7 +1172,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDDSEnable(::grpc::ServerContext* context, ::silicon_based::DDSEnableGetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::DDSEnableGetResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(21, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(23, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1093,7 +1181,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetFeadbackEnable() {
-      ::grpc::Service::MarkMethodAsync(22);
+      ::grpc::Service::MarkMethodAsync(24);
     }
     ~WithAsyncMethod_SetFeadbackEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1104,7 +1192,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetFeadbackEnable(::grpc::ServerContext* context, ::silicon_based::FeadbackEnableSetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(22, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(24, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1113,7 +1201,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetFeadbackEnable() {
-      ::grpc::Service::MarkMethodAsync(23);
+      ::grpc::Service::MarkMethodAsync(25);
     }
     ~WithAsyncMethod_GetFeadbackEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1124,10 +1212,10 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetFeadbackEnable(::grpc::ServerContext* context, ::silicon_based::FeadbackEnableGetRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::FeadbackEnableGetRespone>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(23, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(25, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
-  typedef WithAsyncMethod_SetMode<WithAsyncMethod_GetMode<WithAsyncMethod_SetRun<WithAsyncMethod_GetRun<WithAsyncMethod_SetExtSource<WithAsyncMethod_GetExtSource<WithAsyncMethod_SetOutRange<WithAsyncMethod_GetOutRange<WithAsyncMethod_SetRange<WithAsyncMethod_GetRange<WithAsyncMethod_SetOffset<WithAsyncMethod_GetOffset<WithAsyncMethod_SetSegmentCount<WithAsyncMethod_GetSegmentCount<WithAsyncMethod_SetLoopCount<WithAsyncMethod_GetLoopCount<WithAsyncMethod_SetDDSParam<WithAsyncMethod_GetDDSParam<WithAsyncMethod_SetChirpOutParam<WithAsyncMethod_GetChirpOutParam<WithAsyncMethod_SetDDSEnable<WithAsyncMethod_GetDDSEnable<WithAsyncMethod_SetFeadbackEnable<WithAsyncMethod_GetFeadbackEnable<Service > > > > > > > > > > > > > > > > > > > > > > > > AsyncService;
+  typedef WithAsyncMethod_SetMode<WithAsyncMethod_GetMode<WithAsyncMethod_SetRun<WithAsyncMethod_GetRun<WithAsyncMethod_SetExtSource<WithAsyncMethod_GetExtSource<WithAsyncMethod_SetOutRange<WithAsyncMethod_GetOutRange<WithAsyncMethod_SetRange<WithAsyncMethod_GetRange<WithAsyncMethod_SetOffset<WithAsyncMethod_GetOffset<WithAsyncMethod_SetStepBlockParam<WithAsyncMethod_GetStepBlockParam<WithAsyncMethod_SetSegmentCount<WithAsyncMethod_GetSegmentCount<WithAsyncMethod_SetLoopCount<WithAsyncMethod_GetLoopCount<WithAsyncMethod_SetDDSParam<WithAsyncMethod_GetDDSParam<WithAsyncMethod_SetChirpOutParam<WithAsyncMethod_GetChirpOutParam<WithAsyncMethod_SetDDSEnable<WithAsyncMethod_GetDDSEnable<WithAsyncMethod_SetFeadbackEnable<WithAsyncMethod_GetFeadbackEnable<Service > > > > > > > > > > > > > > > > > > > > > > > > > > AsyncService;
   template <class BaseClass>
   class WithCallbackMethod_SetMode : public BaseClass {
    private:
@@ -1453,18 +1541,72 @@ class LNAWGCMDService final {
       ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::OffsetGetRequest* /*request*/, ::silicon_based::OffsetGetResponse* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithCallbackMethod_SetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_SetStepBlockParam() {
+      ::grpc::Service::MarkMethodCallback(12,
+          new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::StepBlockParamSetRequest, ::silicon_based::ParamResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::silicon_based::StepBlockParamSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetStepBlockParam(context, request, response); }));}
+    void SetMessageAllocatorFor_SetStepBlockParam(
+        ::grpc::MessageAllocator< ::silicon_based::StepBlockParamSetRequest, ::silicon_based::ParamResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(12);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::StepBlockParamSetRequest, ::silicon_based::ParamResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_SetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::StepBlockParamSetRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetStepBlockParam(
+      ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::StepBlockParamSetRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_GetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_GetStepBlockParam() {
+      ::grpc::Service::MarkMethodCallback(13,
+          new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetEmptyRequest, ::silicon_based::StepBlockParamGetResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::silicon_based::SetEmptyRequest* request, ::silicon_based::StepBlockParamGetResponse* response) { return this->GetStepBlockParam(context, request, response); }));}
+    void SetMessageAllocatorFor_GetStepBlockParam(
+        ::grpc::MessageAllocator< ::silicon_based::SetEmptyRequest, ::silicon_based::StepBlockParamGetResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(13);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetEmptyRequest, ::silicon_based::StepBlockParamGetResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_GetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetEmptyRequest* /*request*/, ::silicon_based::StepBlockParamGetResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* GetStepBlockParam(
+      ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::SetEmptyRequest* /*request*/, ::silicon_based::StepBlockParamGetResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
   class WithCallbackMethod_SetSegmentCount : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetSegmentCount() {
-      ::grpc::Service::MarkMethodCallback(12,
+      ::grpc::Service::MarkMethodCallback(14,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SegmentCountSetRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SegmentCountSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetSegmentCount(context, request, response); }));}
     void SetMessageAllocatorFor_SetSegmentCount(
         ::grpc::MessageAllocator< ::silicon_based::SegmentCountSetRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(12);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(14);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SegmentCountSetRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1485,13 +1627,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetSegmentCount() {
-      ::grpc::Service::MarkMethodCallback(13,
+      ::grpc::Service::MarkMethodCallback(15,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SegmentCountGetRequest, ::silicon_based::SegmentCountGetResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SegmentCountGetRequest* request, ::silicon_based::SegmentCountGetResponse* response) { return this->GetSegmentCount(context, request, response); }));}
     void SetMessageAllocatorFor_GetSegmentCount(
         ::grpc::MessageAllocator< ::silicon_based::SegmentCountGetRequest, ::silicon_based::SegmentCountGetResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(13);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(15);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SegmentCountGetRequest, ::silicon_based::SegmentCountGetResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1512,13 +1654,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetLoopCount() {
-      ::grpc::Service::MarkMethodCallback(14,
+      ::grpc::Service::MarkMethodCallback(16,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::LoopCountSetRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::LoopCountSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetLoopCount(context, request, response); }));}
     void SetMessageAllocatorFor_SetLoopCount(
         ::grpc::MessageAllocator< ::silicon_based::LoopCountSetRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(14);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(16);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::LoopCountSetRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1539,13 +1681,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetLoopCount() {
-      ::grpc::Service::MarkMethodCallback(15,
+      ::grpc::Service::MarkMethodCallback(17,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::LoopCountGetRequest, ::silicon_based::LoopCountGetResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::LoopCountGetRequest* request, ::silicon_based::LoopCountGetResponse* response) { return this->GetLoopCount(context, request, response); }));}
     void SetMessageAllocatorFor_GetLoopCount(
         ::grpc::MessageAllocator< ::silicon_based::LoopCountGetRequest, ::silicon_based::LoopCountGetResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(15);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(17);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::LoopCountGetRequest, ::silicon_based::LoopCountGetResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1566,13 +1708,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDDSParam() {
-      ::grpc::Service::MarkMethodCallback(16,
+      ::grpc::Service::MarkMethodCallback(18,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::DDSParamSetRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::DDSParamSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDDSParam(context, request, response); }));}
     void SetMessageAllocatorFor_SetDDSParam(
         ::grpc::MessageAllocator< ::silicon_based::DDSParamSetRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(16);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(18);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::DDSParamSetRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1593,13 +1735,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDDSParam() {
-      ::grpc::Service::MarkMethodCallback(17,
+      ::grpc::Service::MarkMethodCallback(19,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::DDSParamGetRequest, ::silicon_based::DDSParamGetResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::DDSParamGetRequest* request, ::silicon_based::DDSParamGetResponse* response) { return this->GetDDSParam(context, request, response); }));}
     void SetMessageAllocatorFor_GetDDSParam(
         ::grpc::MessageAllocator< ::silicon_based::DDSParamGetRequest, ::silicon_based::DDSParamGetResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(17);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(19);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::DDSParamGetRequest, ::silicon_based::DDSParamGetResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1620,13 +1762,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetChirpOutParam() {
-      ::grpc::Service::MarkMethodCallback(18,
+      ::grpc::Service::MarkMethodCallback(20,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::ChirpOutParamSetRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::ChirpOutParamSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetChirpOutParam(context, request, response); }));}
     void SetMessageAllocatorFor_SetChirpOutParam(
         ::grpc::MessageAllocator< ::silicon_based::ChirpOutParamSetRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(18);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(20);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::ChirpOutParamSetRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1647,13 +1789,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetChirpOutParam() {
-      ::grpc::Service::MarkMethodCallback(19,
+      ::grpc::Service::MarkMethodCallback(21,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::ChirpOutParamGetRequest, ::silicon_based::ChirpOutParamGetResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::ChirpOutParamGetRequest* request, ::silicon_based::ChirpOutParamGetResponse* response) { return this->GetChirpOutParam(context, request, response); }));}
     void SetMessageAllocatorFor_GetChirpOutParam(
         ::grpc::MessageAllocator< ::silicon_based::ChirpOutParamGetRequest, ::silicon_based::ChirpOutParamGetResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(19);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(21);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::ChirpOutParamGetRequest, ::silicon_based::ChirpOutParamGetResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1674,13 +1816,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDDSEnable() {
-      ::grpc::Service::MarkMethodCallback(20,
+      ::grpc::Service::MarkMethodCallback(22,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::DDSEnableSetRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::DDSEnableSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDDSEnable(context, request, response); }));}
     void SetMessageAllocatorFor_SetDDSEnable(
         ::grpc::MessageAllocator< ::silicon_based::DDSEnableSetRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(20);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(22);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::DDSEnableSetRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1701,13 +1843,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDDSEnable() {
-      ::grpc::Service::MarkMethodCallback(21,
+      ::grpc::Service::MarkMethodCallback(23,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::DDSEnableGetRequest, ::silicon_based::DDSEnableGetResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::DDSEnableGetRequest* request, ::silicon_based::DDSEnableGetResponse* response) { return this->GetDDSEnable(context, request, response); }));}
     void SetMessageAllocatorFor_GetDDSEnable(
         ::grpc::MessageAllocator< ::silicon_based::DDSEnableGetRequest, ::silicon_based::DDSEnableGetResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(21);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(23);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::DDSEnableGetRequest, ::silicon_based::DDSEnableGetResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1728,13 +1870,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetFeadbackEnable() {
-      ::grpc::Service::MarkMethodCallback(22,
+      ::grpc::Service::MarkMethodCallback(24,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::FeadbackEnableSetRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::FeadbackEnableSetRequest* request, ::silicon_based::ParamResponse* response) { return this->SetFeadbackEnable(context, request, response); }));}
     void SetMessageAllocatorFor_SetFeadbackEnable(
         ::grpc::MessageAllocator< ::silicon_based::FeadbackEnableSetRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(22);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(24);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::FeadbackEnableSetRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1755,13 +1897,13 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetFeadbackEnable() {
-      ::grpc::Service::MarkMethodCallback(23,
+      ::grpc::Service::MarkMethodCallback(25,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::FeadbackEnableGetRequest, ::silicon_based::FeadbackEnableGetRespone>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::FeadbackEnableGetRequest* request, ::silicon_based::FeadbackEnableGetRespone* response) { return this->GetFeadbackEnable(context, request, response); }));}
     void SetMessageAllocatorFor_GetFeadbackEnable(
         ::grpc::MessageAllocator< ::silicon_based::FeadbackEnableGetRequest, ::silicon_based::FeadbackEnableGetRespone>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(23);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(25);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::FeadbackEnableGetRequest, ::silicon_based::FeadbackEnableGetRespone>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1776,7 +1918,7 @@ class LNAWGCMDService final {
     virtual ::grpc::ServerUnaryReactor* GetFeadbackEnable(
       ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::FeadbackEnableGetRequest* /*request*/, ::silicon_based::FeadbackEnableGetRespone* /*response*/)  { return nullptr; }
   };
-  typedef WithCallbackMethod_SetMode<WithCallbackMethod_GetMode<WithCallbackMethod_SetRun<WithCallbackMethod_GetRun<WithCallbackMethod_SetExtSource<WithCallbackMethod_GetExtSource<WithCallbackMethod_SetOutRange<WithCallbackMethod_GetOutRange<WithCallbackMethod_SetRange<WithCallbackMethod_GetRange<WithCallbackMethod_SetOffset<WithCallbackMethod_GetOffset<WithCallbackMethod_SetSegmentCount<WithCallbackMethod_GetSegmentCount<WithCallbackMethod_SetLoopCount<WithCallbackMethod_GetLoopCount<WithCallbackMethod_SetDDSParam<WithCallbackMethod_GetDDSParam<WithCallbackMethod_SetChirpOutParam<WithCallbackMethod_GetChirpOutParam<WithCallbackMethod_SetDDSEnable<WithCallbackMethod_GetDDSEnable<WithCallbackMethod_SetFeadbackEnable<WithCallbackMethod_GetFeadbackEnable<Service > > > > > > > > > > > > > > > > > > > > > > > > CallbackService;
+  typedef WithCallbackMethod_SetMode<WithCallbackMethod_GetMode<WithCallbackMethod_SetRun<WithCallbackMethod_GetRun<WithCallbackMethod_SetExtSource<WithCallbackMethod_GetExtSource<WithCallbackMethod_SetOutRange<WithCallbackMethod_GetOutRange<WithCallbackMethod_SetRange<WithCallbackMethod_GetRange<WithCallbackMethod_SetOffset<WithCallbackMethod_GetOffset<WithCallbackMethod_SetStepBlockParam<WithCallbackMethod_GetStepBlockParam<WithCallbackMethod_SetSegmentCount<WithCallbackMethod_GetSegmentCount<WithCallbackMethod_SetLoopCount<WithCallbackMethod_GetLoopCount<WithCallbackMethod_SetDDSParam<WithCallbackMethod_GetDDSParam<WithCallbackMethod_SetChirpOutParam<WithCallbackMethod_GetChirpOutParam<WithCallbackMethod_SetDDSEnable<WithCallbackMethod_GetDDSEnable<WithCallbackMethod_SetFeadbackEnable<WithCallbackMethod_GetFeadbackEnable<Service > > > > > > > > > > > > > > > > > > > > > > > > > > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
   template <class BaseClass>
   class WithGenericMethod_SetMode : public BaseClass {
@@ -1983,12 +2125,46 @@ class LNAWGCMDService final {
     }
   };
   template <class BaseClass>
+  class WithGenericMethod_SetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_SetStepBlockParam() {
+      ::grpc::Service::MarkMethodGeneric(12);
+    }
+    ~WithGenericMethod_SetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::StepBlockParamSetRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_GetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_GetStepBlockParam() {
+      ::grpc::Service::MarkMethodGeneric(13);
+    }
+    ~WithGenericMethod_GetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetEmptyRequest* /*request*/, ::silicon_based::StepBlockParamGetResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
   class WithGenericMethod_SetSegmentCount : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetSegmentCount() {
-      ::grpc::Service::MarkMethodGeneric(12);
+      ::grpc::Service::MarkMethodGeneric(14);
     }
     ~WithGenericMethod_SetSegmentCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2005,7 +2181,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetSegmentCount() {
-      ::grpc::Service::MarkMethodGeneric(13);
+      ::grpc::Service::MarkMethodGeneric(15);
     }
     ~WithGenericMethod_GetSegmentCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2022,7 +2198,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetLoopCount() {
-      ::grpc::Service::MarkMethodGeneric(14);
+      ::grpc::Service::MarkMethodGeneric(16);
     }
     ~WithGenericMethod_SetLoopCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2039,7 +2215,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetLoopCount() {
-      ::grpc::Service::MarkMethodGeneric(15);
+      ::grpc::Service::MarkMethodGeneric(17);
     }
     ~WithGenericMethod_GetLoopCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2056,7 +2232,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDDSParam() {
-      ::grpc::Service::MarkMethodGeneric(16);
+      ::grpc::Service::MarkMethodGeneric(18);
     }
     ~WithGenericMethod_SetDDSParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2073,7 +2249,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDDSParam() {
-      ::grpc::Service::MarkMethodGeneric(17);
+      ::grpc::Service::MarkMethodGeneric(19);
     }
     ~WithGenericMethod_GetDDSParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2090,7 +2266,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetChirpOutParam() {
-      ::grpc::Service::MarkMethodGeneric(18);
+      ::grpc::Service::MarkMethodGeneric(20);
     }
     ~WithGenericMethod_SetChirpOutParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2107,7 +2283,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetChirpOutParam() {
-      ::grpc::Service::MarkMethodGeneric(19);
+      ::grpc::Service::MarkMethodGeneric(21);
     }
     ~WithGenericMethod_GetChirpOutParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2124,7 +2300,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDDSEnable() {
-      ::grpc::Service::MarkMethodGeneric(20);
+      ::grpc::Service::MarkMethodGeneric(22);
     }
     ~WithGenericMethod_SetDDSEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2141,7 +2317,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDDSEnable() {
-      ::grpc::Service::MarkMethodGeneric(21);
+      ::grpc::Service::MarkMethodGeneric(23);
     }
     ~WithGenericMethod_GetDDSEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2158,7 +2334,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetFeadbackEnable() {
-      ::grpc::Service::MarkMethodGeneric(22);
+      ::grpc::Service::MarkMethodGeneric(24);
     }
     ~WithGenericMethod_SetFeadbackEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2175,7 +2351,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetFeadbackEnable() {
-      ::grpc::Service::MarkMethodGeneric(23);
+      ::grpc::Service::MarkMethodGeneric(25);
     }
     ~WithGenericMethod_GetFeadbackEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2427,12 +2603,52 @@ class LNAWGCMDService final {
     }
   };
   template <class BaseClass>
+  class WithRawMethod_SetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_SetStepBlockParam() {
+      ::grpc::Service::MarkMethodRaw(12);
+    }
+    ~WithRawMethod_SetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::StepBlockParamSetRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetStepBlockParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_GetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_GetStepBlockParam() {
+      ::grpc::Service::MarkMethodRaw(13);
+    }
+    ~WithRawMethod_GetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetEmptyRequest* /*request*/, ::silicon_based::StepBlockParamGetResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestGetStepBlockParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
   class WithRawMethod_SetSegmentCount : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetSegmentCount() {
-      ::grpc::Service::MarkMethodRaw(12);
+      ::grpc::Service::MarkMethodRaw(14);
     }
     ~WithRawMethod_SetSegmentCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2443,7 +2659,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetSegmentCount(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2452,7 +2668,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetSegmentCount() {
-      ::grpc::Service::MarkMethodRaw(13);
+      ::grpc::Service::MarkMethodRaw(15);
     }
     ~WithRawMethod_GetSegmentCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2463,7 +2679,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetSegmentCount(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2472,7 +2688,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetLoopCount() {
-      ::grpc::Service::MarkMethodRaw(14);
+      ::grpc::Service::MarkMethodRaw(16);
     }
     ~WithRawMethod_SetLoopCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2483,7 +2699,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetLoopCount(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2492,7 +2708,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetLoopCount() {
-      ::grpc::Service::MarkMethodRaw(15);
+      ::grpc::Service::MarkMethodRaw(17);
     }
     ~WithRawMethod_GetLoopCount() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2503,7 +2719,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetLoopCount(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2512,7 +2728,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDDSParam() {
-      ::grpc::Service::MarkMethodRaw(16);
+      ::grpc::Service::MarkMethodRaw(18);
     }
     ~WithRawMethod_SetDDSParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2523,7 +2739,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDDSParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2532,7 +2748,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDDSParam() {
-      ::grpc::Service::MarkMethodRaw(17);
+      ::grpc::Service::MarkMethodRaw(19);
     }
     ~WithRawMethod_GetDDSParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2543,7 +2759,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDDSParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2552,7 +2768,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetChirpOutParam() {
-      ::grpc::Service::MarkMethodRaw(18);
+      ::grpc::Service::MarkMethodRaw(20);
     }
     ~WithRawMethod_SetChirpOutParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2563,7 +2779,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetChirpOutParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(20, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2572,7 +2788,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetChirpOutParam() {
-      ::grpc::Service::MarkMethodRaw(19);
+      ::grpc::Service::MarkMethodRaw(21);
     }
     ~WithRawMethod_GetChirpOutParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2583,7 +2799,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetChirpOutParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(21, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2592,7 +2808,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDDSEnable() {
-      ::grpc::Service::MarkMethodRaw(20);
+      ::grpc::Service::MarkMethodRaw(22);
     }
     ~WithRawMethod_SetDDSEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2603,7 +2819,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDDSEnable(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(20, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(22, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2612,7 +2828,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDDSEnable() {
-      ::grpc::Service::MarkMethodRaw(21);
+      ::grpc::Service::MarkMethodRaw(23);
     }
     ~WithRawMethod_GetDDSEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2623,7 +2839,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDDSEnable(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(21, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(23, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2632,7 +2848,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetFeadbackEnable() {
-      ::grpc::Service::MarkMethodRaw(22);
+      ::grpc::Service::MarkMethodRaw(24);
     }
     ~WithRawMethod_SetFeadbackEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2643,7 +2859,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetFeadbackEnable(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(22, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(24, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2652,7 +2868,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetFeadbackEnable() {
-      ::grpc::Service::MarkMethodRaw(23);
+      ::grpc::Service::MarkMethodRaw(25);
     }
     ~WithRawMethod_GetFeadbackEnable() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2663,7 +2879,7 @@ class LNAWGCMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetFeadbackEnable(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(23, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(25, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2931,12 +3147,56 @@ class LNAWGCMDService final {
       ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithRawCallbackMethod_SetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_SetStepBlockParam() {
+      ::grpc::Service::MarkMethodRawCallback(12,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetStepBlockParam(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_SetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::StepBlockParamSetRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetStepBlockParam(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_GetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_GetStepBlockParam() {
+      ::grpc::Service::MarkMethodRawCallback(13,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetStepBlockParam(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_GetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status GetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetEmptyRequest* /*request*/, ::silicon_based::StepBlockParamGetResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* GetStepBlockParam(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
   class WithRawCallbackMethod_SetSegmentCount : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetSegmentCount() {
-      ::grpc::Service::MarkMethodRawCallback(12,
+      ::grpc::Service::MarkMethodRawCallback(14,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetSegmentCount(context, request, response); }));
@@ -2958,7 +3218,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetSegmentCount() {
-      ::grpc::Service::MarkMethodRawCallback(13,
+      ::grpc::Service::MarkMethodRawCallback(15,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetSegmentCount(context, request, response); }));
@@ -2980,7 +3240,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetLoopCount() {
-      ::grpc::Service::MarkMethodRawCallback(14,
+      ::grpc::Service::MarkMethodRawCallback(16,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetLoopCount(context, request, response); }));
@@ -3002,7 +3262,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetLoopCount() {
-      ::grpc::Service::MarkMethodRawCallback(15,
+      ::grpc::Service::MarkMethodRawCallback(17,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetLoopCount(context, request, response); }));
@@ -3024,7 +3284,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDDSParam() {
-      ::grpc::Service::MarkMethodRawCallback(16,
+      ::grpc::Service::MarkMethodRawCallback(18,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDDSParam(context, request, response); }));
@@ -3046,7 +3306,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDDSParam() {
-      ::grpc::Service::MarkMethodRawCallback(17,
+      ::grpc::Service::MarkMethodRawCallback(19,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDDSParam(context, request, response); }));
@@ -3068,7 +3328,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetChirpOutParam() {
-      ::grpc::Service::MarkMethodRawCallback(18,
+      ::grpc::Service::MarkMethodRawCallback(20,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetChirpOutParam(context, request, response); }));
@@ -3090,7 +3350,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetChirpOutParam() {
-      ::grpc::Service::MarkMethodRawCallback(19,
+      ::grpc::Service::MarkMethodRawCallback(21,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetChirpOutParam(context, request, response); }));
@@ -3112,7 +3372,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDDSEnable() {
-      ::grpc::Service::MarkMethodRawCallback(20,
+      ::grpc::Service::MarkMethodRawCallback(22,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDDSEnable(context, request, response); }));
@@ -3134,7 +3394,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDDSEnable() {
-      ::grpc::Service::MarkMethodRawCallback(21,
+      ::grpc::Service::MarkMethodRawCallback(23,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDDSEnable(context, request, response); }));
@@ -3156,7 +3416,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetFeadbackEnable() {
-      ::grpc::Service::MarkMethodRawCallback(22,
+      ::grpc::Service::MarkMethodRawCallback(24,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetFeadbackEnable(context, request, response); }));
@@ -3178,7 +3438,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetFeadbackEnable() {
-      ::grpc::Service::MarkMethodRawCallback(23,
+      ::grpc::Service::MarkMethodRawCallback(25,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetFeadbackEnable(context, request, response); }));
@@ -3519,12 +3779,66 @@ class LNAWGCMDService final {
     virtual ::grpc::Status StreamedGetOffset(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::OffsetGetRequest,::silicon_based::OffsetGetResponse>* server_unary_streamer) = 0;
   };
   template <class BaseClass>
+  class WithStreamedUnaryMethod_SetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_SetStepBlockParam() {
+      ::grpc::Service::MarkMethodStreamed(12,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::silicon_based::StepBlockParamSetRequest, ::silicon_based::ParamResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::silicon_based::StepBlockParamSetRequest, ::silicon_based::ParamResponse>* streamer) {
+                       return this->StreamedSetStepBlockParam(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_SetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status SetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::StepBlockParamSetRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedSetStepBlockParam(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::StepBlockParamSetRequest,::silicon_based::ParamResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_GetStepBlockParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_GetStepBlockParam() {
+      ::grpc::Service::MarkMethodStreamed(13,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::silicon_based::SetEmptyRequest, ::silicon_based::StepBlockParamGetResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::silicon_based::SetEmptyRequest, ::silicon_based::StepBlockParamGetResponse>* streamer) {
+                       return this->StreamedGetStepBlockParam(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_GetStepBlockParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status GetStepBlockParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetEmptyRequest* /*request*/, ::silicon_based::StepBlockParamGetResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedGetStepBlockParam(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::SetEmptyRequest,::silicon_based::StepBlockParamGetResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
   class WithStreamedUnaryMethod_SetSegmentCount : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetSegmentCount() {
-      ::grpc::Service::MarkMethodStreamed(12,
+      ::grpc::Service::MarkMethodStreamed(14,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SegmentCountSetRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3551,7 +3865,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetSegmentCount() {
-      ::grpc::Service::MarkMethodStreamed(13,
+      ::grpc::Service::MarkMethodStreamed(15,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SegmentCountGetRequest, ::silicon_based::SegmentCountGetResponse>(
             [this](::grpc::ServerContext* context,
@@ -3578,7 +3892,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetLoopCount() {
-      ::grpc::Service::MarkMethodStreamed(14,
+      ::grpc::Service::MarkMethodStreamed(16,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::LoopCountSetRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3605,7 +3919,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetLoopCount() {
-      ::grpc::Service::MarkMethodStreamed(15,
+      ::grpc::Service::MarkMethodStreamed(17,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::LoopCountGetRequest, ::silicon_based::LoopCountGetResponse>(
             [this](::grpc::ServerContext* context,
@@ -3632,7 +3946,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDDSParam() {
-      ::grpc::Service::MarkMethodStreamed(16,
+      ::grpc::Service::MarkMethodStreamed(18,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::DDSParamSetRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3659,7 +3973,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDDSParam() {
-      ::grpc::Service::MarkMethodStreamed(17,
+      ::grpc::Service::MarkMethodStreamed(19,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::DDSParamGetRequest, ::silicon_based::DDSParamGetResponse>(
             [this](::grpc::ServerContext* context,
@@ -3686,7 +4000,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetChirpOutParam() {
-      ::grpc::Service::MarkMethodStreamed(18,
+      ::grpc::Service::MarkMethodStreamed(20,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::ChirpOutParamSetRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3713,7 +4027,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetChirpOutParam() {
-      ::grpc::Service::MarkMethodStreamed(19,
+      ::grpc::Service::MarkMethodStreamed(21,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::ChirpOutParamGetRequest, ::silicon_based::ChirpOutParamGetResponse>(
             [this](::grpc::ServerContext* context,
@@ -3740,7 +4054,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDDSEnable() {
-      ::grpc::Service::MarkMethodStreamed(20,
+      ::grpc::Service::MarkMethodStreamed(22,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::DDSEnableSetRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3767,7 +4081,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDDSEnable() {
-      ::grpc::Service::MarkMethodStreamed(21,
+      ::grpc::Service::MarkMethodStreamed(23,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::DDSEnableGetRequest, ::silicon_based::DDSEnableGetResponse>(
             [this](::grpc::ServerContext* context,
@@ -3794,7 +4108,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetFeadbackEnable() {
-      ::grpc::Service::MarkMethodStreamed(22,
+      ::grpc::Service::MarkMethodStreamed(24,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::FeadbackEnableSetRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3821,7 +4135,7 @@ class LNAWGCMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetFeadbackEnable() {
-      ::grpc::Service::MarkMethodStreamed(23,
+      ::grpc::Service::MarkMethodStreamed(25,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::FeadbackEnableGetRequest, ::silicon_based::FeadbackEnableGetRespone>(
             [this](::grpc::ServerContext* context,
@@ -3842,9 +4156,9 @@ class LNAWGCMDService final {
     // replace default version of method with streamed unary
     virtual ::grpc::Status StreamedGetFeadbackEnable(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::FeadbackEnableGetRequest,::silicon_based::FeadbackEnableGetRespone>* server_unary_streamer) = 0;
   };
-  typedef WithStreamedUnaryMethod_SetMode<WithStreamedUnaryMethod_GetMode<WithStreamedUnaryMethod_SetRun<WithStreamedUnaryMethod_GetRun<WithStreamedUnaryMethod_SetExtSource<WithStreamedUnaryMethod_GetExtSource<WithStreamedUnaryMethod_SetOutRange<WithStreamedUnaryMethod_GetOutRange<WithStreamedUnaryMethod_SetRange<WithStreamedUnaryMethod_GetRange<WithStreamedUnaryMethod_SetOffset<WithStreamedUnaryMethod_GetOffset<WithStreamedUnaryMethod_SetSegmentCount<WithStreamedUnaryMethod_GetSegmentCount<WithStreamedUnaryMethod_SetLoopCount<WithStreamedUnaryMethod_GetLoopCount<WithStreamedUnaryMethod_SetDDSParam<WithStreamedUnaryMethod_GetDDSParam<WithStreamedUnaryMethod_SetChirpOutParam<WithStreamedUnaryMethod_GetChirpOutParam<WithStreamedUnaryMethod_SetDDSEnable<WithStreamedUnaryMethod_GetDDSEnable<WithStreamedUnaryMethod_SetFeadbackEnable<WithStreamedUnaryMethod_GetFeadbackEnable<Service > > > > > > > > > > > > > > > > > > > > > > > > StreamedUnaryService;
+  typedef WithStreamedUnaryMethod_SetMode<WithStreamedUnaryMethod_GetMode<WithStreamedUnaryMethod_SetRun<WithStreamedUnaryMethod_GetRun<WithStreamedUnaryMethod_SetExtSource<WithStreamedUnaryMethod_GetExtSource<WithStreamedUnaryMethod_SetOutRange<WithStreamedUnaryMethod_GetOutRange<WithStreamedUnaryMethod_SetRange<WithStreamedUnaryMethod_GetRange<WithStreamedUnaryMethod_SetOffset<WithStreamedUnaryMethod_GetOffset<WithStreamedUnaryMethod_SetStepBlockParam<WithStreamedUnaryMethod_GetStepBlockParam<WithStreamedUnaryMethod_SetSegmentCount<WithStreamedUnaryMethod_GetSegmentCount<WithStreamedUnaryMethod_SetLoopCount<WithStreamedUnaryMethod_GetLoopCount<WithStreamedUnaryMethod_SetDDSParam<WithStreamedUnaryMethod_GetDDSParam<WithStreamedUnaryMethod_SetChirpOutParam<WithStreamedUnaryMethod_GetChirpOutParam<WithStreamedUnaryMethod_SetDDSEnable<WithStreamedUnaryMethod_GetDDSEnable<WithStreamedUnaryMethod_SetFeadbackEnable<WithStreamedUnaryMethod_GetFeadbackEnable<Service > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedUnaryService;
   typedef Service SplitStreamedService;
-  typedef WithStreamedUnaryMethod_SetMode<WithStreamedUnaryMethod_GetMode<WithStreamedUnaryMethod_SetRun<WithStreamedUnaryMethod_GetRun<WithStreamedUnaryMethod_SetExtSource<WithStreamedUnaryMethod_GetExtSource<WithStreamedUnaryMethod_SetOutRange<WithStreamedUnaryMethod_GetOutRange<WithStreamedUnaryMethod_SetRange<WithStreamedUnaryMethod_GetRange<WithStreamedUnaryMethod_SetOffset<WithStreamedUnaryMethod_GetOffset<WithStreamedUnaryMethod_SetSegmentCount<WithStreamedUnaryMethod_GetSegmentCount<WithStreamedUnaryMethod_SetLoopCount<WithStreamedUnaryMethod_GetLoopCount<WithStreamedUnaryMethod_SetDDSParam<WithStreamedUnaryMethod_GetDDSParam<WithStreamedUnaryMethod_SetChirpOutParam<WithStreamedUnaryMethod_GetChirpOutParam<WithStreamedUnaryMethod_SetDDSEnable<WithStreamedUnaryMethod_GetDDSEnable<WithStreamedUnaryMethod_SetFeadbackEnable<WithStreamedUnaryMethod_GetFeadbackEnable<Service > > > > > > > > > > > > > > > > > > > > > > > > StreamedService;
+  typedef WithStreamedUnaryMethod_SetMode<WithStreamedUnaryMethod_GetMode<WithStreamedUnaryMethod_SetRun<WithStreamedUnaryMethod_GetRun<WithStreamedUnaryMethod_SetExtSource<WithStreamedUnaryMethod_GetExtSource<WithStreamedUnaryMethod_SetOutRange<WithStreamedUnaryMethod_GetOutRange<WithStreamedUnaryMethod_SetRange<WithStreamedUnaryMethod_GetRange<WithStreamedUnaryMethod_SetOffset<WithStreamedUnaryMethod_GetOffset<WithStreamedUnaryMethod_SetStepBlockParam<WithStreamedUnaryMethod_GetStepBlockParam<WithStreamedUnaryMethod_SetSegmentCount<WithStreamedUnaryMethod_GetSegmentCount<WithStreamedUnaryMethod_SetLoopCount<WithStreamedUnaryMethod_GetLoopCount<WithStreamedUnaryMethod_SetDDSParam<WithStreamedUnaryMethod_GetDDSParam<WithStreamedUnaryMethod_SetChirpOutParam<WithStreamedUnaryMethod_GetChirpOutParam<WithStreamedUnaryMethod_SetDDSEnable<WithStreamedUnaryMethod_GetDDSEnable<WithStreamedUnaryMethod_SetFeadbackEnable<WithStreamedUnaryMethod_GetFeadbackEnable<Service > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedService;
 };
 
 }  // namespace silicon_based
