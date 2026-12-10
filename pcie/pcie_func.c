@@ -325,7 +325,10 @@ int pcie_dev_init(void)
             g_pcie_board_info.items[i].dev_type = DEV_TYPE_QA;
             g_pcie_board_info.qa_board_dac_sample_freq[i] = 4e9;
             g_pcie_board_info.qa_board_adc_sample_freq[i] = 2e9;
-            P_LOG_INITIAL("Card %d type: %#x, subtype = %d", i, g_pcie_board_info.items[i].dev_type, g_pcie_board_info.qa_sub_type[i]);
+            P_LOG_INITIAL("Card %d type: %#x, subtype = %d, card sample rate%d",
+                          i,
+                          g_pcie_board_info.items[i].dev_type,
+                          g_pcie_board_info.qa_sub_type[i], g_pcie_board_info.qa_board_adc_sample_freq[i]);
         }
         else if (dev_type == DEV_TYPE_QA_8G)
         {
@@ -333,7 +336,11 @@ int pcie_dev_init(void)
             g_pcie_board_info.items[i].dev_type = DEV_TYPE_QA;
             g_pcie_board_info.qa_board_dac_sample_freq[i] = 8e9;
             g_pcie_board_info.qa_board_adc_sample_freq[i] = 4e9;
-            P_LOG_INITIAL("Card %d type: %#x, subtype = %d", i, g_pcie_board_info.items[i].dev_type, g_pcie_board_info.qa_sub_type[i]);
+            P_LOG_INITIAL("Card %d type: %#x, subtype = %d, card sample rate%d",
+                          i,
+                          g_pcie_board_info.items[i].dev_type,
+                          g_pcie_board_info.qa_sub_type[i],
+                          g_pcie_board_info.qa_board_adc_sample_freq[i]);
         }
         else
         {

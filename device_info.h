@@ -42,7 +42,7 @@
 #define DEV_AWG3000LN_12 2        // 4通道AWG
 #define DEV_QCS520 3              // 4通道QA&4通道AWG
 #define DEV_LNRFAWG1010 4         // 4通道AWG&8通道QA
-
+#define DEV_LNQA1021    1         // 4通道QA
 
 /*
  * 新增设备先分清设备的AWG卡件类型
@@ -53,7 +53,7 @@
  * 4. #if (DEVICE_QA_IN_CH_NUM = xxx)
  */
 // 最终设备定义, 设备特性由此区分
-#define DEVICE_TYPE DEV_AWG1010_08_LNQA1010
+#define DEVICE_TYPE DEV_LNQA1021
 
 
 // 设备特性区分, 差异化的全局定义在此处

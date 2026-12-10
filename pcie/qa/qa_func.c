@@ -217,8 +217,10 @@ void qa_dac_dds_config(uint32_t logical_ch, uint32_t index, DACDDSConfig_t confi
     P_LOG_DEBUG("QA: Set chip: %d dac ch: %d dds config.", chip_id, local_ch);
 
     qa_dac_start_stop_play(logical_ch, 0); // 停止输出
-
-    freq_word = (uint32_t)(config.m_DAC_freq / 4000e6 * pow(2, 25));
+    PcieBoardInfo *board_info;
+    board_info = get_pcie_board_info();
+    P_LOG_DEBUG("Slave card %d QA DAC sample rate %d", chip_id, board_info->qa_board_dac_sample_freq[chip_id]);
+    freq_word = (uint32_t)(config.m_DAC_freq / board_info->qa_board_dac_sample_freq[chip_id] * pow(2, 25));
     phase_word = (uint32_t)(config.m_DAC_Phase / 360 * pow(2, 25));
     amp_word = (uint32_t)(config.m_DAC_AMP * pow(2, 32));
 
@@ -343,7 +345,10 @@ void qa_adc_config(uint32_t logical_ch, uint32_t index, ADCConfig_t config)
     P_LOG_DEBUG("QA: Set chip: %d adc ch: %d adc config.", chip_id, local_ch);
     uint32_t freq_word, phase_word;
     qa_adc_start_stop_play(logical_ch, 0);
-    freq_word = (uint32_t)(config.m_adc_freq / 2000e6 * pow(2, 25));
+    PcieBoardInfo *board_info;
+    board_info = get_pcie_board_info();
+    P_LOG_DEBUG("Slave card %d QA ADC sample rate %d", chip_id, board_info->qa_board_adc_sample_freq[chip_id]);
+    freq_word = (uint32_t)(config.m_adc_freq / board_info->qa_board_adc_sample_freq[chip_id] * pow(2, 25));
     phase_word = (uint32_t)(config.m_adc_phase / 180 * pow(2, 25));
 
     P_LOG_DEBUG("freq: %.f value: %d(%#x) write to adc index: %d", config.m_adc_freq, freq_word, freq_word, index);
