@@ -101,7 +101,6 @@ void QAConfigRegisterInit(void)
     s_QAUserRegs.m_adc_ddr_base[1] = 0x1cc0000000;
     s_QAUserRegs.m_adc_ddr_base[2] = 0x1ce0000000;
     s_QAUserRegs.m_adc_ddr_base[3] = 0x1d10000000;
-
 }
 
 void qa_trigger_source_ctrl(uint32_t logical_ch, uint32_t source)
@@ -583,7 +582,7 @@ void qa_set_rf_da_atten(uint32_t logical_ch, float attenVal)
     uint8_t chip_id, local_ch;
 #if (DEVICE_QA_OUT_CH_NUM == BOARD_QA_OUT_8CH_CHANNEL_NUM)
     logical_ch = logical_ch;
-#elif (DEVICE_TYPE == DEV_AWG1010_08_LNQA1010)
+#elif (DEVICE_TYPE == DEV_AWG1000_LNQA1010)
     logical_ch = 5 - logical_ch;
 #endif
     get_qa_out_route(logical_ch, &chip_id, &local_ch);
@@ -609,7 +608,11 @@ void qa_set_rf_da_atten(uint32_t logical_ch, float attenVal)
         P_LOG_ERROR("Set RF atten ERROR!...%f, %d", attenVal, setAttenVal);
         return;
     }
+#if (DEVICE_TYPE == DEV_AWG1010_LNQA1010)
     set_ch_atten(phych, C_SET_ATTEN_0, setStage1AttenVal);
+#elif (DEVICE_TYPE == DEV_LNQA1021)
+    set_ch_atten_with_rf_sw(phych, C_SET_ATTEN_0, setStage1AttenVal);
+#endif
 }
 
 void qa_set_rf_ad_atten(uint32_t logical_ch, float attenVal)

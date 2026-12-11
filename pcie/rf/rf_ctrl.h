@@ -20,6 +20,10 @@
 #define C_CH_EN_START_BIT 15
 #define C_CH_EN_BIT_WIDTH 1
 
+// RF开关控制,仅lnqa1021射频前端板使用
+#define C_RF_SW_EN_START_BIT 13
+#define C_RF_SW_EN_BIT_WIDTH 1
+
 // 一级衰减
 #define C_SET_ATTEN_0 0
 // 二级衰减
@@ -52,7 +56,8 @@ extern "C"
 #endif
 
 void set_ch_atten(uint8_t ch, uint8_t sel, uint8_t attenVal);
-
+// 针对lnqa1021的DAC协议
+void set_ch_atten_with_rf_sw(uint8_t ch, uint8_t sel, uint8_t attenVal);
 #ifdef __cplusplus
 }
 #endif
