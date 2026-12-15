@@ -16,7 +16,9 @@ typedef struct
 
 static const max7300LEDPort_t s_ledPortMap[] = {
 // 每台设备的通道映射可能不一样, 按照设备来区分通道灯状态
-#if (DEVICE_TYPE == DEV_AWG1000_LNQA1010) || (DEVICE_TYPE == DEV_LNQA1021)
+#if ((DEVICE_TYPE == DEV_AWG1000_LNQA1010) || \
+     (DEVICE_TYPE == DEV_LNQA1021) ||         \
+     (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020))
     {7, 29, 28},  /* LED1: CH01 */
     {24, 6, 25},  /* LED2: CH02 */
     {22, 15, 23}, /* LED3: CH03 */
@@ -196,7 +198,9 @@ int max7300_set_single_io(const char *i2cDevPath, uint8_t slaveAddr, uint8_t por
 int max7300_set_led_color(const char *i2cDevPath, uint8_t slaveAddr, uint8_t led, uint8_t color)
 {
 // 设备通道过多超过8通道LED灯板数量, 增加16通道灯板驱动支持
-#if (DEVICE_TYPE == DEV_AWG1000_LNQA1010) || (DEVICE_TYPE == DEV_LNQA1021)
+#if ((DEVICE_TYPE == DEV_AWG1000_LNQA1010) || \
+     (DEVICE_TYPE == DEV_LNQA1021) ||         \
+     (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020))
     int ret;
     const max7300LEDPort_t *ports;
     if (led >= (sizeof(s_ledPortMap) / sizeof(s_ledPortMap[0])))

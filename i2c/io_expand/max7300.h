@@ -14,10 +14,13 @@ typedef enum
     E_LED_06_CTRL = 5,
     E_LED_07_CTRL = 6,
     E_LED_08_CTRL = 7,
-#if (DEVICE_TYPE == DEV_AWG1000_LNQA1010) || (DEVICE_TYPE == DEV_LNRFAWG1010) || (DEVICE_TYPE == DEV_LNQA1021)
+#if ((DEVICE_TYPE == DEV_AWG1000_LNQA1010) || \
+     (DEVICE_TYPE == DEV_LNRFAWG1010) ||      \
+     (DEVICE_TYPE == DEV_LNQA1021) ||         \
+     (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020))
     E_LED_A = 8,
     E_LED_B = 9,
-#elif (DEVICE_TYPE == DEV_AWG3000LN_12)
+#elif ((DEVICE_TYPE == DEV_AWG3000LN_12))
     E_LED_09_CTRL = 8,
     E_LED_10_CTRL = 9,
     E_LED_11_CTRL = 10,
@@ -30,7 +33,7 @@ typedef enum
     E_LED_B = 17,
 #endif
 } eI2CLEDSequenct_t;
-#if (DEVICE_TYPE == DEV_AWG3000LN_12)
+#if ((DEVICE_TYPE == DEV_AWG3000LN_12))
 #define C_LED_NUM 16 + 2
 #define C_CHIP_1_PORT_NUM 31
 #define MAX7300_SLAVE_ADDR 0x40U

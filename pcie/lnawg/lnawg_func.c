@@ -24,7 +24,7 @@ void AWGConfigRegisterInit(void)
 		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_amp_start = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 12)) * 4;
 		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_amp_delta = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 13)) * 4;
 		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_step_length = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 14)) * 4;
-		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_step_length = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 15)) * 4;
+		s_ddsAddrMapCtx.m_step_wave_param[chIndex].m_step_cnt = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10 + 15)) * 4;
 		// AWG波形参数
 		s_ddsAddrMapCtx.m_ch_mode[chIndex] = C_SLAVE_CARD_PCIE_BASEADDR + (C_DAC_BASE_ADDR + (chIndex * 0x10) + 0x0) * 4;
 		P_LOG_DEBUG("Channel %d addr-m_ch_mode = %#x", chIndex, s_ddsAddrMapCtx.m_ch_mode[chIndex]);
@@ -672,5 +672,5 @@ void set_step_wave_param(int32_t logical_ch, StepWaveConfigParam_t cfg)
 	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_amp_start, amp_val);
 	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_amp_delta, delta_val);
 	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_step_length, length_val);
-	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_step_length, cnt_val);
+	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_step_cnt, cnt_val);
 }

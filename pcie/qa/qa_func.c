@@ -152,6 +152,7 @@ int dac_localch_to_phych(uint32_t localch)
         break;
     case 8:
         phych = 7;
+        break;
 #endif
     default:
         P_LOG_ERROR("no suppurt ch: %d\r\n", localch);
@@ -589,13 +590,19 @@ void qa_set_rf_da_atten(uint32_t logical_ch, float attenVal)
     P_LOG_DEBUG("Analize physcial ch: %d, to chip: %d, local ch:%d", logical_ch, chip_id, local_ch);
     int phych;
     phych = dac_localch_to_phych(local_ch);
+
     uint8_t setAttenVal = (uint8_t)(attenVal / C_ATTEN_STEP);
     P_LOG_DEBUG("Set atten total value:%d", setAttenVal);
     uint8_t setStage1AttenVal = C_ATTEN_SET_MIN_VAL;
     uint8_t setStage2AttenVal = 0;
     if ((setAttenVal >= 0) && (setAttenVal <= C_STAGE_ATTEN_SET_MAX_VAL))
     {
+#if ((DEVICE_TYPE == DEV_AWG1000_LNQA1010) || \
+     (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020))
         setStage1AttenVal = reverse8bit(setAttenVal);
+#elif ((DEVICE_TYPE == DEV_LNQA1021))
+        setStage1AttenVal = setAttenVal;
+#endif
         setStage2AttenVal = 0;
         P_LOG_DEBUG("Set RF channel %d atten stage 1:%#x(origin:%#x)...%f",
                     phych,
@@ -608,10 +615,10 @@ void qa_set_rf_da_atten(uint32_t logical_ch, float attenVal)
         P_LOG_ERROR("Set RF atten ERROR!...%f, %d", attenVal, setAttenVal);
         return;
     }
-#if (DEVICE_TYPE == DEV_AWG1010_LNQA1010)
+#if ((DEVICE_TYPE == DEV_AWG1000_LNQA1010) ||   \
+     (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020) || \
+     (DEVICE_TYPE == DEV_LNQA1021))
     set_ch_atten(phych, C_SET_ATTEN_0, setStage1AttenVal);
-#elif (DEVICE_TYPE == DEV_LNQA1021)
-    set_ch_atten_with_rf_sw(phych, C_SET_ATTEN_0, setStage1AttenVal);
 #endif
 }
 
@@ -633,8 +640,14 @@ void qa_set_rf_ad_atten(uint32_t logical_ch, float attenVal)
     {
         stage1AttenVal = setAttenVal;
         stage2AttenVal = 0;
+#if ((DEVICE_TYPE == DEV_AWG1000_LNQA1010) || \
+     (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020))
         setStage1AttenVal = reverse8bit(stage1AttenVal);
         setStage2AttenVal = reverse8bit(stage2AttenVal);
+#elif ((DEVICE_TYPE == DEV_LNQA1021))
+        setStage1AttenVal = stage1AttenVal;
+        setStage2AttenVal = stage2AttenVal;
+#endif
         P_LOG_DEBUG("Only use stage 1. Set RF channel %d atten stage 1:%#x(origin:%#x), stage 2:%#x(origin:%#x)...%f",
                     phych,
                     setStage1AttenVal,
@@ -647,8 +660,14 @@ void qa_set_rf_ad_atten(uint32_t logical_ch, float attenVal)
     {
         stage1AttenVal = C_STAGE_ATTEN_SET_MAX_VAL;
         stage2AttenVal = setAttenVal - C_STAGE_ATTEN_SET_MAX_VAL;
+#if ((DEVICE_TYPE == DEV_AWG1000_LNQA1010) || \
+     (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020))
         setStage1AttenVal = reverse8bit(stage1AttenVal);
         setStage2AttenVal = reverse8bit(stage2AttenVal);
+#elif ((DEVICE_TYPE == DEV_LNQA1021))
+        setStage1AttenVal = stage1AttenVal;
+        setStage2AttenVal = stage2AttenVal;
+#endif
         P_LOG_DEBUG("Use both stage. Set RF channel %d atten stage 1:%#x(origin:%#x), stage 2:%#x(origin:%#x)...%f",
                     phych,
                     setStage1AttenVal,

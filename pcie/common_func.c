@@ -38,7 +38,7 @@ uint8_t s_QALEDOffset[12] = {
     E_LED_06_CTRL,
     E_LED_07_CTRL,
     E_LED_08_CTRL,
-#if (DEVICE_TYPE == DEV_AWG3000LN_12)
+#if ((DEVICE_TYPE == DEV_AWG3000LN_12))
     E_LED_09_CTRL,
     E_LED_10_CTRL,
     E_LED_11_CTRL,
@@ -55,7 +55,7 @@ uint8_t s_AWGLEDOffset[12] = {
     E_LED_06_CTRL,
     E_LED_07_CTRL,
     E_LED_08_CTRL,
-#if (DEVICE_TYPE == DEV_AWG3000LN_12)
+#if ((DEVICE_TYPE == DEV_AWG3000LN_12))
     E_LED_09_CTRL,
     E_LED_10_CTRL,
     E_LED_11_CTRL,
