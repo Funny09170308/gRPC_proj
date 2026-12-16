@@ -604,7 +604,7 @@ void sync_init(void)
 #elif (DEVICE_AWG_CH_NUM == BOARD_AWG_4CH_CHANNEL_NUM)
 #define DAC_SYNC_START (C_SLAVE_CARD_PCIE_BASEADDR + (0x2 << 2))
 #endif
-    for (uint8_t i = 0; i < g_pcie_board_info.awg_board_num; ++i)
+    for (uint8_t i = 0; i < g_pcie_board_info.board_num; ++i)
     {
         xdma_write_user_space(i, DAC_SYNC_START, 1);
         P_LOG_DEBUG("Init chip %d dac sync.", i);
@@ -613,7 +613,7 @@ void sync_init(void)
 
 void dac_sync_init(void)
 {
-    for (uint8_t i = 0; i < g_pcie_board_info.awg_board_num; ++i)
+    for (uint8_t i = 0; i < g_pcie_board_info.board_num; ++i)
     {
         chip_dac_sync_init(i);
         P_LOG_DEBUG("Init chip %d dac sync.", i);

@@ -157,7 +157,7 @@ void set_awg_ch_run(int32_t logical_ch, int32_t state)
 	chmode = gLocalParam.awgch_mode[logical_ch - 1];
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 
-	if (chmode == C_AWG_CH_MODE_AWG)
+	if (chmode == C_AWG_CH_MODE_AWG || chmode == C_AWG_CH_MODE_STEP)
 	{
 		if (state)
 		{
@@ -662,11 +662,15 @@ void set_step_wave_param(int32_t logical_ch, StepWaveConfigParam_t cfg)
 	uint8_t local_ch; // 通道数
 	get_awg_route(logical_ch, &chip_id, &local_ch);
 	int fs = pBoardInfo->awg_board_dac_sample_freq[chip_id];
-	uint32_t amp_val = (uint32_t)(cfg.m_start * (pow(2, 15) - 1));
-	uint32_t delta_val = (uint32_t)(cfg.m_delta * (pow(2, 15) - 1));
+	int32_t amp_val = (int32_t)(cfg.m_start * (pow(2, 15) - 1));
+	int32_t delta_val = (int32_t)(cfg.m_delta * (pow(2, 15) - 1));
 	delta_val &= 0xFFFF;
 	uint32_t length_val = (uint32_t)(cfg.m_length * fs / 16);
+	if (length_val >= (pow(2, 32) - 1))
+		length_val = (pow(2, 32) - 1);
 	uint32_t cnt_val = cfg.m_cnt;
+	if (cnt_val >= (pow(2, 16) - 1))
+		cnt_val = (pow(2, 16) - 1);
 	P_LOG_DEBUG("AWG channel %d set step_param: amp_val:%d, delta_val:%d, length_val:%d, cnt_val:%d",
 				logical_ch, amp_val, delta_val, length_val, cnt_val);
 	xdma_write_user_space(chip_id, s_ddsAddrMapCtx.m_step_wave_param[local_ch - 1].m_amp_start, amp_val);

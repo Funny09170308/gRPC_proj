@@ -13,6 +13,7 @@
 #define C_AWG_CH_MODE_DDS 2
 #define C_AWG_CH_MODE_CHIRP_OUT 3
 #define C_AWG_CH_MODE_PARAM_WAVE 4 // 参数化波形
+#define C_AWG_CH_MODE_STEP 6 // 参数化波形
 
 // 4通道AWG地址映射偏移基地址关系
 #if (C_LNAWG_CHANNEL_NUM == BOARD_AWG_4CH_CHANNEL_NUM)
