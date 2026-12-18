@@ -3,6 +3,7 @@
 #include "../rf/rf_ctrl.h"
 #include "../../device_info.h"
 #include "../../i2c/io_expand/max7300.h"
+#include "../rf/qcs520_rf_ctrl/qcs520_rf_ctrl.h"
 #include "../../lib/include/platform_log/platform_log.h"
 #include <unistd.h>
 
@@ -185,6 +186,36 @@ int adc_localch_to_phych(uint32_t localch)
     return phych;
 }
 
+void qcs520_write_rf_reg(uint32_t baseAddr, uint32_t *regVal)
+{
+    if (regVal == NULL)
+    {
+        P_LOG_ERROR("regVal is NULL");
+        return;
+    }
+    rf_reg_data_set(baseAddr + C_DATA_0_OFFSET_ADDR, regVal[0]);
+    rf_reg_data_set(baseAddr + C_DATA_1_OFFSET_ADDR, regVal[1]);
+    rf_reg_data_set(baseAddr + C_DATA_2_OFFSET_ADDR, regVal[2]);
+
+    rf_reg_data_set(baseAddr + C_DATA_LATCH_OFFSET_ADDR, 0);
+    rf_reg_data_set(baseAddr + C_DATA_LATCH_OFFSET_ADDR, 1);
+    rf_reg_data_set(baseAddr + C_DATA_LATCH_OFFSET_ADDR, 0);
+}
+
+void qcs520_power_on(uint32_t baseAddr)
+{
+    uint32_t regVal[3] = {0};
+    rf_pwr_ctrl_reg_val_gen(1, regVal);
+    qcs520_write_rf_reg(baseAddr, regVal);
+}
+
+void qcs520_clk_init(uint32_t baseAddr, uint32_t clkSel, double clkIn)
+{
+    uint32_t regVal[3] = {0};
+    rf_clk_ctrl_reg_val_gen(clkSel, clkIn, regVal);
+    qcs520_write_rf_reg(baseAddr, regVal);
+}
+
 void qa_dac_start_stop_play(uint32_t logical_ch, uint32_t en)
 {
     uint8_t chip_id, local_ch;
@@ -204,6 +235,36 @@ void qa_dac_start_stop_play(uint32_t logical_ch, uint32_t en)
     {
         set_qa_ch_led_status(logical_ch, LED_OFF);
     }
+    if (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020)
+    {
+        uint32_t regValCh[3] = {0};
+        // 此处只做关通道操作, 不做开通道操作, 开通道操作在qa_dac_dds_config或根据AWG波形参数设置执行
+        if (en == 0)
+        {
+            switch (logical_ch)
+            {
+            case 1:
+                rf_link_output_close_reg_val_gen(0, regValCh);
+                qcs520_write_rf_reg(C_RF_CARD_0_BASEADDR, regValCh);
+                break;
+            case 5:
+                rf_link_output_close_reg_val_gen(1, regValCh);
+                qcs520_write_rf_reg(C_RF_CARD_0_BASEADDR, regValCh);
+                break;
+            case 2:
+                rf_link_output_close_reg_val_gen(0, regValCh);
+                qcs520_write_rf_reg(C_RF_CARD_1_BASEADDR, regValCh);
+                break;
+            case 6:
+                rf_link_output_close_reg_val_gen(1, regValCh);
+                qcs520_write_rf_reg(C_RF_CARD_1_BASEADDR, regValCh);
+                break;
+            default:
+                P_LOG_ERROR("no suppurt ch: %d\r\n", logical_ch);
+                break;
+            }
+        }
+    }
     xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_start_play, en);
 }
 
@@ -219,17 +280,79 @@ void qa_dac_dds_config(uint32_t logical_ch, uint32_t index, DACDDSConfig_t confi
     qa_dac_start_stop_play(logical_ch, 0); // 停止输出
     PcieBoardInfo *board_info;
     board_info = get_pcie_board_info();
-    P_LOG_DEBUG("Slave card %d QA DAC sample rate %d", chip_id, board_info->qa_board_dac_sample_freq[chip_id]);
+    P_LOG_DEBUG("Slave card %d QA DAC sample rate %ld", chip_id, board_info->qa_board_dac_sample_freq[chip_id]);
     freq_word = (uint32_t)(config.m_DAC_freq / board_info->qa_board_dac_sample_freq[chip_id] * pow(2, 25));
     phase_word = (uint32_t)(config.m_DAC_Phase / 360 * pow(2, 25));
     amp_word = (uint32_t)(config.m_DAC_AMP * pow(2, 32));
-
-    P_LOG_DEBUG("freq: %d value: %d(%#x) write to dds index: %d", config.m_DAC_freq, freq_word, freq_word, index);
-    P_LOG_DEBUG("phase: %d value: %d(%#x) write to dds index: %d", config.m_DAC_Phase, phase_word, phase_word, index);
-    P_LOG_DEBUG("amp: %d value: %d(%#x) write to dds index: %d", config.m_DAC_AMP, amp_word, amp_word, index);
+    P_LOG_DEBUG("freq: %lf value: %d(%#x) write to dds index: %d", config.m_DAC_freq, freq_word, freq_word, index);
+    P_LOG_DEBUG("phase: %lf value: %d(%#x) write to dds index: %d", config.m_DAC_Phase, phase_word, phase_word, index);
+    P_LOG_DEBUG("amp: %lf value: %d(%#x) write to dds index: %d", config.m_DAC_AMP, amp_word, amp_word, index);
 
     phych = dac_localch_to_phych(local_ch);
 
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_freq[index], freq_word);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_phase[index], phase_word);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_amp[index], amp_word);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_en[index], 0);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_en[index], 1);
+    xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_en[index], 0);
+}
+
+void qa_qcs520_dac_config_rf(uint32_t logical_ch, DACDDSConfig_t cfg, uint64_t *dac_freq_output)
+{
+    // QCS520芯片需要配置RF寄存器, 以便将DDS输出频率转换为射频输出频率
+    // 此处的通道应传入射频模块的单卡逻辑通道, 需进行转换
+    uint32_t regVal[3] = {0};
+    switch (logical_ch)
+    {
+    case 1:
+        rf_link_ctrl_reg_val_gen(0, cfg.m_DAC_freq, cfg.m_DAC_ATTEN, regVal, dac_freq_output);
+        qcs520_write_rf_reg(C_RF_CARD_0_BASEADDR, regVal);
+        break;
+    case 5:
+        rf_link_ctrl_reg_val_gen(1, cfg.m_DAC_freq, cfg.m_DAC_ATTEN, regVal, dac_freq_output);
+        qcs520_write_rf_reg(C_RF_CARD_0_BASEADDR, regVal);
+        break;
+    case 2:
+        rf_link_ctrl_reg_val_gen(0, cfg.m_DAC_freq, cfg.m_DAC_ATTEN, regVal, dac_freq_output);
+        qcs520_write_rf_reg(C_RF_CARD_1_BASEADDR, regVal);
+        break;
+    case 6:
+        rf_link_ctrl_reg_val_gen(1, cfg.m_DAC_freq, cfg.m_DAC_ATTEN, regVal, dac_freq_output);
+        qcs520_write_rf_reg(C_RF_CARD_1_BASEADDR, regVal);
+        break;
+    default:
+        P_LOG_ERROR("no suppurt ch: %d\r\n", logical_ch);
+        break;
+    }
+}
+
+void qa_dac_dds_config_with_rf(uint32_t logical_ch, uint32_t index, DACDDSConfig_t cfg)
+{
+    uint8_t chip_id, local_ch;
+    get_qa_out_route(logical_ch, &chip_id, &local_ch);
+    P_LOG_DEBUG("==========================================");
+    P_LOG_DEBUG("Analize physcial ch: %d, to chip: %d, local ch:%d", logical_ch, chip_id, local_ch);
+
+    uint32_t freq_word, phase_word, amp_word, phych;
+    P_LOG_DEBUG("QA: Set chip: %d dac ch: %d dds config.", chip_id, local_ch);
+
+    qa_dac_start_stop_play(logical_ch, 0); // 停止输出
+    PcieBoardInfo *board_info;
+    board_info = get_pcie_board_info();
+    P_LOG_DEBUG("Slave card %ld QA DAC sample rate %ld", chip_id, board_info->qa_board_dac_sample_freq[chip_id]);
+    uint64_t dac_freq_output = 0;
+    qa_qcs520_dac_config_rf(logical_ch, cfg, &dac_freq_output);
+    double freqTemp = (double)dac_freq_output * pow(2, 25);
+    freq_word = (uint32_t)(freqTemp / board_info->qa_board_dac_sample_freq[chip_id]);
+    phase_word = (uint32_t)(cfg.m_DAC_Phase / 360 * pow(2, 25));
+    amp_word = (uint32_t)(cfg.m_DAC_AMP * pow(2, 32));
+
+    P_LOG_DEBUG("freq: %ld value: %d(%#x) write to dds index: %d", dac_freq_output, freq_word, freq_word, index);
+    P_LOG_DEBUG("phase: %lf value: %d(%#x) write to dds index: %d", cfg.m_DAC_Phase, phase_word, phase_word, index);
+    P_LOG_DEBUG("amp: %lf value: %d(%#x) write to dds index: %d", cfg.m_DAC_AMP, amp_word, amp_word, index);
+    phych = dac_localch_to_phych(local_ch);
+    P_LOG_DEBUG("==========================================");
     xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_freq[index], freq_word);
     xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_phase[index], phase_word);
     xdma_write_user_space(chip_id, s_QAUserRegs.m_DAC_config_reg[phych].m_dac_amp[index], amp_word);

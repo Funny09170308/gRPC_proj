@@ -5,7 +5,6 @@
 #include "../../device_info.h"
 #include "../common_func.h"
 
-
 // ============ XDMA-user space偏移地址 ============//
 #define SYSTEM_CONFIG_BASE 0x0000
 #define DAC_CONFIG_BASE 0x0400
@@ -110,9 +109,10 @@ extern "C"
 
     typedef struct
     {
-        float m_DAC_freq;
-        float m_DAC_Phase;
-        float m_DAC_AMP;
+        double m_DAC_freq;
+        double m_DAC_Phase;
+        double m_DAC_AMP;
+        double m_DAC_ATTEN;
     } DACDDSConfig_t;
 
     typedef struct
@@ -144,6 +144,7 @@ extern "C"
     void qa_trigger_source_ctrl(uint32_t logical_ch, uint32_t source);
     /// @brief dac dds配置
     void qa_dac_dds_config(uint32_t logical_ch, uint32_t index, DACDDSConfig_t config);
+    void qa_dac_dds_config_with_rf(uint32_t logical_ch, uint32_t index, DACDDSConfig_t cfg);
     /// @brief dac播放参数
     void qa_dac_play_param(uint32_t logical_ch, DACDDSPlayParam_t param);
     /// @brief dac启停
@@ -164,6 +165,9 @@ extern "C"
     int qa_get_ddr_data(uint32_t logical_ch, uint64_t getLength, uint8_t *buffer);
     /// @brief 软触发
     void qa_soft_trig_signal(uint32_t logical_ch);
+    void qa_qcs520_dac_config_rf(uint32_t logical_ch, DACDDSConfig_t cfg, uint64_t *dac_freq_output);
+    void qcs520_power_on(uint32_t baseAddr);
+    void qcs520_clk_init(uint32_t baseAddr, uint32_t clkSel, double clkIn);
 
     int qa_get_sample_state(uint32_t logical_ch);
     int qa_get_demo_state(uint32_t logical_ch);

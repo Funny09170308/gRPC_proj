@@ -292,6 +292,36 @@ struct SetDACPlayParamRequestDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SetDACPlayParamRequestDefaultTypeInternal _SetDACPlayParamRequest_default_instance_;
 
+inline constexpr SetDACDDSConfigWithRFRequest::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : logicch_{0u},
+        index_{0u},
+        dacfreq_{0},
+        dacphase_{0},
+        dacamp_{0},
+        atten_{0},
+        _cached_size_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR SetDACDDSConfigWithRFRequest::SetDACDDSConfigWithRFRequest(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct SetDACDDSConfigWithRFRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SetDACDDSConfigWithRFRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SetDACDDSConfigWithRFRequestDefaultTypeInternal() {}
+  union {
+    SetDACDDSConfigWithRFRequest _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SetDACDDSConfigWithRFRequestDefaultTypeInternal _SetDACDDSConfigWithRFRequest_default_instance_;
+
 inline constexpr SetDACDDSConfigRequest::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : logicch_{0u},
@@ -320,6 +350,33 @@ struct SetDACDDSConfigRequestDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SetDACDDSConfigRequestDefaultTypeInternal _SetDACDDSConfigRequest_default_instance_;
+
+inline constexpr SetAWGWaveParamRequest::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : freqout_{0},
+        atten_{0},
+        logicch_{0u},
+        _cached_size_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR SetAWGWaveParamRequest::SetAWGWaveParamRequest(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct SetAWGWaveParamRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SetAWGWaveParamRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SetAWGWaveParamRequestDefaultTypeInternal() {}
+  union {
+    SetAWGWaveParamRequest _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SetAWGWaveParamRequestDefaultTypeInternal _SetAWGWaveParamRequest_default_instance_;
 
 inline constexpr SetADCStartStopRequest::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -1051,6 +1108,20 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::silicon_based::GetDACDDSConfigResponse, _impl_.dacphase_),
         PROTOBUF_FIELD_OFFSET(::silicon_based::GetDACDDSConfigResponse, _impl_.dacamp_),
         ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetDACDDSConfigWithRFRequest, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetDACDDSConfigWithRFRequest, _impl_.logicch_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetDACDDSConfigWithRFRequest, _impl_.index_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetDACDDSConfigWithRFRequest, _impl_.dacfreq_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetDACDDSConfigWithRFRequest, _impl_.dacphase_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetDACDDSConfigWithRFRequest, _impl_.dacamp_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetDACDDSConfigWithRFRequest, _impl_.atten_),
+        ~0u,  // no _has_bits_
         PROTOBUF_FIELD_OFFSET(::silicon_based::SetDACPlayParamRequest, _internal_metadata_),
         ~0u,  // no _extensions_
         ~0u,  // no _oneof_case_
@@ -1361,6 +1432,17 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::silicon_based::SetVerifyAttenRequest, _impl_.freqout_),
         PROTOBUF_FIELD_OFFSET(::silicon_based::SetVerifyAttenRequest, _impl_.amp_),
         ~0u,  // no _has_bits_
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetAWGWaveParamRequest, _internal_metadata_),
+        ~0u,  // no _extensions_
+        ~0u,  // no _oneof_case_
+        ~0u,  // no _weak_field_map_
+        ~0u,  // no _inlined_string_donated_
+        ~0u,  // no _split_
+        ~0u,  // no sizeof(Split)
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetAWGWaveParamRequest, _impl_.logicch_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetAWGWaveParamRequest, _impl_.freqout_),
+        PROTOBUF_FIELD_OFFSET(::silicon_based::SetAWGWaveParamRequest, _impl_.atten_),
+        ~0u,  // no _has_bits_
         PROTOBUF_FIELD_OFFSET(::silicon_based::SetInternelDelayTickRequest, _internal_metadata_),
         ~0u,  // no _extensions_
         ~0u,  // no _oneof_case_
@@ -1380,38 +1462,40 @@ static const ::_pbi::MigrationSchema
         {19, -1, -1, sizeof(::silicon_based::SetDACDDSConfigRequest)},
         {32, -1, -1, sizeof(::silicon_based::GetDACDDSConfigRequest)},
         {41, -1, -1, sizeof(::silicon_based::GetDACDDSConfigResponse)},
-        {52, -1, -1, sizeof(::silicon_based::SetDACPlayParamRequest)},
-        {65, -1, -1, sizeof(::silicon_based::GetDACPlayParamRequest)},
-        {74, -1, -1, sizeof(::silicon_based::GetDACPlayParamResponse)},
-        {86, -1, -1, sizeof(::silicon_based::SetDACStartStopRequest)},
-        {96, -1, -1, sizeof(::silicon_based::GetDACStartStopRequest)},
-        {105, -1, -1, sizeof(::silicon_based::GetDACStartStopResponse)},
-        {114, -1, -1, sizeof(::silicon_based::SetSampleParamRequest)},
-        {126, -1, -1, sizeof(::silicon_based::GetSampleParamRequest)},
-        {135, -1, -1, sizeof(::silicon_based::GetSampleParamResponse)},
-        {146, -1, -1, sizeof(::silicon_based::SetSampleStartStopRequest)},
-        {156, -1, -1, sizeof(::silicon_based::GetSampleStartStopRequest)},
-        {165, -1, -1, sizeof(::silicon_based::GetSampleStartStopResponse)},
-        {174, -1, -1, sizeof(::silicon_based::SetADCConfigRequest)},
-        {186, -1, -1, sizeof(::silicon_based::GetADCConfigRequest)},
-        {195, -1, -1, sizeof(::silicon_based::GetADCConfigResponse)},
-        {205, -1, -1, sizeof(::silicon_based::SetADCPlayParamRequest)},
-        {218, -1, -1, sizeof(::silicon_based::GetADCPlayParamRequest)},
-        {227, -1, -1, sizeof(::silicon_based::GetADCPlayParamResponse)},
-        {239, -1, -1, sizeof(::silicon_based::SetADCStartStopRequest)},
-        {249, -1, -1, sizeof(::silicon_based::GetADCStartStopRequest)},
-        {258, -1, -1, sizeof(::silicon_based::GetADCStartStopResponse)},
-        {267, -1, -1, sizeof(::silicon_based::GetSampleStateRequest)},
-        {276, -1, -1, sizeof(::silicon_based::GetDemodeStateRequest)},
-        {285, -1, -1, sizeof(::silicon_based::SetDigitalAttenRequest)},
-        {295, -1, -1, sizeof(::silicon_based::SetDACRFAttenRequest)},
-        {305, -1, -1, sizeof(::silicon_based::GetDACRFAttenRequest)},
-        {314, -1, -1, sizeof(::silicon_based::GetDACRFAttenResponse)},
-        {323, -1, -1, sizeof(::silicon_based::GetADCRFAttenRequest)},
-        {332, -1, -1, sizeof(::silicon_based::GetADCRFAttenResponse)},
-        {341, -1, -1, sizeof(::silicon_based::SetADCRFAttenRequest)},
-        {351, -1, -1, sizeof(::silicon_based::SetVerifyAttenRequest)},
-        {362, -1, -1, sizeof(::silicon_based::SetInternelDelayTickRequest)},
+        {52, -1, -1, sizeof(::silicon_based::SetDACDDSConfigWithRFRequest)},
+        {66, -1, -1, sizeof(::silicon_based::SetDACPlayParamRequest)},
+        {79, -1, -1, sizeof(::silicon_based::GetDACPlayParamRequest)},
+        {88, -1, -1, sizeof(::silicon_based::GetDACPlayParamResponse)},
+        {100, -1, -1, sizeof(::silicon_based::SetDACStartStopRequest)},
+        {110, -1, -1, sizeof(::silicon_based::GetDACStartStopRequest)},
+        {119, -1, -1, sizeof(::silicon_based::GetDACStartStopResponse)},
+        {128, -1, -1, sizeof(::silicon_based::SetSampleParamRequest)},
+        {140, -1, -1, sizeof(::silicon_based::GetSampleParamRequest)},
+        {149, -1, -1, sizeof(::silicon_based::GetSampleParamResponse)},
+        {160, -1, -1, sizeof(::silicon_based::SetSampleStartStopRequest)},
+        {170, -1, -1, sizeof(::silicon_based::GetSampleStartStopRequest)},
+        {179, -1, -1, sizeof(::silicon_based::GetSampleStartStopResponse)},
+        {188, -1, -1, sizeof(::silicon_based::SetADCConfigRequest)},
+        {200, -1, -1, sizeof(::silicon_based::GetADCConfigRequest)},
+        {209, -1, -1, sizeof(::silicon_based::GetADCConfigResponse)},
+        {219, -1, -1, sizeof(::silicon_based::SetADCPlayParamRequest)},
+        {232, -1, -1, sizeof(::silicon_based::GetADCPlayParamRequest)},
+        {241, -1, -1, sizeof(::silicon_based::GetADCPlayParamResponse)},
+        {253, -1, -1, sizeof(::silicon_based::SetADCStartStopRequest)},
+        {263, -1, -1, sizeof(::silicon_based::GetADCStartStopRequest)},
+        {272, -1, -1, sizeof(::silicon_based::GetADCStartStopResponse)},
+        {281, -1, -1, sizeof(::silicon_based::GetSampleStateRequest)},
+        {290, -1, -1, sizeof(::silicon_based::GetDemodeStateRequest)},
+        {299, -1, -1, sizeof(::silicon_based::SetDigitalAttenRequest)},
+        {309, -1, -1, sizeof(::silicon_based::SetDACRFAttenRequest)},
+        {319, -1, -1, sizeof(::silicon_based::GetDACRFAttenRequest)},
+        {328, -1, -1, sizeof(::silicon_based::GetDACRFAttenResponse)},
+        {337, -1, -1, sizeof(::silicon_based::GetADCRFAttenRequest)},
+        {346, -1, -1, sizeof(::silicon_based::GetADCRFAttenResponse)},
+        {355, -1, -1, sizeof(::silicon_based::SetADCRFAttenRequest)},
+        {365, -1, -1, sizeof(::silicon_based::SetVerifyAttenRequest)},
+        {376, -1, -1, sizeof(::silicon_based::SetAWGWaveParamRequest)},
+        {387, -1, -1, sizeof(::silicon_based::SetInternelDelayTickRequest)},
 };
 static const ::_pb::Message* const file_default_instances[] = {
     &::silicon_based::_SetTrigSourRequest_default_instance_._instance,
@@ -1419,6 +1503,7 @@ static const ::_pb::Message* const file_default_instances[] = {
     &::silicon_based::_SetDACDDSConfigRequest_default_instance_._instance,
     &::silicon_based::_GetDACDDSConfigRequest_default_instance_._instance,
     &::silicon_based::_GetDACDDSConfigResponse_default_instance_._instance,
+    &::silicon_based::_SetDACDDSConfigWithRFRequest_default_instance_._instance,
     &::silicon_based::_SetDACPlayParamRequest_default_instance_._instance,
     &::silicon_based::_GetDACPlayParamRequest_default_instance_._instance,
     &::silicon_based::_GetDACPlayParamResponse_default_instance_._instance,
@@ -1450,6 +1535,7 @@ static const ::_pb::Message* const file_default_instances[] = {
     &::silicon_based::_GetADCRFAttenResponse_default_instance_._instance,
     &::silicon_based::_SetADCRFAttenRequest_default_instance_._instance,
     &::silicon_based::_SetVerifyAttenRequest_default_instance_._instance,
+    &::silicon_based::_SetAWGWaveParamRequest_default_instance_._instance,
     &::silicon_based::_SetInternelDelayTickRequest_default_instance_._instance,
 };
 const char descriptor_table_protodef_qa_5fcmd_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
@@ -1463,118 +1549,128 @@ const char descriptor_table_protodef_qa_5fcmd_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "CAMP\030\005 \001(\002\")\n\026GetDACDDSConfigRequest\022\017\n\007"
     "logicCh\030\001 \001(\r\"L\n\027GetDACDDSConfigResponse"
     "\022\017\n\007DACFreq\030\001 \003(\002\022\020\n\010DACPhase\030\002 \003(\002\022\016\n\006D"
-    "ACAMP\030\003 \003(\002\"r\n\026SetDACPlayParamRequest\022\017\n"
+    "ACAMP\030\003 \003(\002\"\200\001\n\034SetDACDDSConfigWithRFReq"
+    "uest\022\017\n\007logicCh\030\001 \001(\r\022\r\n\005index\030\002 \001(\r\022\017\n\007"
+    "DACFreq\030\003 \001(\002\022\020\n\010DACPhase\030\004 \001(\002\022\016\n\006DACAM"
+    "P\030\005 \001(\002\022\r\n\005atten\030\006 \001(\002\"r\n\026SetDACPlayPara"
+    "mRequest\022\017\n\007logicCh\030\001 \001(\r\022\017\n\007dataLen\030\002 \001"
+    "(\r\022\021\n\tplayTimes\030\003 \001(\r\022\021\n\tplayDelay\030\004 \001(\r"
+    "\022\020\n\010playMode\030\005 \001(\r\")\n\026GetDACPlayParamReq"
+    "uest\022\017\n\007logicCh\030\001 \001(\r\"b\n\027GetDACPlayParam"
+    "Response\022\017\n\007dataLen\030\001 \001(\r\022\021\n\tplayTimes\030\002"
+    " \001(\r\022\021\n\tplayDelay\030\003 \001(\r\022\020\n\010playMode\030\004 \001("
+    "\r\";\n\026SetDACStartStopRequest\022\017\n\007logicCh\030\001"
+    " \001(\r\022\020\n\010chEnable\030\002 \001(\r\")\n\026GetDACStartSto"
+    "pRequest\022\017\n\007logicCh\030\001 \001(\r\"+\n\027GetDACStart"
+    "StopResponse\022\020\n\010chEnable\030\001 \001(\r\"f\n\025SetSam"
+    "pleParamRequest\022\017\n\007logicCh\030\001 \001(\r\022\024\n\014samp"
+    "leLength\030\002 \001(\r\022\023\n\013sampleDelay\030\003 \001(\r\022\021\n\ts"
+    "ampleNum\030\004 \001(\r\"(\n\025GetSampleParamRequest\022"
+    "\017\n\007logicCh\030\001 \001(\r\"V\n\026GetSampleParamRespon"
+    "se\022\024\n\014sampleLength\030\001 \001(\r\022\023\n\013sampleDelay\030"
+    "\002 \001(\r\022\021\n\tsampleNum\030\003 \001(\r\">\n\031SetSampleSta"
+    "rtStopRequest\022\017\n\007logicCh\030\001 \001(\r\022\020\n\010chEnab"
+    "le\030\002 \001(\r\",\n\031GetSampleStartStopRequest\022\017\n"
+    "\007logicCh\030\001 \001(\r\".\n\032GetSampleStartStopResp"
+    "onse\022\020\n\010chEnable\030\001 \001(\r\"X\n\023SetADCConfigRe"
+    "quest\022\017\n\007logicCh\030\001 \001(\r\022\r\n\005index\030\002 \001(\r\022\017\n"
+    "\007ADCFreq\030\003 \001(\002\022\020\n\010ADCPhase\030\004 \001(\002\"&\n\023GetA"
+    "DCConfigRequest\022\017\n\007logicCh\030\001 \001(\r\"9\n\024GetA"
+    "DCConfigResponse\022\017\n\007ADCFreq\030\001 \003(\002\022\020\n\010ADC"
+    "Phase\030\002 \003(\002\"r\n\026SetADCPlayParamRequest\022\017\n"
     "\007logicCh\030\001 \001(\r\022\017\n\007dataLen\030\002 \001(\r\022\021\n\tplayT"
     "imes\030\003 \001(\r\022\021\n\tplayDelay\030\004 \001(\r\022\020\n\010playMod"
-    "e\030\005 \001(\r\")\n\026GetDACPlayParamRequest\022\017\n\007log"
-    "icCh\030\001 \001(\r\"b\n\027GetDACPlayParamResponse\022\017\n"
+    "e\030\005 \001(\r\")\n\026GetADCPlayParamRequest\022\017\n\007log"
+    "icCh\030\001 \001(\r\"b\n\027GetADCPlayParamResponse\022\017\n"
     "\007dataLen\030\001 \001(\r\022\021\n\tplayTimes\030\002 \001(\r\022\021\n\tpla"
-    "yDelay\030\003 \001(\r\022\020\n\010playMode\030\004 \001(\r\";\n\026SetDAC"
+    "yDelay\030\003 \001(\r\022\020\n\010playMode\030\004 \001(\r\";\n\026SetADC"
     "StartStopRequest\022\017\n\007logicCh\030\001 \001(\r\022\020\n\010chE"
-    "nable\030\002 \001(\r\")\n\026GetDACStartStopRequest\022\017\n"
-    "\007logicCh\030\001 \001(\r\"+\n\027GetDACStartStopRespons"
-    "e\022\020\n\010chEnable\030\001 \001(\r\"f\n\025SetSampleParamReq"
-    "uest\022\017\n\007logicCh\030\001 \001(\r\022\024\n\014sampleLength\030\002 "
-    "\001(\r\022\023\n\013sampleDelay\030\003 \001(\r\022\021\n\tsampleNum\030\004 "
-    "\001(\r\"(\n\025GetSampleParamRequest\022\017\n\007logicCh\030"
-    "\001 \001(\r\"V\n\026GetSampleParamResponse\022\024\n\014sampl"
-    "eLength\030\001 \001(\r\022\023\n\013sampleDelay\030\002 \001(\r\022\021\n\tsa"
-    "mpleNum\030\003 \001(\r\">\n\031SetSampleStartStopReque"
-    "st\022\017\n\007logicCh\030\001 \001(\r\022\020\n\010chEnable\030\002 \001(\r\",\n"
-    "\031GetSampleStartStopRequest\022\017\n\007logicCh\030\001 "
-    "\001(\r\".\n\032GetSampleStartStopResponse\022\020\n\010chE"
-    "nable\030\001 \001(\r\"X\n\023SetADCConfigRequest\022\017\n\007lo"
-    "gicCh\030\001 \001(\r\022\r\n\005index\030\002 \001(\r\022\017\n\007ADCFreq\030\003 "
-    "\001(\002\022\020\n\010ADCPhase\030\004 \001(\002\"&\n\023GetADCConfigReq"
-    "uest\022\017\n\007logicCh\030\001 \001(\r\"9\n\024GetADCConfigRes"
-    "ponse\022\017\n\007ADCFreq\030\001 \003(\002\022\020\n\010ADCPhase\030\002 \003(\002"
-    "\"r\n\026SetADCPlayParamRequest\022\017\n\007logicCh\030\001 "
-    "\001(\r\022\017\n\007dataLen\030\002 \001(\r\022\021\n\tplayTimes\030\003 \001(\r\022"
-    "\021\n\tplayDelay\030\004 \001(\r\022\020\n\010playMode\030\005 \001(\r\")\n\026"
-    "GetADCPlayParamRequest\022\017\n\007logicCh\030\001 \001(\r\""
-    "b\n\027GetADCPlayParamResponse\022\017\n\007dataLen\030\001 "
-    "\001(\r\022\021\n\tplayTimes\030\002 \001(\r\022\021\n\tplayDelay\030\003 \001("
-    "\r\022\020\n\010playMode\030\004 \001(\r\";\n\026SetADCStartStopRe"
-    "quest\022\017\n\007logicCh\030\001 \001(\r\022\020\n\010chEnable\030\002 \001(\r"
-    "\")\n\026GetADCStartStopRequest\022\017\n\007logicCh\030\001 "
-    "\001(\r\"+\n\027GetADCStartStopResponse\022\020\n\010chEnab"
-    "le\030\001 \001(\r\"(\n\025GetSampleStateRequest\022\017\n\007log"
-    "icCh\030\001 \001(\r\"(\n\025GetDemodeStateRequest\022\017\n\007l"
-    "ogicCh\030\001 \001(\r\";\n\026SetDigitalAttenRequest\022\017"
-    "\n\007logicCh\030\001 \001(\r\022\020\n\010attenVal\030\002 \001(\r\"9\n\024Set"
-    "DACRFAttenRequest\022\017\n\007logicCh\030\001 \001(\r\022\020\n\010at"
-    "tenVal\030\002 \001(\002\"\'\n\024GetDACRFAttenRequest\022\017\n\007"
-    "logicCh\030\001 \001(\r\")\n\025GetDACRFAttenResponse\022\020"
-    "\n\010attenVal\030\001 \001(\002\"\'\n\024GetADCRFAttenRequest"
-    "\022\017\n\007logicCh\030\001 \001(\r\")\n\025GetADCRFAttenRespon"
-    "se\022\020\n\010attenVal\030\001 \001(\002\"9\n\024SetADCRFAttenReq"
-    "uest\022\017\n\007logicCh\030\001 \001(\r\022\020\n\010attenVal\030\002 \001(\002\""
-    "F\n\025SetVerifyAttenRequest\022\017\n\007logicCh\030\001 \001("
-    "\r\022\017\n\007freqOut\030\002 \001(\002\022\013\n\003amp\030\003 \001(\002\"Z\n\033SetIn"
-    "ternelDelayTickRequest\022\017\n\007logicCh\030\001 \001(\r\022"
-    "\024\n\014ADCDelayTick\030\002 \001(\r\022\024\n\014DACDelayTick\030\003 "
-    "\001(\r2\225\023\n\014QACMDService\022N\n\013SetTrigSour\022!.si"
-    "licon_based.SetTrigSourRequest\032\034.silicon"
-    "_based.ParamResponse\022N\n\013SetSoftTrig\022!.si"
-    "licon_based.SetSoftTrigRequest\032\034.silicon"
-    "_based.ParamResponse\022V\n\017SetDACDDSConfig\022"
-    "%.silicon_based.SetDACDDSConfigRequest\032\034"
-    ".silicon_based.ParamResponse\022`\n\017GetDACDD"
-    "SConfig\022%.silicon_based.GetDACDDSConfigR"
-    "equest\032&.silicon_based.GetDACDDSConfigRe"
-    "sponse\022V\n\017SetDACPlayParam\022%.silicon_base"
-    "d.SetDACPlayParamRequest\032\034.silicon_based"
-    ".ParamResponse\022`\n\017GetDACPlayParam\022%.sili"
-    "con_based.GetDACPlayParamRequest\032&.silic"
-    "on_based.GetDACPlayParamResponse\022V\n\017SetD"
-    "ACStartStop\022%.silicon_based.SetDACStartS"
-    "topRequest\032\034.silicon_based.ParamResponse"
-    "\022`\n\017GetDACStartStop\022%.silicon_based.GetD"
-    "ACStartStopRequest\032&.silicon_based.GetDA"
-    "CStartStopResponse\022T\n\016SetSampleParam\022$.s"
-    "ilicon_based.SetSampleParamRequest\032\034.sil"
-    "icon_based.ParamResponse\022]\n\016GetSamplePar"
-    "am\022$.silicon_based.GetSampleParamRequest"
-    "\032%.silicon_based.GetSampleParamResponse\022"
-    "\\\n\022SetSampleStartStop\022(.silicon_based.Se"
-    "tSampleStartStopRequest\032\034.silicon_based."
-    "ParamResponse\022i\n\022GetSampleStartStop\022(.si"
-    "licon_based.GetSampleStartStopRequest\032)."
-    "silicon_based.GetSampleStartStopResponse"
-    "\022P\n\014SetADCConfig\022\".silicon_based.SetADCC"
-    "onfigRequest\032\034.silicon_based.ParamRespon"
-    "se\022W\n\014GetADCConfig\022\".silicon_based.GetAD"
-    "CConfigRequest\032#.silicon_based.GetADCCon"
-    "figResponse\022V\n\017SetADCPlayParam\022%.silicon"
-    "_based.SetADCPlayParamRequest\032\034.silicon_"
-    "based.ParamResponse\022`\n\017GetADCPlayParam\022%"
-    ".silicon_based.GetADCPlayParamRequest\032&."
-    "silicon_based.GetADCPlayParamResponse\022V\n"
-    "\017SetADCStartStop\022%.silicon_based.SetADCS"
-    "tartStopRequest\032\034.silicon_based.ParamRes"
-    "ponse\022`\n\017GetADCStartStop\022%.silicon_based"
-    ".GetADCStartStopRequest\032&.silicon_based."
-    "GetADCStartStopResponse\022V\n\017SetDigitalAtt"
-    "en\022%.silicon_based.SetDigitalAttenReques"
-    "t\032\034.silicon_based.ParamResponse\022R\n\rSetDA"
-    "CRFAtten\022#.silicon_based.SetDACRFAttenRe"
-    "quest\032\034.silicon_based.ParamResponse\022Z\n\rG"
-    "etDACRFAtten\022#.silicon_based.GetDACRFAtt"
-    "enRequest\032$.silicon_based.GetDACRFAttenR"
-    "esponse\022R\n\rSetADCRFAtten\022#.silicon_based"
-    ".SetADCRFAttenRequest\032\034.silicon_based.Pa"
-    "ramResponse\022Z\n\rGetADCRFAtten\022#.silicon_b"
-    "ased.GetADCRFAttenRequest\032$.silicon_base"
-    "d.GetADCRFAttenResponse\022T\n\016SetVerifyAtte"
-    "n\022$.silicon_based.SetVerifyAttenRequest\032"
-    "\034.silicon_based.ParamResponse\022T\n\016GetSamp"
-    "leState\022$.silicon_based.GetSampleStateRe"
-    "quest\032\034.silicon_based.ParamResponse\022T\n\016G"
-    "etDemodeState\022$.silicon_based.GetDemodeS"
-    "tateRequest\032\034.silicon_based.ParamRespons"
-    "e\022`\n\024SetInternelDelayTick\022*.silicon_base"
-    "d.SetInternelDelayTickRequest\032\034.silicon_"
-    "based.ParamResponseb\006proto3"
+    "nable\030\002 \001(\r\")\n\026GetADCStartStopRequest\022\017\n"
+    "\007logicCh\030\001 \001(\r\"+\n\027GetADCStartStopRespons"
+    "e\022\020\n\010chEnable\030\001 \001(\r\"(\n\025GetSampleStateReq"
+    "uest\022\017\n\007logicCh\030\001 \001(\r\"(\n\025GetDemodeStateR"
+    "equest\022\017\n\007logicCh\030\001 \001(\r\";\n\026SetDigitalAtt"
+    "enRequest\022\017\n\007logicCh\030\001 \001(\r\022\020\n\010attenVal\030\002"
+    " \001(\r\"9\n\024SetDACRFAttenRequest\022\017\n\007logicCh\030"
+    "\001 \001(\r\022\020\n\010attenVal\030\002 \001(\002\"\'\n\024GetDACRFAtten"
+    "Request\022\017\n\007logicCh\030\001 \001(\r\")\n\025GetDACRFAtte"
+    "nResponse\022\020\n\010attenVal\030\001 \001(\002\"\'\n\024GetADCRFA"
+    "ttenRequest\022\017\n\007logicCh\030\001 \001(\r\")\n\025GetADCRF"
+    "AttenResponse\022\020\n\010attenVal\030\001 \001(\002\"9\n\024SetAD"
+    "CRFAttenRequest\022\017\n\007logicCh\030\001 \001(\r\022\020\n\010atte"
+    "nVal\030\002 \001(\002\"F\n\025SetVerifyAttenRequest\022\017\n\007l"
+    "ogicCh\030\001 \001(\r\022\017\n\007freqOut\030\002 \001(\002\022\013\n\003amp\030\003 \001"
+    "(\002\"I\n\026SetAWGWaveParamRequest\022\017\n\007logicCh\030"
+    "\001 \001(\r\022\017\n\007freqOut\030\002 \001(\001\022\r\n\005atten\030\003 \001(\001\"Z\n"
+    "\033SetInternelDelayTickRequest\022\017\n\007logicCh\030"
+    "\001 \001(\r\022\024\n\014ADCDelayTick\030\002 \001(\r\022\024\n\014DACDelayT"
+    "ick\030\003 \001(\r2\321\024\n\014QACMDService\022N\n\013SetTrigSou"
+    "r\022!.silicon_based.SetTrigSourRequest\032\034.s"
+    "ilicon_based.ParamResponse\022N\n\013SetSoftTri"
+    "g\022!.silicon_based.SetSoftTrigRequest\032\034.s"
+    "ilicon_based.ParamResponse\022V\n\017SetDACDDSC"
+    "onfig\022%.silicon_based.SetDACDDSConfigReq"
+    "uest\032\034.silicon_based.ParamResponse\022`\n\017Ge"
+    "tDACDDSConfig\022%.silicon_based.GetDACDDSC"
+    "onfigRequest\032&.silicon_based.GetDACDDSCo"
+    "nfigResponse\022b\n\025SetDACDDSConfigWithRF\022+."
+    "silicon_based.SetDACDDSConfigWithRFReque"
+    "st\032\034.silicon_based.ParamResponse\022V\n\017SetD"
+    "ACPlayParam\022%.silicon_based.SetDACPlayPa"
+    "ramRequest\032\034.silicon_based.ParamResponse"
+    "\022`\n\017GetDACPlayParam\022%.silicon_based.GetD"
+    "ACPlayParamRequest\032&.silicon_based.GetDA"
+    "CPlayParamResponse\022V\n\017SetDACStartStop\022%."
+    "silicon_based.SetDACStartStopRequest\032\034.s"
+    "ilicon_based.ParamResponse\022`\n\017GetDACStar"
+    "tStop\022%.silicon_based.GetDACStartStopReq"
+    "uest\032&.silicon_based.GetDACStartStopResp"
+    "onse\022T\n\016SetSampleParam\022$.silicon_based.S"
+    "etSampleParamRequest\032\034.silicon_based.Par"
+    "amResponse\022]\n\016GetSampleParam\022$.silicon_b"
+    "ased.GetSampleParamRequest\032%.silicon_bas"
+    "ed.GetSampleParamResponse\022\\\n\022SetSampleSt"
+    "artStop\022(.silicon_based.SetSampleStartSt"
+    "opRequest\032\034.silicon_based.ParamResponse\022"
+    "i\n\022GetSampleStartStop\022(.silicon_based.Ge"
+    "tSampleStartStopRequest\032).silicon_based."
+    "GetSampleStartStopResponse\022P\n\014SetADCConf"
+    "ig\022\".silicon_based.SetADCConfigRequest\032\034"
+    ".silicon_based.ParamResponse\022W\n\014GetADCCo"
+    "nfig\022\".silicon_based.GetADCConfigRequest"
+    "\032#.silicon_based.GetADCConfigResponse\022V\n"
+    "\017SetADCPlayParam\022%.silicon_based.SetADCP"
+    "layParamRequest\032\034.silicon_based.ParamRes"
+    "ponse\022`\n\017GetADCPlayParam\022%.silicon_based"
+    ".GetADCPlayParamRequest\032&.silicon_based."
+    "GetADCPlayParamResponse\022V\n\017SetADCStartSt"
+    "op\022%.silicon_based.SetADCStartStopReques"
+    "t\032\034.silicon_based.ParamResponse\022`\n\017GetAD"
+    "CStartStop\022%.silicon_based.GetADCStartSt"
+    "opRequest\032&.silicon_based.GetADCStartSto"
+    "pResponse\022V\n\017SetDigitalAtten\022%.silicon_b"
+    "ased.SetDigitalAttenRequest\032\034.silicon_ba"
+    "sed.ParamResponse\022R\n\rSetDACRFAtten\022#.sil"
+    "icon_based.SetDACRFAttenRequest\032\034.silico"
+    "n_based.ParamResponse\022Z\n\rGetDACRFAtten\022#"
+    ".silicon_based.GetDACRFAttenRequest\032$.si"
+    "licon_based.GetDACRFAttenResponse\022R\n\rSet"
+    "ADCRFAtten\022#.silicon_based.SetADCRFAtten"
+    "Request\032\034.silicon_based.ParamResponse\022Z\n"
+    "\rGetADCRFAtten\022#.silicon_based.GetADCRFA"
+    "ttenRequest\032$.silicon_based.GetADCRFAtte"
+    "nResponse\022T\n\016SetVerifyAtten\022$.silicon_ba"
+    "sed.SetVerifyAttenRequest\032\034.silicon_base"
+    "d.ParamResponse\022V\n\017SetAWGWaveParam\022%.sil"
+    "icon_based.SetAWGWaveParamRequest\032\034.sili"
+    "con_based.ParamResponse\022T\n\016GetSampleStat"
+    "e\022$.silicon_based.GetSampleStateRequest\032"
+    "\034.silicon_based.ParamResponse\022T\n\016GetDemo"
+    "deState\022$.silicon_based.GetDemodeStateRe"
+    "quest\032\034.silicon_based.ParamResponse\022`\n\024S"
+    "etInternelDelayTick\022*.silicon_based.SetI"
+    "nternelDelayTickRequest\032\034.silicon_based."
+    "ParamResponseb\006proto3"
 };
 static const ::_pbi::DescriptorTable* const descriptor_table_qa_5fcmd_2eproto_deps[1] =
     {
@@ -1584,13 +1680,13 @@ static ::absl::once_flag descriptor_table_qa_5fcmd_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_qa_5fcmd_2eproto = {
     false,
     false,
-    4827,
+    5221,
     descriptor_table_protodef_qa_5fcmd_2eproto,
     "qa_cmd.proto",
     &descriptor_table_qa_5fcmd_2eproto_once,
     descriptor_table_qa_5fcmd_2eproto_deps,
     1,
-    37,
+    39,
     schemas,
     file_default_instances,
     TableStruct_qa_5fcmd_2eproto::offsets,
@@ -2854,6 +2950,329 @@ void GetDACDDSConfigResponse::InternalSwap(GetDACDDSConfigResponse* PROTOBUF_RES
 }
 
 ::google::protobuf::Metadata GetDACDDSConfigResponse::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class SetDACDDSConfigWithRFRequest::_Internal {
+ public:
+};
+
+SetDACDDSConfigWithRFRequest::SetDACDDSConfigWithRFRequest(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:silicon_based.SetDACDDSConfigWithRFRequest)
+}
+SetDACDDSConfigWithRFRequest::SetDACDDSConfigWithRFRequest(
+    ::google::protobuf::Arena* arena, const SetDACDDSConfigWithRFRequest& from)
+    : SetDACDDSConfigWithRFRequest(arena) {
+  MergeFrom(from);
+}
+inline PROTOBUF_NDEBUG_INLINE SetDACDDSConfigWithRFRequest::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : _cached_size_{0} {}
+
+inline void SetDACDDSConfigWithRFRequest::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char *>(&_impl_) +
+               offsetof(Impl_, logicch_),
+           0,
+           offsetof(Impl_, atten_) -
+               offsetof(Impl_, logicch_) +
+               sizeof(Impl_::atten_));
+}
+SetDACDDSConfigWithRFRequest::~SetDACDDSConfigWithRFRequest() {
+  // @@protoc_insertion_point(destructor:silicon_based.SetDACDDSConfigWithRFRequest)
+  SharedDtor(*this);
+}
+inline void SetDACDDSConfigWithRFRequest::SharedDtor(MessageLite& self) {
+  SetDACDDSConfigWithRFRequest& this_ = static_cast<SetDACDDSConfigWithRFRequest&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* SetDACDDSConfigWithRFRequest::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) SetDACDDSConfigWithRFRequest(arena);
+}
+constexpr auto SetDACDDSConfigWithRFRequest::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(SetDACDDSConfigWithRFRequest),
+                                            alignof(SetDACDDSConfigWithRFRequest));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull SetDACDDSConfigWithRFRequest::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_SetDACDDSConfigWithRFRequest_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &SetDACDDSConfigWithRFRequest::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<SetDACDDSConfigWithRFRequest>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &SetDACDDSConfigWithRFRequest::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<SetDACDDSConfigWithRFRequest>(), &SetDACDDSConfigWithRFRequest::ByteSizeLong,
+            &SetDACDDSConfigWithRFRequest::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_._cached_size_),
+        false,
+    },
+    &SetDACDDSConfigWithRFRequest::kDescriptorMethods,
+    &descriptor_table_qa_5fcmd_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* SetDACDDSConfigWithRFRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 6, 0, 0, 2> SetDACDDSConfigWithRFRequest::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    6, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967232,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    6,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::silicon_based::SetDACDDSConfigWithRFRequest>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // uint32 logicCh = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SetDACDDSConfigWithRFRequest, _impl_.logicch_), 63>(),
+     {8, 63, 0, PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.logicch_)}},
+    // uint32 index = 2;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SetDACDDSConfigWithRFRequest, _impl_.index_), 63>(),
+     {16, 63, 0, PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.index_)}},
+    // float DACFreq = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 63, 0, PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.dacfreq_)}},
+    // float DACPhase = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 63, 0, PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.dacphase_)}},
+    // float DACAMP = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 63, 0, PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.dacamp_)}},
+    // float atten = 6;
+    {::_pbi::TcParser::FastF32S1,
+     {53, 63, 0, PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.atten_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // uint32 logicCh = 1;
+    {PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.logicch_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUInt32)},
+    // uint32 index = 2;
+    {PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.index_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUInt32)},
+    // float DACFreq = 3;
+    {PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.dacfreq_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kFloat)},
+    // float DACPhase = 4;
+    {PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.dacphase_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kFloat)},
+    // float DACAMP = 5;
+    {PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.dacamp_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kFloat)},
+    // float atten = 6;
+    {PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.atten_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kFloat)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+
+PROTOBUF_NOINLINE void SetDACDDSConfigWithRFRequest::Clear() {
+// @@protoc_insertion_point(message_clear_start:silicon_based.SetDACDDSConfigWithRFRequest)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.logicch_, 0, static_cast<::size_t>(
+      reinterpret_cast<char*>(&_impl_.atten_) -
+      reinterpret_cast<char*>(&_impl_.logicch_)) + sizeof(_impl_.atten_));
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* SetDACDDSConfigWithRFRequest::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const SetDACDDSConfigWithRFRequest& this_ = static_cast<const SetDACDDSConfigWithRFRequest&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* SetDACDDSConfigWithRFRequest::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const SetDACDDSConfigWithRFRequest& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:silicon_based.SetDACDDSConfigWithRFRequest)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // uint32 logicCh = 1;
+          if (this_._internal_logicch() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+                1, this_._internal_logicch(), target);
+          }
+
+          // uint32 index = 2;
+          if (this_._internal_index() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+                2, this_._internal_index(), target);
+          }
+
+          // float DACFreq = 3;
+          if (::absl::bit_cast<::uint32_t>(this_._internal_dacfreq()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteFloatToArray(
+                3, this_._internal_dacfreq(), target);
+          }
+
+          // float DACPhase = 4;
+          if (::absl::bit_cast<::uint32_t>(this_._internal_dacphase()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteFloatToArray(
+                4, this_._internal_dacphase(), target);
+          }
+
+          // float DACAMP = 5;
+          if (::absl::bit_cast<::uint32_t>(this_._internal_dacamp()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteFloatToArray(
+                5, this_._internal_dacamp(), target);
+          }
+
+          // float atten = 6;
+          if (::absl::bit_cast<::uint32_t>(this_._internal_atten()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteFloatToArray(
+                6, this_._internal_atten(), target);
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:silicon_based.SetDACDDSConfigWithRFRequest)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t SetDACDDSConfigWithRFRequest::ByteSizeLong(const MessageLite& base) {
+          const SetDACDDSConfigWithRFRequest& this_ = static_cast<const SetDACDDSConfigWithRFRequest&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t SetDACDDSConfigWithRFRequest::ByteSizeLong() const {
+          const SetDACDDSConfigWithRFRequest& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:silicon_based.SetDACDDSConfigWithRFRequest)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // uint32 logicCh = 1;
+            if (this_._internal_logicch() != 0) {
+              total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+                  this_._internal_logicch());
+            }
+            // uint32 index = 2;
+            if (this_._internal_index() != 0) {
+              total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+                  this_._internal_index());
+            }
+            // float DACFreq = 3;
+            if (::absl::bit_cast<::uint32_t>(this_._internal_dacfreq()) != 0) {
+              total_size += 5;
+            }
+            // float DACPhase = 4;
+            if (::absl::bit_cast<::uint32_t>(this_._internal_dacphase()) != 0) {
+              total_size += 5;
+            }
+            // float DACAMP = 5;
+            if (::absl::bit_cast<::uint32_t>(this_._internal_dacamp()) != 0) {
+              total_size += 5;
+            }
+            // float atten = 6;
+            if (::absl::bit_cast<::uint32_t>(this_._internal_atten()) != 0) {
+              total_size += 5;
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void SetDACDDSConfigWithRFRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<SetDACDDSConfigWithRFRequest*>(&to_msg);
+  auto& from = static_cast<const SetDACDDSConfigWithRFRequest&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:silicon_based.SetDACDDSConfigWithRFRequest)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_logicch() != 0) {
+    _this->_impl_.logicch_ = from._impl_.logicch_;
+  }
+  if (from._internal_index() != 0) {
+    _this->_impl_.index_ = from._impl_.index_;
+  }
+  if (::absl::bit_cast<::uint32_t>(from._internal_dacfreq()) != 0) {
+    _this->_impl_.dacfreq_ = from._impl_.dacfreq_;
+  }
+  if (::absl::bit_cast<::uint32_t>(from._internal_dacphase()) != 0) {
+    _this->_impl_.dacphase_ = from._impl_.dacphase_;
+  }
+  if (::absl::bit_cast<::uint32_t>(from._internal_dacamp()) != 0) {
+    _this->_impl_.dacamp_ = from._impl_.dacamp_;
+  }
+  if (::absl::bit_cast<::uint32_t>(from._internal_atten()) != 0) {
+    _this->_impl_.atten_ = from._impl_.atten_;
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SetDACDDSConfigWithRFRequest::CopyFrom(const SetDACDDSConfigWithRFRequest& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:silicon_based.SetDACDDSConfigWithRFRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void SetDACDDSConfigWithRFRequest::InternalSwap(SetDACDDSConfigWithRFRequest* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.atten_)
+      + sizeof(SetDACDDSConfigWithRFRequest::_impl_.atten_)
+      - PROTOBUF_FIELD_OFFSET(SetDACDDSConfigWithRFRequest, _impl_.logicch_)>(
+          reinterpret_cast<char*>(&_impl_.logicch_),
+          reinterpret_cast<char*>(&other->_impl_.logicch_));
+}
+
+::google::protobuf::Metadata SetDACDDSConfigWithRFRequest::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================
@@ -10144,6 +10563,267 @@ void SetVerifyAttenRequest::InternalSwap(SetVerifyAttenRequest* PROTOBUF_RESTRIC
 }
 
 ::google::protobuf::Metadata SetVerifyAttenRequest::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class SetAWGWaveParamRequest::_Internal {
+ public:
+};
+
+SetAWGWaveParamRequest::SetAWGWaveParamRequest(::google::protobuf::Arena* arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, _class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:silicon_based.SetAWGWaveParamRequest)
+}
+SetAWGWaveParamRequest::SetAWGWaveParamRequest(
+    ::google::protobuf::Arena* arena, const SetAWGWaveParamRequest& from)
+    : SetAWGWaveParamRequest(arena) {
+  MergeFrom(from);
+}
+inline PROTOBUF_NDEBUG_INLINE SetAWGWaveParamRequest::Impl_::Impl_(
+    ::google::protobuf::internal::InternalVisibility visibility,
+    ::google::protobuf::Arena* arena)
+      : _cached_size_{0} {}
+
+inline void SetAWGWaveParamRequest::SharedCtor(::_pb::Arena* arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char *>(&_impl_) +
+               offsetof(Impl_, freqout_),
+           0,
+           offsetof(Impl_, logicch_) -
+               offsetof(Impl_, freqout_) +
+               sizeof(Impl_::logicch_));
+}
+SetAWGWaveParamRequest::~SetAWGWaveParamRequest() {
+  // @@protoc_insertion_point(destructor:silicon_based.SetAWGWaveParamRequest)
+  SharedDtor(*this);
+}
+inline void SetAWGWaveParamRequest::SharedDtor(MessageLite& self) {
+  SetAWGWaveParamRequest& this_ = static_cast<SetAWGWaveParamRequest&>(self);
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* SetAWGWaveParamRequest::PlacementNew_(const void*, void* mem,
+                                        ::google::protobuf::Arena* arena) {
+  return ::new (mem) SetAWGWaveParamRequest(arena);
+}
+constexpr auto SetAWGWaveParamRequest::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(SetAWGWaveParamRequest),
+                                            alignof(SetAWGWaveParamRequest));
+}
+PROTOBUF_CONSTINIT
+PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::google::protobuf::internal::ClassDataFull SetAWGWaveParamRequest::_class_data_ = {
+    ::google::protobuf::internal::ClassData{
+        &_SetAWGWaveParamRequest_default_instance_._instance,
+        &_table_.header,
+        nullptr,  // OnDemandRegisterArenaDtor
+        nullptr,  // IsInitialized
+        &SetAWGWaveParamRequest::MergeImpl,
+        ::google::protobuf::Message::GetNewImpl<SetAWGWaveParamRequest>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        &SetAWGWaveParamRequest::SharedDtor,
+        ::google::protobuf::Message::GetClearImpl<SetAWGWaveParamRequest>(), &SetAWGWaveParamRequest::ByteSizeLong,
+            &SetAWGWaveParamRequest::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+        PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_._cached_size_),
+        false,
+    },
+    &SetAWGWaveParamRequest::kDescriptorMethods,
+    &descriptor_table_qa_5fcmd_2eproto,
+    nullptr,  // tracker
+};
+const ::google::protobuf::internal::ClassData* SetAWGWaveParamRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(_class_data_.tc_table);
+  return _class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 3, 0, 0, 2> SetAWGWaveParamRequest::_table_ = {
+  {
+    0,  // no _has_bits_
+    0, // no _extensions_
+    3, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967288,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    _class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::silicon_based::SetAWGWaveParamRequest>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // uint32 logicCh = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(SetAWGWaveParamRequest, _impl_.logicch_), 63>(),
+     {8, 63, 0, PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_.logicch_)}},
+    // double freqOut = 2;
+    {::_pbi::TcParser::FastF64S1,
+     {17, 63, 0, PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_.freqout_)}},
+    // double atten = 3;
+    {::_pbi::TcParser::FastF64S1,
+     {25, 63, 0, PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_.atten_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // uint32 logicCh = 1;
+    {PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_.logicch_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kUInt32)},
+    // double freqOut = 2;
+    {PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_.freqout_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kDouble)},
+    // double atten = 3;
+    {PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_.atten_), 0, 0,
+    (0 | ::_fl::kFcSingular | ::_fl::kDouble)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+
+PROTOBUF_NOINLINE void SetAWGWaveParamRequest::Clear() {
+// @@protoc_insertion_point(message_clear_start:silicon_based.SetAWGWaveParamRequest)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.freqout_, 0, static_cast<::size_t>(
+      reinterpret_cast<char*>(&_impl_.logicch_) -
+      reinterpret_cast<char*>(&_impl_.freqout_)) + sizeof(_impl_.logicch_));
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::uint8_t* SetAWGWaveParamRequest::_InternalSerialize(
+            const MessageLite& base, ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) {
+          const SetAWGWaveParamRequest& this_ = static_cast<const SetAWGWaveParamRequest&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::uint8_t* SetAWGWaveParamRequest::_InternalSerialize(
+            ::uint8_t* target,
+            ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+          const SetAWGWaveParamRequest& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(serialize_to_array_start:silicon_based.SetAWGWaveParamRequest)
+          ::uint32_t cached_has_bits = 0;
+          (void)cached_has_bits;
+
+          // uint32 logicCh = 1;
+          if (this_._internal_logicch() != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+                1, this_._internal_logicch(), target);
+          }
+
+          // double freqOut = 2;
+          if (::absl::bit_cast<::uint64_t>(this_._internal_freqout()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+                2, this_._internal_freqout(), target);
+          }
+
+          // double atten = 3;
+          if (::absl::bit_cast<::uint64_t>(this_._internal_atten()) != 0) {
+            target = stream->EnsureSpace(target);
+            target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+                3, this_._internal_atten(), target);
+          }
+
+          if (PROTOBUF_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+            target =
+                ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+                    this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+          }
+          // @@protoc_insertion_point(serialize_to_array_end:silicon_based.SetAWGWaveParamRequest)
+          return target;
+        }
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+        ::size_t SetAWGWaveParamRequest::ByteSizeLong(const MessageLite& base) {
+          const SetAWGWaveParamRequest& this_ = static_cast<const SetAWGWaveParamRequest&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+        ::size_t SetAWGWaveParamRequest::ByteSizeLong() const {
+          const SetAWGWaveParamRequest& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          // @@protoc_insertion_point(message_byte_size_start:silicon_based.SetAWGWaveParamRequest)
+          ::size_t total_size = 0;
+
+          ::uint32_t cached_has_bits = 0;
+          // Prevent compiler warnings about cached_has_bits being unused
+          (void)cached_has_bits;
+
+          ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+           {
+            // double freqOut = 2;
+            if (::absl::bit_cast<::uint64_t>(this_._internal_freqout()) != 0) {
+              total_size += 9;
+            }
+            // double atten = 3;
+            if (::absl::bit_cast<::uint64_t>(this_._internal_atten()) != 0) {
+              total_size += 9;
+            }
+            // uint32 logicCh = 1;
+            if (this_._internal_logicch() != 0) {
+              total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+                  this_._internal_logicch());
+            }
+          }
+          return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                                     &this_._impl_._cached_size_);
+        }
+
+void SetAWGWaveParamRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::protobuf::MessageLite& from_msg) {
+  auto* const _this = static_cast<SetAWGWaveParamRequest*>(&to_msg);
+  auto& from = static_cast<const SetAWGWaveParamRequest&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:silicon_based.SetAWGWaveParamRequest)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (::absl::bit_cast<::uint64_t>(from._internal_freqout()) != 0) {
+    _this->_impl_.freqout_ = from._impl_.freqout_;
+  }
+  if (::absl::bit_cast<::uint64_t>(from._internal_atten()) != 0) {
+    _this->_impl_.atten_ = from._impl_.atten_;
+  }
+  if (from._internal_logicch() != 0) {
+    _this->_impl_.logicch_ = from._impl_.logicch_;
+  }
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SetAWGWaveParamRequest::CopyFrom(const SetAWGWaveParamRequest& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:silicon_based.SetAWGWaveParamRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void SetAWGWaveParamRequest::InternalSwap(SetAWGWaveParamRequest* PROTOBUF_RESTRICT other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_.logicch_)
+      + sizeof(SetAWGWaveParamRequest::_impl_.logicch_)
+      - PROTOBUF_FIELD_OFFSET(SetAWGWaveParamRequest, _impl_.freqout_)>(
+          reinterpret_cast<char*>(&_impl_.freqout_),
+          reinterpret_cast<char*>(&other->_impl_.freqout_));
+}
+
+::google::protobuf::Metadata SetAWGWaveParamRequest::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================

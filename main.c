@@ -6,6 +6,7 @@
 #include "./application/app.h"
 #include "./pcie/pcie_func.h"
 #include "./pcie/qa/qa_func.h"
+#include "./pcie/rf/qcs520_rf_ctrl/qcs520_rf_ctrl.h"
 #include "./pcie/qa/qa_output_calibration.h"
 #include "./axi_gpio/axi_gpio.h"
 #include "./spi_dev/spi2_test.h"
@@ -65,11 +66,15 @@ int main(void)
     slave_card_detect();
     /* Load per-channel QA output calibration tables from the executable CWD. */
     qa_output_calibration_init(QA_OUTPUT_CAL_DEFAULT_DIR);
+#if (DEVICE_TYPE == DEV_QCS520_LNRFAWG1020)
+    qcs520_power_on(C_RF_CARD_1_BASEADDR);
+    qcs520_clk_init(C_RF_CARD_1_BASEADDR, 0, 250e6);
+#endif
     task_creat();
     while (1)
     {
         temp_monitor();
-        sleep(10);
+        sleep(20);
     }
 #if SLAVE_USE_PCIE
     pcie_dev_deinit();

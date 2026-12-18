@@ -131,9 +131,15 @@ extern SetADCRFAttenRequestDefaultTypeInternal _SetADCRFAttenRequest_default_ins
 class SetADCStartStopRequest;
 struct SetADCStartStopRequestDefaultTypeInternal;
 extern SetADCStartStopRequestDefaultTypeInternal _SetADCStartStopRequest_default_instance_;
+class SetAWGWaveParamRequest;
+struct SetAWGWaveParamRequestDefaultTypeInternal;
+extern SetAWGWaveParamRequestDefaultTypeInternal _SetAWGWaveParamRequest_default_instance_;
 class SetDACDDSConfigRequest;
 struct SetDACDDSConfigRequestDefaultTypeInternal;
 extern SetDACDDSConfigRequestDefaultTypeInternal _SetDACDDSConfigRequest_default_instance_;
+class SetDACDDSConfigWithRFRequest;
+struct SetDACDDSConfigWithRFRequestDefaultTypeInternal;
+extern SetDACDDSConfigWithRFRequestDefaultTypeInternal _SetDACDDSConfigWithRFRequest_default_instance_;
 class SetDACPlayParamRequest;
 struct SetDACPlayParamRequestDefaultTypeInternal;
 extern SetDACPlayParamRequestDefaultTypeInternal _SetDACPlayParamRequest_default_instance_;
@@ -237,7 +243,7 @@ class SetVerifyAttenRequest final
     return reinterpret_cast<const SetVerifyAttenRequest*>(
         &_SetVerifyAttenRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 35;
+  static constexpr int kIndexInFileMessages = 36;
   friend void swap(SetVerifyAttenRequest& a, SetVerifyAttenRequest& b) { a.Swap(&b); }
   inline void Swap(SetVerifyAttenRequest* other) {
     if (other == this) return;
@@ -846,7 +852,7 @@ class SetSampleStartStopRequest final
     return reinterpret_cast<const SetSampleStartStopRequest*>(
         &_SetSampleStartStopRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 14;
+  static constexpr int kIndexInFileMessages = 15;
   friend void swap(SetSampleStartStopRequest& a, SetSampleStartStopRequest& b) { a.Swap(&b); }
   inline void Swap(SetSampleStartStopRequest* other) {
     if (other == this) return;
@@ -1049,7 +1055,7 @@ class SetSampleParamRequest final
     return reinterpret_cast<const SetSampleParamRequest*>(
         &_SetSampleParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(SetSampleParamRequest& a, SetSampleParamRequest& b) { a.Swap(&b); }
   inline void Swap(SetSampleParamRequest* other) {
     if (other == this) return;
@@ -1276,7 +1282,7 @@ class SetInternelDelayTickRequest final
     return reinterpret_cast<const SetInternelDelayTickRequest*>(
         &_SetInternelDelayTickRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 36;
+  static constexpr int kIndexInFileMessages = 38;
   friend void swap(SetInternelDelayTickRequest& a, SetInternelDelayTickRequest& b) { a.Swap(&b); }
   inline void Swap(SetInternelDelayTickRequest* other) {
     if (other == this) return;
@@ -1491,7 +1497,7 @@ class SetDigitalAttenRequest final
     return reinterpret_cast<const SetDigitalAttenRequest*>(
         &_SetDigitalAttenRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 28;
+  static constexpr int kIndexInFileMessages = 29;
   friend void swap(SetDigitalAttenRequest& a, SetDigitalAttenRequest& b) { a.Swap(&b); }
   inline void Swap(SetDigitalAttenRequest* other) {
     if (other == this) return;
@@ -1694,7 +1700,7 @@ class SetDACStartStopRequest final
     return reinterpret_cast<const SetDACStartStopRequest*>(
         &_SetDACStartStopRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(SetDACStartStopRequest& a, SetDACStartStopRequest& b) { a.Swap(&b); }
   inline void Swap(SetDACStartStopRequest* other) {
     if (other == this) return;
@@ -1897,7 +1903,7 @@ class SetDACRFAttenRequest final
     return reinterpret_cast<const SetDACRFAttenRequest*>(
         &_SetDACRFAttenRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 29;
+  static constexpr int kIndexInFileMessages = 30;
   friend void swap(SetDACRFAttenRequest& a, SetDACRFAttenRequest& b) { a.Swap(&b); }
   inline void Swap(SetDACRFAttenRequest* other) {
     if (other == this) return;
@@ -2100,7 +2106,7 @@ class SetDACPlayParamRequest final
     return reinterpret_cast<const SetDACPlayParamRequest*>(
         &_SetDACPlayParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(SetDACPlayParamRequest& a, SetDACPlayParamRequest& b) { a.Swap(&b); }
   inline void Swap(SetDACPlayParamRequest* other) {
     if (other == this) return;
@@ -2271,6 +2277,257 @@ class SetDACPlayParamRequest final
     ::uint32_t playtimes_;
     ::uint32_t playdelay_;
     ::uint32_t playmode_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_qa_5fcmd_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SetDACDDSConfigWithRFRequest final
+    : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:silicon_based.SetDACDDSConfigWithRFRequest) */ {
+ public:
+  inline SetDACDDSConfigWithRFRequest() : SetDACDDSConfigWithRFRequest(nullptr) {}
+  ~SetDACDDSConfigWithRFRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(SetDACDDSConfigWithRFRequest* msg, std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(SetDACDDSConfigWithRFRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SetDACDDSConfigWithRFRequest(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline SetDACDDSConfigWithRFRequest(const SetDACDDSConfigWithRFRequest& from) : SetDACDDSConfigWithRFRequest(nullptr, from) {}
+  inline SetDACDDSConfigWithRFRequest(SetDACDDSConfigWithRFRequest&& from) noexcept
+      : SetDACDDSConfigWithRFRequest(nullptr, std::move(from)) {}
+  inline SetDACDDSConfigWithRFRequest& operator=(const SetDACDDSConfigWithRFRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetDACDDSConfigWithRFRequest& operator=(SetDACDDSConfigWithRFRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetDACDDSConfigWithRFRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetDACDDSConfigWithRFRequest* internal_default_instance() {
+    return reinterpret_cast<const SetDACDDSConfigWithRFRequest*>(
+        &_SetDACDDSConfigWithRFRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 5;
+  friend void swap(SetDACDDSConfigWithRFRequest& a, SetDACDDSConfigWithRFRequest& b) { a.Swap(&b); }
+  inline void Swap(SetDACDDSConfigWithRFRequest* other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetDACDDSConfigWithRFRequest* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetDACDDSConfigWithRFRequest* New(::google::protobuf::Arena* arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<SetDACDDSConfigWithRFRequest>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const SetDACDDSConfigWithRFRequest& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const SetDACDDSConfigWithRFRequest& from) { SetDACDDSConfigWithRFRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(SetDACDDSConfigWithRFRequest* other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(
+      ::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "silicon_based.SetDACDDSConfigWithRFRequest"; }
+
+ protected:
+  explicit SetDACDDSConfigWithRFRequest(::google::protobuf::Arena* arena);
+  SetDACDDSConfigWithRFRequest(::google::protobuf::Arena* arena, const SetDACDDSConfigWithRFRequest& from);
+  SetDACDDSConfigWithRFRequest(::google::protobuf::Arena* arena, SetDACDDSConfigWithRFRequest&& from) noexcept
+      : SetDACDDSConfigWithRFRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static void* PlacementNew_(const void*, void* mem,
+                             ::google::protobuf::Arena* arena);
+  static constexpr auto InternalNewImpl_();
+  static const ::google::protobuf::internal::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kLogicChFieldNumber = 1,
+    kIndexFieldNumber = 2,
+    kDACFreqFieldNumber = 3,
+    kDACPhaseFieldNumber = 4,
+    kDACAMPFieldNumber = 5,
+    kAttenFieldNumber = 6,
+  };
+  // uint32 logicCh = 1;
+  void clear_logicch() ;
+  ::uint32_t logicch() const;
+  void set_logicch(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_logicch() const;
+  void _internal_set_logicch(::uint32_t value);
+
+  public:
+  // uint32 index = 2;
+  void clear_index() ;
+  ::uint32_t index() const;
+  void set_index(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_index() const;
+  void _internal_set_index(::uint32_t value);
+
+  public:
+  // float DACFreq = 3;
+  void clear_dacfreq() ;
+  float dacfreq() const;
+  void set_dacfreq(float value);
+
+  private:
+  float _internal_dacfreq() const;
+  void _internal_set_dacfreq(float value);
+
+  public:
+  // float DACPhase = 4;
+  void clear_dacphase() ;
+  float dacphase() const;
+  void set_dacphase(float value);
+
+  private:
+  float _internal_dacphase() const;
+  void _internal_set_dacphase(float value);
+
+  public:
+  // float DACAMP = 5;
+  void clear_dacamp() ;
+  float dacamp() const;
+  void set_dacamp(float value);
+
+  private:
+  float _internal_dacamp() const;
+  void _internal_set_dacamp(float value);
+
+  public:
+  // float atten = 6;
+  void clear_atten() ;
+  float atten() const;
+  void set_atten(float value);
+
+  private:
+  float _internal_atten() const;
+  void _internal_set_atten(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:silicon_based.SetDACDDSConfigWithRFRequest)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      3, 6, 0,
+      0, 2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const SetDACDDSConfigWithRFRequest& from_msg);
+    ::uint32_t logicch_;
+    ::uint32_t index_;
+    float dacfreq_;
+    float dacphase_;
+    float dacamp_;
+    float atten_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -2518,6 +2775,221 @@ class SetDACDDSConfigRequest final
 };
 // -------------------------------------------------------------------
 
+class SetAWGWaveParamRequest final
+    : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:silicon_based.SetAWGWaveParamRequest) */ {
+ public:
+  inline SetAWGWaveParamRequest() : SetAWGWaveParamRequest(nullptr) {}
+  ~SetAWGWaveParamRequest() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(SetAWGWaveParamRequest* msg, std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(SetAWGWaveParamRequest));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SetAWGWaveParamRequest(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline SetAWGWaveParamRequest(const SetAWGWaveParamRequest& from) : SetAWGWaveParamRequest(nullptr, from) {}
+  inline SetAWGWaveParamRequest(SetAWGWaveParamRequest&& from) noexcept
+      : SetAWGWaveParamRequest(nullptr, std::move(from)) {}
+  inline SetAWGWaveParamRequest& operator=(const SetAWGWaveParamRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetAWGWaveParamRequest& operator=(SetAWGWaveParamRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetAWGWaveParamRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetAWGWaveParamRequest* internal_default_instance() {
+    return reinterpret_cast<const SetAWGWaveParamRequest*>(
+        &_SetAWGWaveParamRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 37;
+  friend void swap(SetAWGWaveParamRequest& a, SetAWGWaveParamRequest& b) { a.Swap(&b); }
+  inline void Swap(SetAWGWaveParamRequest* other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetAWGWaveParamRequest* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetAWGWaveParamRequest* New(::google::protobuf::Arena* arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<SetAWGWaveParamRequest>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const SetAWGWaveParamRequest& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const SetAWGWaveParamRequest& from) { SetAWGWaveParamRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(SetAWGWaveParamRequest* other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(
+      ::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "silicon_based.SetAWGWaveParamRequest"; }
+
+ protected:
+  explicit SetAWGWaveParamRequest(::google::protobuf::Arena* arena);
+  SetAWGWaveParamRequest(::google::protobuf::Arena* arena, const SetAWGWaveParamRequest& from);
+  SetAWGWaveParamRequest(::google::protobuf::Arena* arena, SetAWGWaveParamRequest&& from) noexcept
+      : SetAWGWaveParamRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static void* PlacementNew_(const void*, void* mem,
+                             ::google::protobuf::Arena* arena);
+  static constexpr auto InternalNewImpl_();
+  static const ::google::protobuf::internal::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kFreqOutFieldNumber = 2,
+    kAttenFieldNumber = 3,
+    kLogicChFieldNumber = 1,
+  };
+  // double freqOut = 2;
+  void clear_freqout() ;
+  double freqout() const;
+  void set_freqout(double value);
+
+  private:
+  double _internal_freqout() const;
+  void _internal_set_freqout(double value);
+
+  public:
+  // double atten = 3;
+  void clear_atten() ;
+  double atten() const;
+  void set_atten(double value);
+
+  private:
+  double _internal_atten() const;
+  void _internal_set_atten(double value);
+
+  public:
+  // uint32 logicCh = 1;
+  void clear_logicch() ;
+  ::uint32_t logicch() const;
+  void set_logicch(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_logicch() const;
+  void _internal_set_logicch(::uint32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:silicon_based.SetAWGWaveParamRequest)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      2, 3, 0,
+      0, 2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const SetAWGWaveParamRequest& from_msg);
+    double freqout_;
+    double atten_;
+    ::uint32_t logicch_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_qa_5fcmd_2eproto;
+};
+// -------------------------------------------------------------------
+
 class SetADCStartStopRequest final
     : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:silicon_based.SetADCStartStopRequest) */ {
@@ -2578,7 +3050,7 @@ class SetADCStartStopRequest final
     return reinterpret_cast<const SetADCStartStopRequest*>(
         &_SetADCStartStopRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 23;
+  static constexpr int kIndexInFileMessages = 24;
   friend void swap(SetADCStartStopRequest& a, SetADCStartStopRequest& b) { a.Swap(&b); }
   inline void Swap(SetADCStartStopRequest* other) {
     if (other == this) return;
@@ -2781,7 +3253,7 @@ class SetADCRFAttenRequest final
     return reinterpret_cast<const SetADCRFAttenRequest*>(
         &_SetADCRFAttenRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 34;
+  static constexpr int kIndexInFileMessages = 35;
   friend void swap(SetADCRFAttenRequest& a, SetADCRFAttenRequest& b) { a.Swap(&b); }
   inline void Swap(SetADCRFAttenRequest* other) {
     if (other == this) return;
@@ -2984,7 +3456,7 @@ class SetADCPlayParamRequest final
     return reinterpret_cast<const SetADCPlayParamRequest*>(
         &_SetADCPlayParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 20;
+  static constexpr int kIndexInFileMessages = 21;
   friend void swap(SetADCPlayParamRequest& a, SetADCPlayParamRequest& b) { a.Swap(&b); }
   inline void Swap(SetADCPlayParamRequest* other) {
     if (other == this) return;
@@ -3223,7 +3695,7 @@ class SetADCConfigRequest final
     return reinterpret_cast<const SetADCConfigRequest*>(
         &_SetADCConfigRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 17;
+  static constexpr int kIndexInFileMessages = 18;
   friend void swap(SetADCConfigRequest& a, SetADCConfigRequest& b) { a.Swap(&b); }
   inline void Swap(SetADCConfigRequest* other) {
     if (other == this) return;
@@ -3450,7 +3922,7 @@ class GetSampleStateRequest final
     return reinterpret_cast<const GetSampleStateRequest*>(
         &_GetSampleStateRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 26;
+  static constexpr int kIndexInFileMessages = 27;
   friend void swap(GetSampleStateRequest& a, GetSampleStateRequest& b) { a.Swap(&b); }
   inline void Swap(GetSampleStateRequest* other) {
     if (other == this) return;
@@ -3641,7 +4113,7 @@ class GetSampleStartStopResponse final
     return reinterpret_cast<const GetSampleStartStopResponse*>(
         &_GetSampleStartStopResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 16;
+  static constexpr int kIndexInFileMessages = 17;
   friend void swap(GetSampleStartStopResponse& a, GetSampleStartStopResponse& b) { a.Swap(&b); }
   inline void Swap(GetSampleStartStopResponse* other) {
     if (other == this) return;
@@ -3832,7 +4304,7 @@ class GetSampleStartStopRequest final
     return reinterpret_cast<const GetSampleStartStopRequest*>(
         &_GetSampleStartStopRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 15;
+  static constexpr int kIndexInFileMessages = 16;
   friend void swap(GetSampleStartStopRequest& a, GetSampleStartStopRequest& b) { a.Swap(&b); }
   inline void Swap(GetSampleStartStopRequest* other) {
     if (other == this) return;
@@ -4023,7 +4495,7 @@ class GetSampleParamResponse final
     return reinterpret_cast<const GetSampleParamResponse*>(
         &_GetSampleParamResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 13;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(GetSampleParamResponse& a, GetSampleParamResponse& b) { a.Swap(&b); }
   inline void Swap(GetSampleParamResponse* other) {
     if (other == this) return;
@@ -4238,7 +4710,7 @@ class GetSampleParamRequest final
     return reinterpret_cast<const GetSampleParamRequest*>(
         &_GetSampleParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(GetSampleParamRequest& a, GetSampleParamRequest& b) { a.Swap(&b); }
   inline void Swap(GetSampleParamRequest* other) {
     if (other == this) return;
@@ -4429,7 +4901,7 @@ class GetDemodeStateRequest final
     return reinterpret_cast<const GetDemodeStateRequest*>(
         &_GetDemodeStateRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 27;
+  static constexpr int kIndexInFileMessages = 28;
   friend void swap(GetDemodeStateRequest& a, GetDemodeStateRequest& b) { a.Swap(&b); }
   inline void Swap(GetDemodeStateRequest* other) {
     if (other == this) return;
@@ -4620,7 +5092,7 @@ class GetDACStartStopResponse final
     return reinterpret_cast<const GetDACStartStopResponse*>(
         &_GetDACStartStopResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(GetDACStartStopResponse& a, GetDACStartStopResponse& b) { a.Swap(&b); }
   inline void Swap(GetDACStartStopResponse* other) {
     if (other == this) return;
@@ -4811,7 +5283,7 @@ class GetDACStartStopRequest final
     return reinterpret_cast<const GetDACStartStopRequest*>(
         &_GetDACStartStopRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(GetDACStartStopRequest& a, GetDACStartStopRequest& b) { a.Swap(&b); }
   inline void Swap(GetDACStartStopRequest* other) {
     if (other == this) return;
@@ -5002,7 +5474,7 @@ class GetDACRFAttenResponse final
     return reinterpret_cast<const GetDACRFAttenResponse*>(
         &_GetDACRFAttenResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 31;
+  static constexpr int kIndexInFileMessages = 32;
   friend void swap(GetDACRFAttenResponse& a, GetDACRFAttenResponse& b) { a.Swap(&b); }
   inline void Swap(GetDACRFAttenResponse* other) {
     if (other == this) return;
@@ -5193,7 +5665,7 @@ class GetDACRFAttenRequest final
     return reinterpret_cast<const GetDACRFAttenRequest*>(
         &_GetDACRFAttenRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 30;
+  static constexpr int kIndexInFileMessages = 31;
   friend void swap(GetDACRFAttenRequest& a, GetDACRFAttenRequest& b) { a.Swap(&b); }
   inline void Swap(GetDACRFAttenRequest* other) {
     if (other == this) return;
@@ -5384,7 +5856,7 @@ class GetDACPlayParamResponse final
     return reinterpret_cast<const GetDACPlayParamResponse*>(
         &_GetDACPlayParamResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(GetDACPlayParamResponse& a, GetDACPlayParamResponse& b) { a.Swap(&b); }
   inline void Swap(GetDACPlayParamResponse* other) {
     if (other == this) return;
@@ -5611,7 +6083,7 @@ class GetDACPlayParamRequest final
     return reinterpret_cast<const GetDACPlayParamRequest*>(
         &_GetDACPlayParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(GetDACPlayParamRequest& a, GetDACPlayParamRequest& b) { a.Swap(&b); }
   inline void Swap(GetDACPlayParamRequest* other) {
     if (other == this) return;
@@ -6232,7 +6704,7 @@ class GetADCStartStopResponse final
     return reinterpret_cast<const GetADCStartStopResponse*>(
         &_GetADCStartStopResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 25;
+  static constexpr int kIndexInFileMessages = 26;
   friend void swap(GetADCStartStopResponse& a, GetADCStartStopResponse& b) { a.Swap(&b); }
   inline void Swap(GetADCStartStopResponse* other) {
     if (other == this) return;
@@ -6423,7 +6895,7 @@ class GetADCStartStopRequest final
     return reinterpret_cast<const GetADCStartStopRequest*>(
         &_GetADCStartStopRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 24;
+  static constexpr int kIndexInFileMessages = 25;
   friend void swap(GetADCStartStopRequest& a, GetADCStartStopRequest& b) { a.Swap(&b); }
   inline void Swap(GetADCStartStopRequest* other) {
     if (other == this) return;
@@ -6614,7 +7086,7 @@ class GetADCRFAttenResponse final
     return reinterpret_cast<const GetADCRFAttenResponse*>(
         &_GetADCRFAttenResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 33;
+  static constexpr int kIndexInFileMessages = 34;
   friend void swap(GetADCRFAttenResponse& a, GetADCRFAttenResponse& b) { a.Swap(&b); }
   inline void Swap(GetADCRFAttenResponse* other) {
     if (other == this) return;
@@ -6805,7 +7277,7 @@ class GetADCRFAttenRequest final
     return reinterpret_cast<const GetADCRFAttenRequest*>(
         &_GetADCRFAttenRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 32;
+  static constexpr int kIndexInFileMessages = 33;
   friend void swap(GetADCRFAttenRequest& a, GetADCRFAttenRequest& b) { a.Swap(&b); }
   inline void Swap(GetADCRFAttenRequest* other) {
     if (other == this) return;
@@ -6996,7 +7468,7 @@ class GetADCPlayParamResponse final
     return reinterpret_cast<const GetADCPlayParamResponse*>(
         &_GetADCPlayParamResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 22;
+  static constexpr int kIndexInFileMessages = 23;
   friend void swap(GetADCPlayParamResponse& a, GetADCPlayParamResponse& b) { a.Swap(&b); }
   inline void Swap(GetADCPlayParamResponse* other) {
     if (other == this) return;
@@ -7223,7 +7695,7 @@ class GetADCPlayParamRequest final
     return reinterpret_cast<const GetADCPlayParamRequest*>(
         &_GetADCPlayParamRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 21;
+  static constexpr int kIndexInFileMessages = 22;
   friend void swap(GetADCPlayParamRequest& a, GetADCPlayParamRequest& b) { a.Swap(&b); }
   inline void Swap(GetADCPlayParamRequest* other) {
     if (other == this) return;
@@ -7414,7 +7886,7 @@ class GetADCConfigResponse final
     return reinterpret_cast<const GetADCConfigResponse*>(
         &_GetADCConfigResponse_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 19;
+  static constexpr int kIndexInFileMessages = 20;
   friend void swap(GetADCConfigResponse& a, GetADCConfigResponse& b) { a.Swap(&b); }
   inline void Swap(GetADCConfigResponse* other) {
     if (other == this) return;
@@ -7633,7 +8105,7 @@ class GetADCConfigRequest final
     return reinterpret_cast<const GetADCConfigRequest*>(
         &_GetADCConfigRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 18;
+  static constexpr int kIndexInFileMessages = 19;
   friend void swap(GetADCConfigRequest& a, GetADCConfigRequest& b) { a.Swap(&b); }
   inline void Swap(GetADCConfigRequest* other) {
     if (other == this) return;
@@ -8126,6 +8598,142 @@ GetDACDDSConfigResponse::_internal_dacamp() const {
 inline ::google::protobuf::RepeatedField<float>* GetDACDDSConfigResponse::_internal_mutable_dacamp() {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return &_impl_.dacamp_;
+}
+
+// -------------------------------------------------------------------
+
+// SetDACDDSConfigWithRFRequest
+
+// uint32 logicCh = 1;
+inline void SetDACDDSConfigWithRFRequest::clear_logicch() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.logicch_ = 0u;
+}
+inline ::uint32_t SetDACDDSConfigWithRFRequest::logicch() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetDACDDSConfigWithRFRequest.logicCh)
+  return _internal_logicch();
+}
+inline void SetDACDDSConfigWithRFRequest::set_logicch(::uint32_t value) {
+  _internal_set_logicch(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetDACDDSConfigWithRFRequest.logicCh)
+}
+inline ::uint32_t SetDACDDSConfigWithRFRequest::_internal_logicch() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.logicch_;
+}
+inline void SetDACDDSConfigWithRFRequest::_internal_set_logicch(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.logicch_ = value;
+}
+
+// uint32 index = 2;
+inline void SetDACDDSConfigWithRFRequest::clear_index() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.index_ = 0u;
+}
+inline ::uint32_t SetDACDDSConfigWithRFRequest::index() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetDACDDSConfigWithRFRequest.index)
+  return _internal_index();
+}
+inline void SetDACDDSConfigWithRFRequest::set_index(::uint32_t value) {
+  _internal_set_index(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetDACDDSConfigWithRFRequest.index)
+}
+inline ::uint32_t SetDACDDSConfigWithRFRequest::_internal_index() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.index_;
+}
+inline void SetDACDDSConfigWithRFRequest::_internal_set_index(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.index_ = value;
+}
+
+// float DACFreq = 3;
+inline void SetDACDDSConfigWithRFRequest::clear_dacfreq() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dacfreq_ = 0;
+}
+inline float SetDACDDSConfigWithRFRequest::dacfreq() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetDACDDSConfigWithRFRequest.DACFreq)
+  return _internal_dacfreq();
+}
+inline void SetDACDDSConfigWithRFRequest::set_dacfreq(float value) {
+  _internal_set_dacfreq(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetDACDDSConfigWithRFRequest.DACFreq)
+}
+inline float SetDACDDSConfigWithRFRequest::_internal_dacfreq() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.dacfreq_;
+}
+inline void SetDACDDSConfigWithRFRequest::_internal_set_dacfreq(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dacfreq_ = value;
+}
+
+// float DACPhase = 4;
+inline void SetDACDDSConfigWithRFRequest::clear_dacphase() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dacphase_ = 0;
+}
+inline float SetDACDDSConfigWithRFRequest::dacphase() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetDACDDSConfigWithRFRequest.DACPhase)
+  return _internal_dacphase();
+}
+inline void SetDACDDSConfigWithRFRequest::set_dacphase(float value) {
+  _internal_set_dacphase(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetDACDDSConfigWithRFRequest.DACPhase)
+}
+inline float SetDACDDSConfigWithRFRequest::_internal_dacphase() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.dacphase_;
+}
+inline void SetDACDDSConfigWithRFRequest::_internal_set_dacphase(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dacphase_ = value;
+}
+
+// float DACAMP = 5;
+inline void SetDACDDSConfigWithRFRequest::clear_dacamp() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dacamp_ = 0;
+}
+inline float SetDACDDSConfigWithRFRequest::dacamp() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetDACDDSConfigWithRFRequest.DACAMP)
+  return _internal_dacamp();
+}
+inline void SetDACDDSConfigWithRFRequest::set_dacamp(float value) {
+  _internal_set_dacamp(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetDACDDSConfigWithRFRequest.DACAMP)
+}
+inline float SetDACDDSConfigWithRFRequest::_internal_dacamp() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.dacamp_;
+}
+inline void SetDACDDSConfigWithRFRequest::_internal_set_dacamp(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dacamp_ = value;
+}
+
+// float atten = 6;
+inline void SetDACDDSConfigWithRFRequest::clear_atten() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.atten_ = 0;
+}
+inline float SetDACDDSConfigWithRFRequest::atten() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetDACDDSConfigWithRFRequest.atten)
+  return _internal_atten();
+}
+inline void SetDACDDSConfigWithRFRequest::set_atten(float value) {
+  _internal_set_atten(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetDACDDSConfigWithRFRequest.atten)
+}
+inline float SetDACDDSConfigWithRFRequest::_internal_atten() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.atten_;
+}
+inline void SetDACDDSConfigWithRFRequest::_internal_set_atten(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.atten_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -9660,6 +10268,76 @@ inline float SetVerifyAttenRequest::_internal_amp() const {
 inline void SetVerifyAttenRequest::_internal_set_amp(float value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.amp_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// SetAWGWaveParamRequest
+
+// uint32 logicCh = 1;
+inline void SetAWGWaveParamRequest::clear_logicch() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.logicch_ = 0u;
+}
+inline ::uint32_t SetAWGWaveParamRequest::logicch() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetAWGWaveParamRequest.logicCh)
+  return _internal_logicch();
+}
+inline void SetAWGWaveParamRequest::set_logicch(::uint32_t value) {
+  _internal_set_logicch(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetAWGWaveParamRequest.logicCh)
+}
+inline ::uint32_t SetAWGWaveParamRequest::_internal_logicch() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.logicch_;
+}
+inline void SetAWGWaveParamRequest::_internal_set_logicch(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.logicch_ = value;
+}
+
+// double freqOut = 2;
+inline void SetAWGWaveParamRequest::clear_freqout() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.freqout_ = 0;
+}
+inline double SetAWGWaveParamRequest::freqout() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetAWGWaveParamRequest.freqOut)
+  return _internal_freqout();
+}
+inline void SetAWGWaveParamRequest::set_freqout(double value) {
+  _internal_set_freqout(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetAWGWaveParamRequest.freqOut)
+}
+inline double SetAWGWaveParamRequest::_internal_freqout() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.freqout_;
+}
+inline void SetAWGWaveParamRequest::_internal_set_freqout(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.freqout_ = value;
+}
+
+// double atten = 3;
+inline void SetAWGWaveParamRequest::clear_atten() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.atten_ = 0;
+}
+inline double SetAWGWaveParamRequest::atten() const {
+  // @@protoc_insertion_point(field_get:silicon_based.SetAWGWaveParamRequest.atten)
+  return _internal_atten();
+}
+inline void SetAWGWaveParamRequest::set_atten(double value) {
+  _internal_set_atten(value);
+  // @@protoc_insertion_point(field_set:silicon_based.SetAWGWaveParamRequest.atten)
+}
+inline double SetAWGWaveParamRequest::_internal_atten() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.atten_;
+}
+inline void SetAWGWaveParamRequest::_internal_set_atten(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.atten_ = value;
 }
 
 // -------------------------------------------------------------------

@@ -10,6 +10,7 @@ service QACMDService {
     rpc SetSoftTrig(SetSoftTrigRequest) returns (ParamResponse);
     rpc SetDACDDSConfig(SetDACDDSConfigRequest) returns (ParamResponse);
     rpc GetDACDDSConfig(GetDACDDSConfigRequest) returns (GetDACDDSConfigResponse);
+    rpc SetDACDDSConfigWithRF(SetDACDDSConfigWithRFRequest) returns (ParamResponse);
     rpc SetDACPlayParam(SetDACPlayParamRequest) returns (ParamResponse);
     rpc GetDACPlayParam(GetDACPlayParamRequest) returns (GetDACPlayParamResponse);
     rpc SetDACStartStop(SetDACStartStopRequest) returns (ParamResponse);
@@ -30,6 +31,7 @@ service QACMDService {
     rpc SetADCRFAtten(SetADCRFAttenRequest) returns (ParamResponse);
     rpc GetADCRFAtten(GetADCRFAttenRequest) returns (GetADCRFAttenResponse);
     rpc SetVerifyAtten(SetVerifyAttenRequest) returns (ParamResponse);
+    rpc SetAWGWaveParam(SetAWGWaveParamRequest) returns (ParamResponse);
 
     rpc GetSampleState(GetSampleStateRequest) returns (ParamResponse);
     rpc GetDemodeState(GetDemodeStateRequest) returns (ParamResponse);
@@ -60,6 +62,16 @@ message GetDACDDSConfigResponse
     repeated float DACPhase = 2;
     repeated float DACAMP = 3;
 }
+
+message SetDACDDSConfigWithRFRequest {
+    uint32 logicCh = 1;
+    uint32 index = 2;
+    float DACFreq = 3;
+    float DACPhase = 4;
+    float DACAMP = 5;
+    float atten = 6;
+}
+
 message SetDACPlayParamRequest {
     uint32 logicCh = 1;
     uint32 dataLen = 2;
@@ -188,7 +200,15 @@ message SetVerifyAttenRequest {
     uint32 logicCh = 1;
     float freqOut = 2;
     float amp = 3;
-}message SetInternelDelayTickRequest {
+}
+
+message SetAWGWaveParamRequest {
+    uint32 logicCh = 1;
+    double freqOut = 2;
+    double atten = 3;
+}
+
+message SetInternelDelayTickRequest {
     uint32 logicCh = 1;
     uint32 ADCDelayTick = 2;
     uint32 DACDelayTick = 3;

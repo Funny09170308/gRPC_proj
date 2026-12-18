@@ -65,6 +65,13 @@ class QACMDService final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetDACDDSConfigResponse>> PrepareAsyncGetDACDDSConfig(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetDACDDSConfigResponse>>(PrepareAsyncGetDACDDSConfigRaw(context, request, cq));
     }
+    virtual ::grpc::Status SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::silicon_based::ParamResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> AsyncSetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(AsyncSetDACDDSConfigWithRFRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> PrepareAsyncSetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(PrepareAsyncSetDACDDSConfigWithRFRaw(context, request, cq));
+    }
     virtual ::grpc::Status SetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest& request, ::silicon_based::ParamResponse* response) = 0;
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> AsyncSetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(AsyncSetDACPlayParamRaw(context, request, cq));
@@ -205,6 +212,13 @@ class QACMDService final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> PrepareAsyncSetVerifyAtten(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(PrepareAsyncSetVerifyAttenRaw(context, request, cq));
     }
+    virtual ::grpc::Status SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::silicon_based::ParamResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> AsyncSetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(AsyncSetAWGWaveParamRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> PrepareAsyncSetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(PrepareAsyncSetAWGWaveParamRaw(context, request, cq));
+    }
     virtual ::grpc::Status GetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::silicon_based::ParamResponse* response) = 0;
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>> AsyncGetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>>(AsyncGetSampleStateRaw(context, request, cq));
@@ -237,6 +251,8 @@ class QACMDService final {
       virtual void SetDACDDSConfig(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void GetDACDDSConfig(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest* request, ::silicon_based::GetDACDDSConfigResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void GetDACDDSConfig(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest* request, ::silicon_based::GetDACDDSConfigResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void SetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void SetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void GetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::GetDACPlayParamRequest* request, ::silicon_based::GetDACPlayParamResponse* response, std::function<void(::grpc::Status)>) = 0;
@@ -277,6 +293,8 @@ class QACMDService final {
       virtual void GetADCRFAtten(::grpc::ClientContext* context, const ::silicon_based::GetADCRFAttenRequest* request, ::silicon_based::GetADCRFAttenResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void SetVerifyAtten(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void SetVerifyAtten(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void GetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
       virtual void GetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void GetDemodeState(::grpc::ClientContext* context, const ::silicon_based::GetDemodeStateRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) = 0;
@@ -296,6 +314,8 @@ class QACMDService final {
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetDACDDSConfigRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetDACDDSConfigResponse>* AsyncGetDACDDSConfigRaw(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetDACDDSConfigResponse>* PrepareAsyncGetDACDDSConfigRaw(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncSetDACDDSConfigWithRFRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetDACDDSConfigWithRFRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncSetDACPlayParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetDACPlayParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetDACPlayParamResponse>* AsyncGetDACPlayParamRaw(::grpc::ClientContext* context, const ::silicon_based::GetDACPlayParamRequest& request, ::grpc::CompletionQueue* cq) = 0;
@@ -336,6 +356,8 @@ class QACMDService final {
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::GetADCRFAttenResponse>* PrepareAsyncGetADCRFAttenRaw(::grpc::ClientContext* context, const ::silicon_based::GetADCRFAttenRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncSetVerifyAttenRaw(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetVerifyAttenRaw(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncSetAWGWaveParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncSetAWGWaveParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncGetSampleStateRaw(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* PrepareAsyncGetSampleStateRaw(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::silicon_based::ParamResponse>* AsyncGetDemodeStateRaw(::grpc::ClientContext* context, const ::silicon_based::GetDemodeStateRequest& request, ::grpc::CompletionQueue* cq) = 0;
@@ -373,6 +395,13 @@ class QACMDService final {
     }
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::GetDACDDSConfigResponse>> PrepareAsyncGetDACDDSConfig(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::GetDACDDSConfigResponse>>(PrepareAsyncGetDACDDSConfigRaw(context, request, cq));
+    }
+    ::grpc::Status SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::silicon_based::ParamResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> AsyncSetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(AsyncSetDACDDSConfigWithRFRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> PrepareAsyncSetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(PrepareAsyncSetDACDDSConfigWithRFRaw(context, request, cq));
     }
     ::grpc::Status SetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest& request, ::silicon_based::ParamResponse* response) override;
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> AsyncSetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest& request, ::grpc::CompletionQueue* cq) {
@@ -514,6 +543,13 @@ class QACMDService final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> PrepareAsyncSetVerifyAtten(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(PrepareAsyncSetVerifyAttenRaw(context, request, cq));
     }
+    ::grpc::Status SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::silicon_based::ParamResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> AsyncSetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(AsyncSetAWGWaveParamRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> PrepareAsyncSetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(PrepareAsyncSetAWGWaveParamRaw(context, request, cq));
+    }
     ::grpc::Status GetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::silicon_based::ParamResponse* response) override;
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>> AsyncGetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>>(AsyncGetSampleStateRaw(context, request, cq));
@@ -546,6 +582,8 @@ class QACMDService final {
       void SetDACDDSConfig(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void GetDACDDSConfig(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest* request, ::silicon_based::GetDACDDSConfigResponse* response, std::function<void(::grpc::Status)>) override;
       void GetDACDDSConfig(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest* request, ::silicon_based::GetDACDDSConfigResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
+      void SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void SetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
       void SetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void GetDACPlayParam(::grpc::ClientContext* context, const ::silicon_based::GetDACPlayParamRequest* request, ::silicon_based::GetDACPlayParamResponse* response, std::function<void(::grpc::Status)>) override;
@@ -586,6 +624,8 @@ class QACMDService final {
       void GetADCRFAtten(::grpc::ClientContext* context, const ::silicon_based::GetADCRFAttenRequest* request, ::silicon_based::GetADCRFAttenResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void SetVerifyAtten(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
       void SetVerifyAtten(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
+      void SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void GetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
       void GetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
       void GetDemodeState(::grpc::ClientContext* context, const ::silicon_based::GetDemodeStateRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)>) override;
@@ -611,6 +651,8 @@ class QACMDService final {
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetDACDDSConfigRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetDACDDSConfigResponse>* AsyncGetDACDDSConfigRaw(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetDACDDSConfigResponse>* PrepareAsyncGetDACDDSConfigRaw(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncSetDACDDSConfigWithRFRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetDACDDSConfigWithRFRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncSetDACPlayParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetDACPlayParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACPlayParamRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetDACPlayParamResponse>* AsyncGetDACPlayParamRaw(::grpc::ClientContext* context, const ::silicon_based::GetDACPlayParamRequest& request, ::grpc::CompletionQueue* cq) override;
@@ -651,6 +693,8 @@ class QACMDService final {
     ::grpc::ClientAsyncResponseReader< ::silicon_based::GetADCRFAttenResponse>* PrepareAsyncGetADCRFAttenRaw(::grpc::ClientContext* context, const ::silicon_based::GetADCRFAttenRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncSetVerifyAttenRaw(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetVerifyAttenRaw(::grpc::ClientContext* context, const ::silicon_based::SetVerifyAttenRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncSetAWGWaveParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncSetAWGWaveParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncGetSampleStateRaw(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* PrepareAsyncGetSampleStateRaw(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* AsyncGetDemodeStateRaw(::grpc::ClientContext* context, const ::silicon_based::GetDemodeStateRequest& request, ::grpc::CompletionQueue* cq) override;
@@ -661,6 +705,7 @@ class QACMDService final {
     const ::grpc::internal::RpcMethod rpcmethod_SetSoftTrig_;
     const ::grpc::internal::RpcMethod rpcmethod_SetDACDDSConfig_;
     const ::grpc::internal::RpcMethod rpcmethod_GetDACDDSConfig_;
+    const ::grpc::internal::RpcMethod rpcmethod_SetDACDDSConfigWithRF_;
     const ::grpc::internal::RpcMethod rpcmethod_SetDACPlayParam_;
     const ::grpc::internal::RpcMethod rpcmethod_GetDACPlayParam_;
     const ::grpc::internal::RpcMethod rpcmethod_SetDACStartStop_;
@@ -681,6 +726,7 @@ class QACMDService final {
     const ::grpc::internal::RpcMethod rpcmethod_SetADCRFAtten_;
     const ::grpc::internal::RpcMethod rpcmethod_GetADCRFAtten_;
     const ::grpc::internal::RpcMethod rpcmethod_SetVerifyAtten_;
+    const ::grpc::internal::RpcMethod rpcmethod_SetAWGWaveParam_;
     const ::grpc::internal::RpcMethod rpcmethod_GetSampleState_;
     const ::grpc::internal::RpcMethod rpcmethod_GetDemodeState_;
     const ::grpc::internal::RpcMethod rpcmethod_SetInternelDelayTick_;
@@ -695,6 +741,7 @@ class QACMDService final {
     virtual ::grpc::Status SetSoftTrig(::grpc::ServerContext* context, const ::silicon_based::SetSoftTrigRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status SetDACDDSConfig(::grpc::ServerContext* context, const ::silicon_based::SetDACDDSConfigRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status GetDACDDSConfig(::grpc::ServerContext* context, const ::silicon_based::GetDACDDSConfigRequest* request, ::silicon_based::GetDACDDSConfigResponse* response);
+    virtual ::grpc::Status SetDACDDSConfigWithRF(::grpc::ServerContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status SetDACPlayParam(::grpc::ServerContext* context, const ::silicon_based::SetDACPlayParamRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status GetDACPlayParam(::grpc::ServerContext* context, const ::silicon_based::GetDACPlayParamRequest* request, ::silicon_based::GetDACPlayParamResponse* response);
     virtual ::grpc::Status SetDACStartStop(::grpc::ServerContext* context, const ::silicon_based::SetDACStartStopRequest* request, ::silicon_based::ParamResponse* response);
@@ -715,6 +762,7 @@ class QACMDService final {
     virtual ::grpc::Status SetADCRFAtten(::grpc::ServerContext* context, const ::silicon_based::SetADCRFAttenRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status GetADCRFAtten(::grpc::ServerContext* context, const ::silicon_based::GetADCRFAttenRequest* request, ::silicon_based::GetADCRFAttenResponse* response);
     virtual ::grpc::Status SetVerifyAtten(::grpc::ServerContext* context, const ::silicon_based::SetVerifyAttenRequest* request, ::silicon_based::ParamResponse* response);
+    virtual ::grpc::Status SetAWGWaveParam(::grpc::ServerContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status GetSampleState(::grpc::ServerContext* context, const ::silicon_based::GetSampleStateRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status GetDemodeState(::grpc::ServerContext* context, const ::silicon_based::GetDemodeStateRequest* request, ::silicon_based::ParamResponse* response);
     virtual ::grpc::Status SetInternelDelayTick(::grpc::ServerContext* context, const ::silicon_based::SetInternelDelayTickRequest* request, ::silicon_based::ParamResponse* response);
@@ -800,12 +848,32 @@ class QACMDService final {
     }
   };
   template <class BaseClass>
+  class WithAsyncMethod_SetDACDDSConfigWithRF : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_SetDACDDSConfigWithRF() {
+      ::grpc::Service::MarkMethodAsync(4);
+    }
+    ~WithAsyncMethod_SetDACDDSConfigWithRF() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDACDDSConfigWithRF(::grpc::ServerContext* /*context*/, const ::silicon_based::SetDACDDSConfigWithRFRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetDACDDSConfigWithRF(::grpc::ServerContext* context, ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
   class WithAsyncMethod_SetDACPlayParam : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDACPlayParam() {
-      ::grpc::Service::MarkMethodAsync(4);
+      ::grpc::Service::MarkMethodAsync(5);
     }
     ~WithAsyncMethod_SetDACPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -816,7 +884,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDACPlayParam(::grpc::ServerContext* context, ::silicon_based::SetDACPlayParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -825,7 +893,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDACPlayParam() {
-      ::grpc::Service::MarkMethodAsync(5);
+      ::grpc::Service::MarkMethodAsync(6);
     }
     ~WithAsyncMethod_GetDACPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -836,7 +904,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDACPlayParam(::grpc::ServerContext* context, ::silicon_based::GetDACPlayParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetDACPlayParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -845,7 +913,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDACStartStop() {
-      ::grpc::Service::MarkMethodAsync(6);
+      ::grpc::Service::MarkMethodAsync(7);
     }
     ~WithAsyncMethod_SetDACStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -856,7 +924,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDACStartStop(::grpc::ServerContext* context, ::silicon_based::SetDACStartStopRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -865,7 +933,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDACStartStop() {
-      ::grpc::Service::MarkMethodAsync(7);
+      ::grpc::Service::MarkMethodAsync(8);
     }
     ~WithAsyncMethod_GetDACStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -876,7 +944,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDACStartStop(::grpc::ServerContext* context, ::silicon_based::GetDACStartStopRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetDACStartStopResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -885,7 +953,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetSampleParam() {
-      ::grpc::Service::MarkMethodAsync(8);
+      ::grpc::Service::MarkMethodAsync(9);
     }
     ~WithAsyncMethod_SetSampleParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -896,7 +964,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetSampleParam(::grpc::ServerContext* context, ::silicon_based::SetSampleParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -905,7 +973,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetSampleParam() {
-      ::grpc::Service::MarkMethodAsync(9);
+      ::grpc::Service::MarkMethodAsync(10);
     }
     ~WithAsyncMethod_GetSampleParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -916,7 +984,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetSampleParam(::grpc::ServerContext* context, ::silicon_based::GetSampleParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetSampleParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -925,7 +993,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetSampleStartStop() {
-      ::grpc::Service::MarkMethodAsync(10);
+      ::grpc::Service::MarkMethodAsync(11);
     }
     ~WithAsyncMethod_SetSampleStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -936,7 +1004,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetSampleStartStop(::grpc::ServerContext* context, ::silicon_based::SetSampleStartStopRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(11, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -945,7 +1013,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetSampleStartStop() {
-      ::grpc::Service::MarkMethodAsync(11);
+      ::grpc::Service::MarkMethodAsync(12);
     }
     ~WithAsyncMethod_GetSampleStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -956,7 +1024,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetSampleStartStop(::grpc::ServerContext* context, ::silicon_based::GetSampleStartStopRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetSampleStartStopResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(11, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -965,7 +1033,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetADCConfig() {
-      ::grpc::Service::MarkMethodAsync(12);
+      ::grpc::Service::MarkMethodAsync(13);
     }
     ~WithAsyncMethod_SetADCConfig() override {
       BaseClassMustBeDerivedFromService(this);
@@ -976,7 +1044,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetADCConfig(::grpc::ServerContext* context, ::silicon_based::SetADCConfigRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -985,7 +1053,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetADCConfig() {
-      ::grpc::Service::MarkMethodAsync(13);
+      ::grpc::Service::MarkMethodAsync(14);
     }
     ~WithAsyncMethod_GetADCConfig() override {
       BaseClassMustBeDerivedFromService(this);
@@ -996,7 +1064,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetADCConfig(::grpc::ServerContext* context, ::silicon_based::GetADCConfigRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetADCConfigResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1005,7 +1073,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetADCPlayParam() {
-      ::grpc::Service::MarkMethodAsync(14);
+      ::grpc::Service::MarkMethodAsync(15);
     }
     ~WithAsyncMethod_SetADCPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1016,7 +1084,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetADCPlayParam(::grpc::ServerContext* context, ::silicon_based::SetADCPlayParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1025,7 +1093,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetADCPlayParam() {
-      ::grpc::Service::MarkMethodAsync(15);
+      ::grpc::Service::MarkMethodAsync(16);
     }
     ~WithAsyncMethod_GetADCPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1036,7 +1104,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetADCPlayParam(::grpc::ServerContext* context, ::silicon_based::GetADCPlayParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetADCPlayParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1045,7 +1113,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetADCStartStop() {
-      ::grpc::Service::MarkMethodAsync(16);
+      ::grpc::Service::MarkMethodAsync(17);
     }
     ~WithAsyncMethod_SetADCStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1056,7 +1124,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetADCStartStop(::grpc::ServerContext* context, ::silicon_based::SetADCStartStopRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1065,7 +1133,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetADCStartStop() {
-      ::grpc::Service::MarkMethodAsync(17);
+      ::grpc::Service::MarkMethodAsync(18);
     }
     ~WithAsyncMethod_GetADCStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1076,7 +1144,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetADCStartStop(::grpc::ServerContext* context, ::silicon_based::GetADCStartStopRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetADCStartStopResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1085,7 +1153,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDigitalAtten() {
-      ::grpc::Service::MarkMethodAsync(18);
+      ::grpc::Service::MarkMethodAsync(19);
     }
     ~WithAsyncMethod_SetDigitalAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1096,7 +1164,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDigitalAtten(::grpc::ServerContext* context, ::silicon_based::SetDigitalAttenRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1105,7 +1173,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetDACRFAtten() {
-      ::grpc::Service::MarkMethodAsync(19);
+      ::grpc::Service::MarkMethodAsync(20);
     }
     ~WithAsyncMethod_SetDACRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1116,7 +1184,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDACRFAtten(::grpc::ServerContext* context, ::silicon_based::SetDACRFAttenRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(20, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1125,7 +1193,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDACRFAtten() {
-      ::grpc::Service::MarkMethodAsync(20);
+      ::grpc::Service::MarkMethodAsync(21);
     }
     ~WithAsyncMethod_GetDACRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1136,7 +1204,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDACRFAtten(::grpc::ServerContext* context, ::silicon_based::GetDACRFAttenRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetDACRFAttenResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(20, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(21, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1145,7 +1213,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetADCRFAtten() {
-      ::grpc::Service::MarkMethodAsync(21);
+      ::grpc::Service::MarkMethodAsync(22);
     }
     ~WithAsyncMethod_SetADCRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1156,7 +1224,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetADCRFAtten(::grpc::ServerContext* context, ::silicon_based::SetADCRFAttenRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(21, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(22, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1165,7 +1233,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetADCRFAtten() {
-      ::grpc::Service::MarkMethodAsync(22);
+      ::grpc::Service::MarkMethodAsync(23);
     }
     ~WithAsyncMethod_GetADCRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1176,7 +1244,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetADCRFAtten(::grpc::ServerContext* context, ::silicon_based::GetADCRFAttenRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::GetADCRFAttenResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(22, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(23, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1185,7 +1253,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetVerifyAtten() {
-      ::grpc::Service::MarkMethodAsync(23);
+      ::grpc::Service::MarkMethodAsync(24);
     }
     ~WithAsyncMethod_SetVerifyAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1196,7 +1264,27 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetVerifyAtten(::grpc::ServerContext* context, ::silicon_based::SetVerifyAttenRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(23, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(24, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_SetAWGWaveParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_SetAWGWaveParam() {
+      ::grpc::Service::MarkMethodAsync(25);
+    }
+    ~WithAsyncMethod_SetAWGWaveParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetAWGWaveParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetAWGWaveParamRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetAWGWaveParam(::grpc::ServerContext* context, ::silicon_based::SetAWGWaveParamRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(25, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1205,7 +1293,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetSampleState() {
-      ::grpc::Service::MarkMethodAsync(24);
+      ::grpc::Service::MarkMethodAsync(26);
     }
     ~WithAsyncMethod_GetSampleState() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1216,7 +1304,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetSampleState(::grpc::ServerContext* context, ::silicon_based::GetSampleStateRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(24, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(26, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1225,7 +1313,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_GetDemodeState() {
-      ::grpc::Service::MarkMethodAsync(25);
+      ::grpc::Service::MarkMethodAsync(27);
     }
     ~WithAsyncMethod_GetDemodeState() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1236,7 +1324,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDemodeState(::grpc::ServerContext* context, ::silicon_based::GetDemodeStateRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(25, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(27, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1245,7 +1333,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetInternelDelayTick() {
-      ::grpc::Service::MarkMethodAsync(26);
+      ::grpc::Service::MarkMethodAsync(28);
     }
     ~WithAsyncMethod_SetInternelDelayTick() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1256,10 +1344,10 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetInternelDelayTick(::grpc::ServerContext* context, ::silicon_based::SetInternelDelayTickRequest* request, ::grpc::ServerAsyncResponseWriter< ::silicon_based::ParamResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(26, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(28, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
-  typedef WithAsyncMethod_SetTrigSour<WithAsyncMethod_SetSoftTrig<WithAsyncMethod_SetDACDDSConfig<WithAsyncMethod_GetDACDDSConfig<WithAsyncMethod_SetDACPlayParam<WithAsyncMethod_GetDACPlayParam<WithAsyncMethod_SetDACStartStop<WithAsyncMethod_GetDACStartStop<WithAsyncMethod_SetSampleParam<WithAsyncMethod_GetSampleParam<WithAsyncMethod_SetSampleStartStop<WithAsyncMethod_GetSampleStartStop<WithAsyncMethod_SetADCConfig<WithAsyncMethod_GetADCConfig<WithAsyncMethod_SetADCPlayParam<WithAsyncMethod_GetADCPlayParam<WithAsyncMethod_SetADCStartStop<WithAsyncMethod_GetADCStartStop<WithAsyncMethod_SetDigitalAtten<WithAsyncMethod_SetDACRFAtten<WithAsyncMethod_GetDACRFAtten<WithAsyncMethod_SetADCRFAtten<WithAsyncMethod_GetADCRFAtten<WithAsyncMethod_SetVerifyAtten<WithAsyncMethod_GetSampleState<WithAsyncMethod_GetDemodeState<WithAsyncMethod_SetInternelDelayTick<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > AsyncService;
+  typedef WithAsyncMethod_SetTrigSour<WithAsyncMethod_SetSoftTrig<WithAsyncMethod_SetDACDDSConfig<WithAsyncMethod_GetDACDDSConfig<WithAsyncMethod_SetDACDDSConfigWithRF<WithAsyncMethod_SetDACPlayParam<WithAsyncMethod_GetDACPlayParam<WithAsyncMethod_SetDACStartStop<WithAsyncMethod_GetDACStartStop<WithAsyncMethod_SetSampleParam<WithAsyncMethod_GetSampleParam<WithAsyncMethod_SetSampleStartStop<WithAsyncMethod_GetSampleStartStop<WithAsyncMethod_SetADCConfig<WithAsyncMethod_GetADCConfig<WithAsyncMethod_SetADCPlayParam<WithAsyncMethod_GetADCPlayParam<WithAsyncMethod_SetADCStartStop<WithAsyncMethod_GetADCStartStop<WithAsyncMethod_SetDigitalAtten<WithAsyncMethod_SetDACRFAtten<WithAsyncMethod_GetDACRFAtten<WithAsyncMethod_SetADCRFAtten<WithAsyncMethod_GetADCRFAtten<WithAsyncMethod_SetVerifyAtten<WithAsyncMethod_SetAWGWaveParam<WithAsyncMethod_GetSampleState<WithAsyncMethod_GetDemodeState<WithAsyncMethod_SetInternelDelayTick<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > AsyncService;
   template <class BaseClass>
   class WithCallbackMethod_SetTrigSour : public BaseClass {
    private:
@@ -1369,18 +1457,45 @@ class QACMDService final {
       ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::GetDACDDSConfigRequest* /*request*/, ::silicon_based::GetDACDDSConfigResponse* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithCallbackMethod_SetDACDDSConfigWithRF : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_SetDACDDSConfigWithRF() {
+      ::grpc::Service::MarkMethodCallback(4,
+          new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDACDDSConfigWithRFRequest, ::silicon_based::ParamResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDACDDSConfigWithRF(context, request, response); }));}
+    void SetMessageAllocatorFor_SetDACDDSConfigWithRF(
+        ::grpc::MessageAllocator< ::silicon_based::SetDACDDSConfigWithRFRequest, ::silicon_based::ParamResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(4);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDACDDSConfigWithRFRequest, ::silicon_based::ParamResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_SetDACDDSConfigWithRF() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDACDDSConfigWithRF(::grpc::ServerContext* /*context*/, const ::silicon_based::SetDACDDSConfigWithRFRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetDACDDSConfigWithRF(
+      ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::SetDACDDSConfigWithRFRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
   class WithCallbackMethod_SetDACPlayParam : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDACPlayParam() {
-      ::grpc::Service::MarkMethodCallback(4,
+      ::grpc::Service::MarkMethodCallback(5,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDACPlayParamRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetDACPlayParamRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDACPlayParam(context, request, response); }));}
     void SetMessageAllocatorFor_SetDACPlayParam(
         ::grpc::MessageAllocator< ::silicon_based::SetDACPlayParamRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(4);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(5);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDACPlayParamRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1401,13 +1516,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDACPlayParam() {
-      ::grpc::Service::MarkMethodCallback(5,
+      ::grpc::Service::MarkMethodCallback(6,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDACPlayParamRequest, ::silicon_based::GetDACPlayParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetDACPlayParamRequest* request, ::silicon_based::GetDACPlayParamResponse* response) { return this->GetDACPlayParam(context, request, response); }));}
     void SetMessageAllocatorFor_GetDACPlayParam(
         ::grpc::MessageAllocator< ::silicon_based::GetDACPlayParamRequest, ::silicon_based::GetDACPlayParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(5);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(6);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDACPlayParamRequest, ::silicon_based::GetDACPlayParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1428,13 +1543,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDACStartStop() {
-      ::grpc::Service::MarkMethodCallback(6,
+      ::grpc::Service::MarkMethodCallback(7,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDACStartStopRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetDACStartStopRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDACStartStop(context, request, response); }));}
     void SetMessageAllocatorFor_SetDACStartStop(
         ::grpc::MessageAllocator< ::silicon_based::SetDACStartStopRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(6);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(7);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDACStartStopRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1455,13 +1570,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDACStartStop() {
-      ::grpc::Service::MarkMethodCallback(7,
+      ::grpc::Service::MarkMethodCallback(8,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDACStartStopRequest, ::silicon_based::GetDACStartStopResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetDACStartStopRequest* request, ::silicon_based::GetDACStartStopResponse* response) { return this->GetDACStartStop(context, request, response); }));}
     void SetMessageAllocatorFor_GetDACStartStop(
         ::grpc::MessageAllocator< ::silicon_based::GetDACStartStopRequest, ::silicon_based::GetDACStartStopResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(7);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(8);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDACStartStopRequest, ::silicon_based::GetDACStartStopResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1482,13 +1597,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetSampleParam() {
-      ::grpc::Service::MarkMethodCallback(8,
+      ::grpc::Service::MarkMethodCallback(9,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetSampleParamRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetSampleParamRequest* request, ::silicon_based::ParamResponse* response) { return this->SetSampleParam(context, request, response); }));}
     void SetMessageAllocatorFor_SetSampleParam(
         ::grpc::MessageAllocator< ::silicon_based::SetSampleParamRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(8);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(9);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetSampleParamRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1509,13 +1624,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetSampleParam() {
-      ::grpc::Service::MarkMethodCallback(9,
+      ::grpc::Service::MarkMethodCallback(10,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetSampleParamRequest, ::silicon_based::GetSampleParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetSampleParamRequest* request, ::silicon_based::GetSampleParamResponse* response) { return this->GetSampleParam(context, request, response); }));}
     void SetMessageAllocatorFor_GetSampleParam(
         ::grpc::MessageAllocator< ::silicon_based::GetSampleParamRequest, ::silicon_based::GetSampleParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(9);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(10);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetSampleParamRequest, ::silicon_based::GetSampleParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1536,13 +1651,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetSampleStartStop() {
-      ::grpc::Service::MarkMethodCallback(10,
+      ::grpc::Service::MarkMethodCallback(11,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetSampleStartStopRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetSampleStartStopRequest* request, ::silicon_based::ParamResponse* response) { return this->SetSampleStartStop(context, request, response); }));}
     void SetMessageAllocatorFor_SetSampleStartStop(
         ::grpc::MessageAllocator< ::silicon_based::SetSampleStartStopRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(10);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(11);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetSampleStartStopRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1563,13 +1678,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetSampleStartStop() {
-      ::grpc::Service::MarkMethodCallback(11,
+      ::grpc::Service::MarkMethodCallback(12,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetSampleStartStopRequest, ::silicon_based::GetSampleStartStopResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetSampleStartStopRequest* request, ::silicon_based::GetSampleStartStopResponse* response) { return this->GetSampleStartStop(context, request, response); }));}
     void SetMessageAllocatorFor_GetSampleStartStop(
         ::grpc::MessageAllocator< ::silicon_based::GetSampleStartStopRequest, ::silicon_based::GetSampleStartStopResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(11);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(12);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetSampleStartStopRequest, ::silicon_based::GetSampleStartStopResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1590,13 +1705,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetADCConfig() {
-      ::grpc::Service::MarkMethodCallback(12,
+      ::grpc::Service::MarkMethodCallback(13,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetADCConfigRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetADCConfigRequest* request, ::silicon_based::ParamResponse* response) { return this->SetADCConfig(context, request, response); }));}
     void SetMessageAllocatorFor_SetADCConfig(
         ::grpc::MessageAllocator< ::silicon_based::SetADCConfigRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(12);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(13);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetADCConfigRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1617,13 +1732,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetADCConfig() {
-      ::grpc::Service::MarkMethodCallback(13,
+      ::grpc::Service::MarkMethodCallback(14,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetADCConfigRequest, ::silicon_based::GetADCConfigResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetADCConfigRequest* request, ::silicon_based::GetADCConfigResponse* response) { return this->GetADCConfig(context, request, response); }));}
     void SetMessageAllocatorFor_GetADCConfig(
         ::grpc::MessageAllocator< ::silicon_based::GetADCConfigRequest, ::silicon_based::GetADCConfigResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(13);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(14);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetADCConfigRequest, ::silicon_based::GetADCConfigResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1644,13 +1759,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetADCPlayParam() {
-      ::grpc::Service::MarkMethodCallback(14,
+      ::grpc::Service::MarkMethodCallback(15,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetADCPlayParamRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetADCPlayParamRequest* request, ::silicon_based::ParamResponse* response) { return this->SetADCPlayParam(context, request, response); }));}
     void SetMessageAllocatorFor_SetADCPlayParam(
         ::grpc::MessageAllocator< ::silicon_based::SetADCPlayParamRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(14);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(15);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetADCPlayParamRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1671,13 +1786,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetADCPlayParam() {
-      ::grpc::Service::MarkMethodCallback(15,
+      ::grpc::Service::MarkMethodCallback(16,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetADCPlayParamRequest, ::silicon_based::GetADCPlayParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetADCPlayParamRequest* request, ::silicon_based::GetADCPlayParamResponse* response) { return this->GetADCPlayParam(context, request, response); }));}
     void SetMessageAllocatorFor_GetADCPlayParam(
         ::grpc::MessageAllocator< ::silicon_based::GetADCPlayParamRequest, ::silicon_based::GetADCPlayParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(15);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(16);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetADCPlayParamRequest, ::silicon_based::GetADCPlayParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1698,13 +1813,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetADCStartStop() {
-      ::grpc::Service::MarkMethodCallback(16,
+      ::grpc::Service::MarkMethodCallback(17,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetADCStartStopRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetADCStartStopRequest* request, ::silicon_based::ParamResponse* response) { return this->SetADCStartStop(context, request, response); }));}
     void SetMessageAllocatorFor_SetADCStartStop(
         ::grpc::MessageAllocator< ::silicon_based::SetADCStartStopRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(16);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(17);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetADCStartStopRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1725,13 +1840,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetADCStartStop() {
-      ::grpc::Service::MarkMethodCallback(17,
+      ::grpc::Service::MarkMethodCallback(18,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetADCStartStopRequest, ::silicon_based::GetADCStartStopResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetADCStartStopRequest* request, ::silicon_based::GetADCStartStopResponse* response) { return this->GetADCStartStop(context, request, response); }));}
     void SetMessageAllocatorFor_GetADCStartStop(
         ::grpc::MessageAllocator< ::silicon_based::GetADCStartStopRequest, ::silicon_based::GetADCStartStopResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(17);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(18);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetADCStartStopRequest, ::silicon_based::GetADCStartStopResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1752,13 +1867,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDigitalAtten() {
-      ::grpc::Service::MarkMethodCallback(18,
+      ::grpc::Service::MarkMethodCallback(19,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDigitalAttenRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetDigitalAttenRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDigitalAtten(context, request, response); }));}
     void SetMessageAllocatorFor_SetDigitalAtten(
         ::grpc::MessageAllocator< ::silicon_based::SetDigitalAttenRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(18);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(19);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDigitalAttenRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1779,13 +1894,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetDACRFAtten() {
-      ::grpc::Service::MarkMethodCallback(19,
+      ::grpc::Service::MarkMethodCallback(20,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDACRFAttenRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetDACRFAttenRequest* request, ::silicon_based::ParamResponse* response) { return this->SetDACRFAtten(context, request, response); }));}
     void SetMessageAllocatorFor_SetDACRFAtten(
         ::grpc::MessageAllocator< ::silicon_based::SetDACRFAttenRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(19);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(20);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetDACRFAttenRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1806,13 +1921,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDACRFAtten() {
-      ::grpc::Service::MarkMethodCallback(20,
+      ::grpc::Service::MarkMethodCallback(21,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDACRFAttenRequest, ::silicon_based::GetDACRFAttenResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetDACRFAttenRequest* request, ::silicon_based::GetDACRFAttenResponse* response) { return this->GetDACRFAtten(context, request, response); }));}
     void SetMessageAllocatorFor_GetDACRFAtten(
         ::grpc::MessageAllocator< ::silicon_based::GetDACRFAttenRequest, ::silicon_based::GetDACRFAttenResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(20);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(21);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDACRFAttenRequest, ::silicon_based::GetDACRFAttenResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1833,13 +1948,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetADCRFAtten() {
-      ::grpc::Service::MarkMethodCallback(21,
+      ::grpc::Service::MarkMethodCallback(22,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetADCRFAttenRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetADCRFAttenRequest* request, ::silicon_based::ParamResponse* response) { return this->SetADCRFAtten(context, request, response); }));}
     void SetMessageAllocatorFor_SetADCRFAtten(
         ::grpc::MessageAllocator< ::silicon_based::SetADCRFAttenRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(21);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(22);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetADCRFAttenRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1860,13 +1975,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetADCRFAtten() {
-      ::grpc::Service::MarkMethodCallback(22,
+      ::grpc::Service::MarkMethodCallback(23,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetADCRFAttenRequest, ::silicon_based::GetADCRFAttenResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetADCRFAttenRequest* request, ::silicon_based::GetADCRFAttenResponse* response) { return this->GetADCRFAtten(context, request, response); }));}
     void SetMessageAllocatorFor_GetADCRFAtten(
         ::grpc::MessageAllocator< ::silicon_based::GetADCRFAttenRequest, ::silicon_based::GetADCRFAttenResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(22);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(23);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetADCRFAttenRequest, ::silicon_based::GetADCRFAttenResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1887,13 +2002,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetVerifyAtten() {
-      ::grpc::Service::MarkMethodCallback(23,
+      ::grpc::Service::MarkMethodCallback(24,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetVerifyAttenRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetVerifyAttenRequest* request, ::silicon_based::ParamResponse* response) { return this->SetVerifyAtten(context, request, response); }));}
     void SetMessageAllocatorFor_SetVerifyAtten(
         ::grpc::MessageAllocator< ::silicon_based::SetVerifyAttenRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(23);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(24);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetVerifyAttenRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1909,18 +2024,45 @@ class QACMDService final {
       ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::SetVerifyAttenRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithCallbackMethod_SetAWGWaveParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_SetAWGWaveParam() {
+      ::grpc::Service::MarkMethodCallback(25,
+          new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetAWGWaveParamRequest, ::silicon_based::ParamResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response) { return this->SetAWGWaveParam(context, request, response); }));}
+    void SetMessageAllocatorFor_SetAWGWaveParam(
+        ::grpc::MessageAllocator< ::silicon_based::SetAWGWaveParamRequest, ::silicon_based::ParamResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(25);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetAWGWaveParamRequest, ::silicon_based::ParamResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_SetAWGWaveParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetAWGWaveParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetAWGWaveParamRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetAWGWaveParam(
+      ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::SetAWGWaveParamRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
   class WithCallbackMethod_GetSampleState : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetSampleState() {
-      ::grpc::Service::MarkMethodCallback(24,
+      ::grpc::Service::MarkMethodCallback(26,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetSampleStateRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetSampleStateRequest* request, ::silicon_based::ParamResponse* response) { return this->GetSampleState(context, request, response); }));}
     void SetMessageAllocatorFor_GetSampleState(
         ::grpc::MessageAllocator< ::silicon_based::GetSampleStateRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(24);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(26);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetSampleStateRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1941,13 +2083,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_GetDemodeState() {
-      ::grpc::Service::MarkMethodCallback(25,
+      ::grpc::Service::MarkMethodCallback(27,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDemodeStateRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::GetDemodeStateRequest* request, ::silicon_based::ParamResponse* response) { return this->GetDemodeState(context, request, response); }));}
     void SetMessageAllocatorFor_GetDemodeState(
         ::grpc::MessageAllocator< ::silicon_based::GetDemodeStateRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(25);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(27);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::GetDemodeStateRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1968,13 +2110,13 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetInternelDelayTick() {
-      ::grpc::Service::MarkMethodCallback(26,
+      ::grpc::Service::MarkMethodCallback(28,
           new ::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetInternelDelayTickRequest, ::silicon_based::ParamResponse>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::silicon_based::SetInternelDelayTickRequest* request, ::silicon_based::ParamResponse* response) { return this->SetInternelDelayTick(context, request, response); }));}
     void SetMessageAllocatorFor_SetInternelDelayTick(
         ::grpc::MessageAllocator< ::silicon_based::SetInternelDelayTickRequest, ::silicon_based::ParamResponse>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(26);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(28);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::silicon_based::SetInternelDelayTickRequest, ::silicon_based::ParamResponse>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1989,7 +2131,7 @@ class QACMDService final {
     virtual ::grpc::ServerUnaryReactor* SetInternelDelayTick(
       ::grpc::CallbackServerContext* /*context*/, const ::silicon_based::SetInternelDelayTickRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/)  { return nullptr; }
   };
-  typedef WithCallbackMethod_SetTrigSour<WithCallbackMethod_SetSoftTrig<WithCallbackMethod_SetDACDDSConfig<WithCallbackMethod_GetDACDDSConfig<WithCallbackMethod_SetDACPlayParam<WithCallbackMethod_GetDACPlayParam<WithCallbackMethod_SetDACStartStop<WithCallbackMethod_GetDACStartStop<WithCallbackMethod_SetSampleParam<WithCallbackMethod_GetSampleParam<WithCallbackMethod_SetSampleStartStop<WithCallbackMethod_GetSampleStartStop<WithCallbackMethod_SetADCConfig<WithCallbackMethod_GetADCConfig<WithCallbackMethod_SetADCPlayParam<WithCallbackMethod_GetADCPlayParam<WithCallbackMethod_SetADCStartStop<WithCallbackMethod_GetADCStartStop<WithCallbackMethod_SetDigitalAtten<WithCallbackMethod_SetDACRFAtten<WithCallbackMethod_GetDACRFAtten<WithCallbackMethod_SetADCRFAtten<WithCallbackMethod_GetADCRFAtten<WithCallbackMethod_SetVerifyAtten<WithCallbackMethod_GetSampleState<WithCallbackMethod_GetDemodeState<WithCallbackMethod_SetInternelDelayTick<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > CallbackService;
+  typedef WithCallbackMethod_SetTrigSour<WithCallbackMethod_SetSoftTrig<WithCallbackMethod_SetDACDDSConfig<WithCallbackMethod_GetDACDDSConfig<WithCallbackMethod_SetDACDDSConfigWithRF<WithCallbackMethod_SetDACPlayParam<WithCallbackMethod_GetDACPlayParam<WithCallbackMethod_SetDACStartStop<WithCallbackMethod_GetDACStartStop<WithCallbackMethod_SetSampleParam<WithCallbackMethod_GetSampleParam<WithCallbackMethod_SetSampleStartStop<WithCallbackMethod_GetSampleStartStop<WithCallbackMethod_SetADCConfig<WithCallbackMethod_GetADCConfig<WithCallbackMethod_SetADCPlayParam<WithCallbackMethod_GetADCPlayParam<WithCallbackMethod_SetADCStartStop<WithCallbackMethod_GetADCStartStop<WithCallbackMethod_SetDigitalAtten<WithCallbackMethod_SetDACRFAtten<WithCallbackMethod_GetDACRFAtten<WithCallbackMethod_SetADCRFAtten<WithCallbackMethod_GetADCRFAtten<WithCallbackMethod_SetVerifyAtten<WithCallbackMethod_SetAWGWaveParam<WithCallbackMethod_GetSampleState<WithCallbackMethod_GetDemodeState<WithCallbackMethod_SetInternelDelayTick<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
   template <class BaseClass>
   class WithGenericMethod_SetTrigSour : public BaseClass {
@@ -2060,12 +2202,29 @@ class QACMDService final {
     }
   };
   template <class BaseClass>
+  class WithGenericMethod_SetDACDDSConfigWithRF : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_SetDACDDSConfigWithRF() {
+      ::grpc::Service::MarkMethodGeneric(4);
+    }
+    ~WithGenericMethod_SetDACDDSConfigWithRF() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDACDDSConfigWithRF(::grpc::ServerContext* /*context*/, const ::silicon_based::SetDACDDSConfigWithRFRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
   class WithGenericMethod_SetDACPlayParam : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDACPlayParam() {
-      ::grpc::Service::MarkMethodGeneric(4);
+      ::grpc::Service::MarkMethodGeneric(5);
     }
     ~WithGenericMethod_SetDACPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2082,7 +2241,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDACPlayParam() {
-      ::grpc::Service::MarkMethodGeneric(5);
+      ::grpc::Service::MarkMethodGeneric(6);
     }
     ~WithGenericMethod_GetDACPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2099,7 +2258,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDACStartStop() {
-      ::grpc::Service::MarkMethodGeneric(6);
+      ::grpc::Service::MarkMethodGeneric(7);
     }
     ~WithGenericMethod_SetDACStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2116,7 +2275,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDACStartStop() {
-      ::grpc::Service::MarkMethodGeneric(7);
+      ::grpc::Service::MarkMethodGeneric(8);
     }
     ~WithGenericMethod_GetDACStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2133,7 +2292,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetSampleParam() {
-      ::grpc::Service::MarkMethodGeneric(8);
+      ::grpc::Service::MarkMethodGeneric(9);
     }
     ~WithGenericMethod_SetSampleParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2150,7 +2309,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetSampleParam() {
-      ::grpc::Service::MarkMethodGeneric(9);
+      ::grpc::Service::MarkMethodGeneric(10);
     }
     ~WithGenericMethod_GetSampleParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2167,7 +2326,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetSampleStartStop() {
-      ::grpc::Service::MarkMethodGeneric(10);
+      ::grpc::Service::MarkMethodGeneric(11);
     }
     ~WithGenericMethod_SetSampleStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2184,7 +2343,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetSampleStartStop() {
-      ::grpc::Service::MarkMethodGeneric(11);
+      ::grpc::Service::MarkMethodGeneric(12);
     }
     ~WithGenericMethod_GetSampleStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2201,7 +2360,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetADCConfig() {
-      ::grpc::Service::MarkMethodGeneric(12);
+      ::grpc::Service::MarkMethodGeneric(13);
     }
     ~WithGenericMethod_SetADCConfig() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2218,7 +2377,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetADCConfig() {
-      ::grpc::Service::MarkMethodGeneric(13);
+      ::grpc::Service::MarkMethodGeneric(14);
     }
     ~WithGenericMethod_GetADCConfig() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2235,7 +2394,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetADCPlayParam() {
-      ::grpc::Service::MarkMethodGeneric(14);
+      ::grpc::Service::MarkMethodGeneric(15);
     }
     ~WithGenericMethod_SetADCPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2252,7 +2411,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetADCPlayParam() {
-      ::grpc::Service::MarkMethodGeneric(15);
+      ::grpc::Service::MarkMethodGeneric(16);
     }
     ~WithGenericMethod_GetADCPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2269,7 +2428,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetADCStartStop() {
-      ::grpc::Service::MarkMethodGeneric(16);
+      ::grpc::Service::MarkMethodGeneric(17);
     }
     ~WithGenericMethod_SetADCStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2286,7 +2445,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetADCStartStop() {
-      ::grpc::Service::MarkMethodGeneric(17);
+      ::grpc::Service::MarkMethodGeneric(18);
     }
     ~WithGenericMethod_GetADCStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2303,7 +2462,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDigitalAtten() {
-      ::grpc::Service::MarkMethodGeneric(18);
+      ::grpc::Service::MarkMethodGeneric(19);
     }
     ~WithGenericMethod_SetDigitalAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2320,7 +2479,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetDACRFAtten() {
-      ::grpc::Service::MarkMethodGeneric(19);
+      ::grpc::Service::MarkMethodGeneric(20);
     }
     ~WithGenericMethod_SetDACRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2337,7 +2496,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDACRFAtten() {
-      ::grpc::Service::MarkMethodGeneric(20);
+      ::grpc::Service::MarkMethodGeneric(21);
     }
     ~WithGenericMethod_GetDACRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2354,7 +2513,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetADCRFAtten() {
-      ::grpc::Service::MarkMethodGeneric(21);
+      ::grpc::Service::MarkMethodGeneric(22);
     }
     ~WithGenericMethod_SetADCRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2371,7 +2530,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetADCRFAtten() {
-      ::grpc::Service::MarkMethodGeneric(22);
+      ::grpc::Service::MarkMethodGeneric(23);
     }
     ~WithGenericMethod_GetADCRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2388,7 +2547,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetVerifyAtten() {
-      ::grpc::Service::MarkMethodGeneric(23);
+      ::grpc::Service::MarkMethodGeneric(24);
     }
     ~WithGenericMethod_SetVerifyAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2400,12 +2559,29 @@ class QACMDService final {
     }
   };
   template <class BaseClass>
+  class WithGenericMethod_SetAWGWaveParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_SetAWGWaveParam() {
+      ::grpc::Service::MarkMethodGeneric(25);
+    }
+    ~WithGenericMethod_SetAWGWaveParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetAWGWaveParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetAWGWaveParamRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
   class WithGenericMethod_GetSampleState : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetSampleState() {
-      ::grpc::Service::MarkMethodGeneric(24);
+      ::grpc::Service::MarkMethodGeneric(26);
     }
     ~WithGenericMethod_GetSampleState() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2422,7 +2598,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_GetDemodeState() {
-      ::grpc::Service::MarkMethodGeneric(25);
+      ::grpc::Service::MarkMethodGeneric(27);
     }
     ~WithGenericMethod_GetDemodeState() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2439,7 +2615,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetInternelDelayTick() {
-      ::grpc::Service::MarkMethodGeneric(26);
+      ::grpc::Service::MarkMethodGeneric(28);
     }
     ~WithGenericMethod_SetInternelDelayTick() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2531,12 +2707,32 @@ class QACMDService final {
     }
   };
   template <class BaseClass>
+  class WithRawMethod_SetDACDDSConfigWithRF : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_SetDACDDSConfigWithRF() {
+      ::grpc::Service::MarkMethodRaw(4);
+    }
+    ~WithRawMethod_SetDACDDSConfigWithRF() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDACDDSConfigWithRF(::grpc::ServerContext* /*context*/, const ::silicon_based::SetDACDDSConfigWithRFRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetDACDDSConfigWithRF(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
   class WithRawMethod_SetDACPlayParam : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDACPlayParam() {
-      ::grpc::Service::MarkMethodRaw(4);
+      ::grpc::Service::MarkMethodRaw(5);
     }
     ~WithRawMethod_SetDACPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2547,7 +2743,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDACPlayParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2556,7 +2752,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDACPlayParam() {
-      ::grpc::Service::MarkMethodRaw(5);
+      ::grpc::Service::MarkMethodRaw(6);
     }
     ~WithRawMethod_GetDACPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2567,7 +2763,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDACPlayParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2576,7 +2772,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDACStartStop() {
-      ::grpc::Service::MarkMethodRaw(6);
+      ::grpc::Service::MarkMethodRaw(7);
     }
     ~WithRawMethod_SetDACStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2587,7 +2783,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDACStartStop(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2596,7 +2792,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDACStartStop() {
-      ::grpc::Service::MarkMethodRaw(7);
+      ::grpc::Service::MarkMethodRaw(8);
     }
     ~WithRawMethod_GetDACStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2607,7 +2803,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDACStartStop(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2616,7 +2812,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetSampleParam() {
-      ::grpc::Service::MarkMethodRaw(8);
+      ::grpc::Service::MarkMethodRaw(9);
     }
     ~WithRawMethod_SetSampleParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2627,7 +2823,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetSampleParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2636,7 +2832,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetSampleParam() {
-      ::grpc::Service::MarkMethodRaw(9);
+      ::grpc::Service::MarkMethodRaw(10);
     }
     ~WithRawMethod_GetSampleParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2647,7 +2843,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetSampleParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2656,7 +2852,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetSampleStartStop() {
-      ::grpc::Service::MarkMethodRaw(10);
+      ::grpc::Service::MarkMethodRaw(11);
     }
     ~WithRawMethod_SetSampleStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2667,7 +2863,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetSampleStartStop(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(11, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2676,7 +2872,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetSampleStartStop() {
-      ::grpc::Service::MarkMethodRaw(11);
+      ::grpc::Service::MarkMethodRaw(12);
     }
     ~WithRawMethod_GetSampleStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2687,7 +2883,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetSampleStartStop(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(11, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2696,7 +2892,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetADCConfig() {
-      ::grpc::Service::MarkMethodRaw(12);
+      ::grpc::Service::MarkMethodRaw(13);
     }
     ~WithRawMethod_SetADCConfig() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2707,7 +2903,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetADCConfig(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2716,7 +2912,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetADCConfig() {
-      ::grpc::Service::MarkMethodRaw(13);
+      ::grpc::Service::MarkMethodRaw(14);
     }
     ~WithRawMethod_GetADCConfig() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2727,7 +2923,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetADCConfig(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2736,7 +2932,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetADCPlayParam() {
-      ::grpc::Service::MarkMethodRaw(14);
+      ::grpc::Service::MarkMethodRaw(15);
     }
     ~WithRawMethod_SetADCPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2747,7 +2943,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetADCPlayParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(14, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2756,7 +2952,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetADCPlayParam() {
-      ::grpc::Service::MarkMethodRaw(15);
+      ::grpc::Service::MarkMethodRaw(16);
     }
     ~WithRawMethod_GetADCPlayParam() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2767,7 +2963,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetADCPlayParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(15, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2776,7 +2972,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetADCStartStop() {
-      ::grpc::Service::MarkMethodRaw(16);
+      ::grpc::Service::MarkMethodRaw(17);
     }
     ~WithRawMethod_SetADCStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2787,7 +2983,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetADCStartStop(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(16, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2796,7 +2992,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetADCStartStop() {
-      ::grpc::Service::MarkMethodRaw(17);
+      ::grpc::Service::MarkMethodRaw(18);
     }
     ~WithRawMethod_GetADCStartStop() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2807,7 +3003,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetADCStartStop(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(17, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2816,7 +3012,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDigitalAtten() {
-      ::grpc::Service::MarkMethodRaw(18);
+      ::grpc::Service::MarkMethodRaw(19);
     }
     ~WithRawMethod_SetDigitalAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2827,7 +3023,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDigitalAtten(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(18, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2836,7 +3032,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetDACRFAtten() {
-      ::grpc::Service::MarkMethodRaw(19);
+      ::grpc::Service::MarkMethodRaw(20);
     }
     ~WithRawMethod_SetDACRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2847,7 +3043,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetDACRFAtten(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(19, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(20, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2856,7 +3052,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDACRFAtten() {
-      ::grpc::Service::MarkMethodRaw(20);
+      ::grpc::Service::MarkMethodRaw(21);
     }
     ~WithRawMethod_GetDACRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2867,7 +3063,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDACRFAtten(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(20, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(21, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2876,7 +3072,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetADCRFAtten() {
-      ::grpc::Service::MarkMethodRaw(21);
+      ::grpc::Service::MarkMethodRaw(22);
     }
     ~WithRawMethod_SetADCRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2887,7 +3083,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetADCRFAtten(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(21, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(22, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2896,7 +3092,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetADCRFAtten() {
-      ::grpc::Service::MarkMethodRaw(22);
+      ::grpc::Service::MarkMethodRaw(23);
     }
     ~WithRawMethod_GetADCRFAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2907,7 +3103,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetADCRFAtten(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(22, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(23, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2916,7 +3112,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetVerifyAtten() {
-      ::grpc::Service::MarkMethodRaw(23);
+      ::grpc::Service::MarkMethodRaw(24);
     }
     ~WithRawMethod_SetVerifyAtten() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2927,7 +3123,27 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetVerifyAtten(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(23, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(24, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_SetAWGWaveParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_SetAWGWaveParam() {
+      ::grpc::Service::MarkMethodRaw(25);
+    }
+    ~WithRawMethod_SetAWGWaveParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetAWGWaveParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetAWGWaveParamRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetAWGWaveParam(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(25, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2936,7 +3152,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetSampleState() {
-      ::grpc::Service::MarkMethodRaw(24);
+      ::grpc::Service::MarkMethodRaw(26);
     }
     ~WithRawMethod_GetSampleState() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2947,7 +3163,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetSampleState(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(24, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(26, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2956,7 +3172,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_GetDemodeState() {
-      ::grpc::Service::MarkMethodRaw(25);
+      ::grpc::Service::MarkMethodRaw(27);
     }
     ~WithRawMethod_GetDemodeState() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2967,7 +3183,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestGetDemodeState(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(25, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(27, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -2976,7 +3192,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetInternelDelayTick() {
-      ::grpc::Service::MarkMethodRaw(26);
+      ::grpc::Service::MarkMethodRaw(28);
     }
     ~WithRawMethod_SetInternelDelayTick() override {
       BaseClassMustBeDerivedFromService(this);
@@ -2987,7 +3203,7 @@ class QACMDService final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetInternelDelayTick(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(26, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(28, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -3079,12 +3295,34 @@ class QACMDService final {
       ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithRawCallbackMethod_SetDACDDSConfigWithRF : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_SetDACDDSConfigWithRF() {
+      ::grpc::Service::MarkMethodRawCallback(4,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDACDDSConfigWithRF(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_SetDACDDSConfigWithRF() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDACDDSConfigWithRF(::grpc::ServerContext* /*context*/, const ::silicon_based::SetDACDDSConfigWithRFRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetDACDDSConfigWithRF(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
   class WithRawCallbackMethod_SetDACPlayParam : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDACPlayParam() {
-      ::grpc::Service::MarkMethodRawCallback(4,
+      ::grpc::Service::MarkMethodRawCallback(5,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDACPlayParam(context, request, response); }));
@@ -3106,7 +3344,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDACPlayParam() {
-      ::grpc::Service::MarkMethodRawCallback(5,
+      ::grpc::Service::MarkMethodRawCallback(6,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDACPlayParam(context, request, response); }));
@@ -3128,7 +3366,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDACStartStop() {
-      ::grpc::Service::MarkMethodRawCallback(6,
+      ::grpc::Service::MarkMethodRawCallback(7,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDACStartStop(context, request, response); }));
@@ -3150,7 +3388,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDACStartStop() {
-      ::grpc::Service::MarkMethodRawCallback(7,
+      ::grpc::Service::MarkMethodRawCallback(8,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDACStartStop(context, request, response); }));
@@ -3172,7 +3410,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetSampleParam() {
-      ::grpc::Service::MarkMethodRawCallback(8,
+      ::grpc::Service::MarkMethodRawCallback(9,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetSampleParam(context, request, response); }));
@@ -3194,7 +3432,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetSampleParam() {
-      ::grpc::Service::MarkMethodRawCallback(9,
+      ::grpc::Service::MarkMethodRawCallback(10,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetSampleParam(context, request, response); }));
@@ -3216,7 +3454,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetSampleStartStop() {
-      ::grpc::Service::MarkMethodRawCallback(10,
+      ::grpc::Service::MarkMethodRawCallback(11,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetSampleStartStop(context, request, response); }));
@@ -3238,7 +3476,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetSampleStartStop() {
-      ::grpc::Service::MarkMethodRawCallback(11,
+      ::grpc::Service::MarkMethodRawCallback(12,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetSampleStartStop(context, request, response); }));
@@ -3260,7 +3498,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetADCConfig() {
-      ::grpc::Service::MarkMethodRawCallback(12,
+      ::grpc::Service::MarkMethodRawCallback(13,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetADCConfig(context, request, response); }));
@@ -3282,7 +3520,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetADCConfig() {
-      ::grpc::Service::MarkMethodRawCallback(13,
+      ::grpc::Service::MarkMethodRawCallback(14,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetADCConfig(context, request, response); }));
@@ -3304,7 +3542,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetADCPlayParam() {
-      ::grpc::Service::MarkMethodRawCallback(14,
+      ::grpc::Service::MarkMethodRawCallback(15,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetADCPlayParam(context, request, response); }));
@@ -3326,7 +3564,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetADCPlayParam() {
-      ::grpc::Service::MarkMethodRawCallback(15,
+      ::grpc::Service::MarkMethodRawCallback(16,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetADCPlayParam(context, request, response); }));
@@ -3348,7 +3586,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetADCStartStop() {
-      ::grpc::Service::MarkMethodRawCallback(16,
+      ::grpc::Service::MarkMethodRawCallback(17,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetADCStartStop(context, request, response); }));
@@ -3370,7 +3608,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetADCStartStop() {
-      ::grpc::Service::MarkMethodRawCallback(17,
+      ::grpc::Service::MarkMethodRawCallback(18,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetADCStartStop(context, request, response); }));
@@ -3392,7 +3630,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDigitalAtten() {
-      ::grpc::Service::MarkMethodRawCallback(18,
+      ::grpc::Service::MarkMethodRawCallback(19,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDigitalAtten(context, request, response); }));
@@ -3414,7 +3652,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetDACRFAtten() {
-      ::grpc::Service::MarkMethodRawCallback(19,
+      ::grpc::Service::MarkMethodRawCallback(20,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDACRFAtten(context, request, response); }));
@@ -3436,7 +3674,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDACRFAtten() {
-      ::grpc::Service::MarkMethodRawCallback(20,
+      ::grpc::Service::MarkMethodRawCallback(21,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDACRFAtten(context, request, response); }));
@@ -3458,7 +3696,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetADCRFAtten() {
-      ::grpc::Service::MarkMethodRawCallback(21,
+      ::grpc::Service::MarkMethodRawCallback(22,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetADCRFAtten(context, request, response); }));
@@ -3480,7 +3718,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetADCRFAtten() {
-      ::grpc::Service::MarkMethodRawCallback(22,
+      ::grpc::Service::MarkMethodRawCallback(23,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetADCRFAtten(context, request, response); }));
@@ -3502,7 +3740,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetVerifyAtten() {
-      ::grpc::Service::MarkMethodRawCallback(23,
+      ::grpc::Service::MarkMethodRawCallback(24,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetVerifyAtten(context, request, response); }));
@@ -3519,12 +3757,34 @@ class QACMDService final {
       ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithRawCallbackMethod_SetAWGWaveParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_SetAWGWaveParam() {
+      ::grpc::Service::MarkMethodRawCallback(25,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetAWGWaveParam(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_SetAWGWaveParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetAWGWaveParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetAWGWaveParamRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetAWGWaveParam(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
   class WithRawCallbackMethod_GetSampleState : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetSampleState() {
-      ::grpc::Service::MarkMethodRawCallback(24,
+      ::grpc::Service::MarkMethodRawCallback(26,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetSampleState(context, request, response); }));
@@ -3546,7 +3806,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_GetDemodeState() {
-      ::grpc::Service::MarkMethodRawCallback(25,
+      ::grpc::Service::MarkMethodRawCallback(27,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->GetDemodeState(context, request, response); }));
@@ -3568,7 +3828,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetInternelDelayTick() {
-      ::grpc::Service::MarkMethodRawCallback(26,
+      ::grpc::Service::MarkMethodRawCallback(28,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetInternelDelayTick(context, request, response); }));
@@ -3693,12 +3953,39 @@ class QACMDService final {
     virtual ::grpc::Status StreamedGetDACDDSConfig(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::GetDACDDSConfigRequest,::silicon_based::GetDACDDSConfigResponse>* server_unary_streamer) = 0;
   };
   template <class BaseClass>
+  class WithStreamedUnaryMethod_SetDACDDSConfigWithRF : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_SetDACDDSConfigWithRF() {
+      ::grpc::Service::MarkMethodStreamed(4,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::silicon_based::SetDACDDSConfigWithRFRequest, ::silicon_based::ParamResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::silicon_based::SetDACDDSConfigWithRFRequest, ::silicon_based::ParamResponse>* streamer) {
+                       return this->StreamedSetDACDDSConfigWithRF(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_SetDACDDSConfigWithRF() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status SetDACDDSConfigWithRF(::grpc::ServerContext* /*context*/, const ::silicon_based::SetDACDDSConfigWithRFRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedSetDACDDSConfigWithRF(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::SetDACDDSConfigWithRFRequest,::silicon_based::ParamResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
   class WithStreamedUnaryMethod_SetDACPlayParam : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDACPlayParam() {
-      ::grpc::Service::MarkMethodStreamed(4,
+      ::grpc::Service::MarkMethodStreamed(5,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetDACPlayParamRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3725,7 +4012,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDACPlayParam() {
-      ::grpc::Service::MarkMethodStreamed(5,
+      ::grpc::Service::MarkMethodStreamed(6,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetDACPlayParamRequest, ::silicon_based::GetDACPlayParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3752,7 +4039,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDACStartStop() {
-      ::grpc::Service::MarkMethodStreamed(6,
+      ::grpc::Service::MarkMethodStreamed(7,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetDACStartStopRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3779,7 +4066,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDACStartStop() {
-      ::grpc::Service::MarkMethodStreamed(7,
+      ::grpc::Service::MarkMethodStreamed(8,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetDACStartStopRequest, ::silicon_based::GetDACStartStopResponse>(
             [this](::grpc::ServerContext* context,
@@ -3806,7 +4093,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetSampleParam() {
-      ::grpc::Service::MarkMethodStreamed(8,
+      ::grpc::Service::MarkMethodStreamed(9,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetSampleParamRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3833,7 +4120,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetSampleParam() {
-      ::grpc::Service::MarkMethodStreamed(9,
+      ::grpc::Service::MarkMethodStreamed(10,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetSampleParamRequest, ::silicon_based::GetSampleParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3860,7 +4147,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetSampleStartStop() {
-      ::grpc::Service::MarkMethodStreamed(10,
+      ::grpc::Service::MarkMethodStreamed(11,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetSampleStartStopRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3887,7 +4174,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetSampleStartStop() {
-      ::grpc::Service::MarkMethodStreamed(11,
+      ::grpc::Service::MarkMethodStreamed(12,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetSampleStartStopRequest, ::silicon_based::GetSampleStartStopResponse>(
             [this](::grpc::ServerContext* context,
@@ -3914,7 +4201,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetADCConfig() {
-      ::grpc::Service::MarkMethodStreamed(12,
+      ::grpc::Service::MarkMethodStreamed(13,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetADCConfigRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3941,7 +4228,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetADCConfig() {
-      ::grpc::Service::MarkMethodStreamed(13,
+      ::grpc::Service::MarkMethodStreamed(14,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetADCConfigRequest, ::silicon_based::GetADCConfigResponse>(
             [this](::grpc::ServerContext* context,
@@ -3968,7 +4255,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetADCPlayParam() {
-      ::grpc::Service::MarkMethodStreamed(14,
+      ::grpc::Service::MarkMethodStreamed(15,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetADCPlayParamRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -3995,7 +4282,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetADCPlayParam() {
-      ::grpc::Service::MarkMethodStreamed(15,
+      ::grpc::Service::MarkMethodStreamed(16,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetADCPlayParamRequest, ::silicon_based::GetADCPlayParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4022,7 +4309,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetADCStartStop() {
-      ::grpc::Service::MarkMethodStreamed(16,
+      ::grpc::Service::MarkMethodStreamed(17,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetADCStartStopRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4049,7 +4336,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetADCStartStop() {
-      ::grpc::Service::MarkMethodStreamed(17,
+      ::grpc::Service::MarkMethodStreamed(18,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetADCStartStopRequest, ::silicon_based::GetADCStartStopResponse>(
             [this](::grpc::ServerContext* context,
@@ -4076,7 +4363,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDigitalAtten() {
-      ::grpc::Service::MarkMethodStreamed(18,
+      ::grpc::Service::MarkMethodStreamed(19,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetDigitalAttenRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4103,7 +4390,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetDACRFAtten() {
-      ::grpc::Service::MarkMethodStreamed(19,
+      ::grpc::Service::MarkMethodStreamed(20,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetDACRFAttenRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4130,7 +4417,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDACRFAtten() {
-      ::grpc::Service::MarkMethodStreamed(20,
+      ::grpc::Service::MarkMethodStreamed(21,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetDACRFAttenRequest, ::silicon_based::GetDACRFAttenResponse>(
             [this](::grpc::ServerContext* context,
@@ -4157,7 +4444,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetADCRFAtten() {
-      ::grpc::Service::MarkMethodStreamed(21,
+      ::grpc::Service::MarkMethodStreamed(22,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetADCRFAttenRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4184,7 +4471,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetADCRFAtten() {
-      ::grpc::Service::MarkMethodStreamed(22,
+      ::grpc::Service::MarkMethodStreamed(23,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetADCRFAttenRequest, ::silicon_based::GetADCRFAttenResponse>(
             [this](::grpc::ServerContext* context,
@@ -4211,7 +4498,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetVerifyAtten() {
-      ::grpc::Service::MarkMethodStreamed(23,
+      ::grpc::Service::MarkMethodStreamed(24,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetVerifyAttenRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4233,12 +4520,39 @@ class QACMDService final {
     virtual ::grpc::Status StreamedSetVerifyAtten(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::SetVerifyAttenRequest,::silicon_based::ParamResponse>* server_unary_streamer) = 0;
   };
   template <class BaseClass>
+  class WithStreamedUnaryMethod_SetAWGWaveParam : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_SetAWGWaveParam() {
+      ::grpc::Service::MarkMethodStreamed(25,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::silicon_based::SetAWGWaveParamRequest, ::silicon_based::ParamResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::silicon_based::SetAWGWaveParamRequest, ::silicon_based::ParamResponse>* streamer) {
+                       return this->StreamedSetAWGWaveParam(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_SetAWGWaveParam() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status SetAWGWaveParam(::grpc::ServerContext* /*context*/, const ::silicon_based::SetAWGWaveParamRequest* /*request*/, ::silicon_based::ParamResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedSetAWGWaveParam(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::SetAWGWaveParamRequest,::silicon_based::ParamResponse>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
   class WithStreamedUnaryMethod_GetSampleState : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetSampleState() {
-      ::grpc::Service::MarkMethodStreamed(24,
+      ::grpc::Service::MarkMethodStreamed(26,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetSampleStateRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4265,7 +4579,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_GetDemodeState() {
-      ::grpc::Service::MarkMethodStreamed(25,
+      ::grpc::Service::MarkMethodStreamed(27,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::GetDemodeStateRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4292,7 +4606,7 @@ class QACMDService final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetInternelDelayTick() {
-      ::grpc::Service::MarkMethodStreamed(26,
+      ::grpc::Service::MarkMethodStreamed(28,
         new ::grpc::internal::StreamedUnaryHandler<
           ::silicon_based::SetInternelDelayTickRequest, ::silicon_based::ParamResponse>(
             [this](::grpc::ServerContext* context,
@@ -4313,9 +4627,9 @@ class QACMDService final {
     // replace default version of method with streamed unary
     virtual ::grpc::Status StreamedSetInternelDelayTick(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::silicon_based::SetInternelDelayTickRequest,::silicon_based::ParamResponse>* server_unary_streamer) = 0;
   };
-  typedef WithStreamedUnaryMethod_SetTrigSour<WithStreamedUnaryMethod_SetSoftTrig<WithStreamedUnaryMethod_SetDACDDSConfig<WithStreamedUnaryMethod_GetDACDDSConfig<WithStreamedUnaryMethod_SetDACPlayParam<WithStreamedUnaryMethod_GetDACPlayParam<WithStreamedUnaryMethod_SetDACStartStop<WithStreamedUnaryMethod_GetDACStartStop<WithStreamedUnaryMethod_SetSampleParam<WithStreamedUnaryMethod_GetSampleParam<WithStreamedUnaryMethod_SetSampleStartStop<WithStreamedUnaryMethod_GetSampleStartStop<WithStreamedUnaryMethod_SetADCConfig<WithStreamedUnaryMethod_GetADCConfig<WithStreamedUnaryMethod_SetADCPlayParam<WithStreamedUnaryMethod_GetADCPlayParam<WithStreamedUnaryMethod_SetADCStartStop<WithStreamedUnaryMethod_GetADCStartStop<WithStreamedUnaryMethod_SetDigitalAtten<WithStreamedUnaryMethod_SetDACRFAtten<WithStreamedUnaryMethod_GetDACRFAtten<WithStreamedUnaryMethod_SetADCRFAtten<WithStreamedUnaryMethod_GetADCRFAtten<WithStreamedUnaryMethod_SetVerifyAtten<WithStreamedUnaryMethod_GetSampleState<WithStreamedUnaryMethod_GetDemodeState<WithStreamedUnaryMethod_SetInternelDelayTick<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedUnaryService;
+  typedef WithStreamedUnaryMethod_SetTrigSour<WithStreamedUnaryMethod_SetSoftTrig<WithStreamedUnaryMethod_SetDACDDSConfig<WithStreamedUnaryMethod_GetDACDDSConfig<WithStreamedUnaryMethod_SetDACDDSConfigWithRF<WithStreamedUnaryMethod_SetDACPlayParam<WithStreamedUnaryMethod_GetDACPlayParam<WithStreamedUnaryMethod_SetDACStartStop<WithStreamedUnaryMethod_GetDACStartStop<WithStreamedUnaryMethod_SetSampleParam<WithStreamedUnaryMethod_GetSampleParam<WithStreamedUnaryMethod_SetSampleStartStop<WithStreamedUnaryMethod_GetSampleStartStop<WithStreamedUnaryMethod_SetADCConfig<WithStreamedUnaryMethod_GetADCConfig<WithStreamedUnaryMethod_SetADCPlayParam<WithStreamedUnaryMethod_GetADCPlayParam<WithStreamedUnaryMethod_SetADCStartStop<WithStreamedUnaryMethod_GetADCStartStop<WithStreamedUnaryMethod_SetDigitalAtten<WithStreamedUnaryMethod_SetDACRFAtten<WithStreamedUnaryMethod_GetDACRFAtten<WithStreamedUnaryMethod_SetADCRFAtten<WithStreamedUnaryMethod_GetADCRFAtten<WithStreamedUnaryMethod_SetVerifyAtten<WithStreamedUnaryMethod_SetAWGWaveParam<WithStreamedUnaryMethod_GetSampleState<WithStreamedUnaryMethod_GetDemodeState<WithStreamedUnaryMethod_SetInternelDelayTick<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedUnaryService;
   typedef Service SplitStreamedService;
-  typedef WithStreamedUnaryMethod_SetTrigSour<WithStreamedUnaryMethod_SetSoftTrig<WithStreamedUnaryMethod_SetDACDDSConfig<WithStreamedUnaryMethod_GetDACDDSConfig<WithStreamedUnaryMethod_SetDACPlayParam<WithStreamedUnaryMethod_GetDACPlayParam<WithStreamedUnaryMethod_SetDACStartStop<WithStreamedUnaryMethod_GetDACStartStop<WithStreamedUnaryMethod_SetSampleParam<WithStreamedUnaryMethod_GetSampleParam<WithStreamedUnaryMethod_SetSampleStartStop<WithStreamedUnaryMethod_GetSampleStartStop<WithStreamedUnaryMethod_SetADCConfig<WithStreamedUnaryMethod_GetADCConfig<WithStreamedUnaryMethod_SetADCPlayParam<WithStreamedUnaryMethod_GetADCPlayParam<WithStreamedUnaryMethod_SetADCStartStop<WithStreamedUnaryMethod_GetADCStartStop<WithStreamedUnaryMethod_SetDigitalAtten<WithStreamedUnaryMethod_SetDACRFAtten<WithStreamedUnaryMethod_GetDACRFAtten<WithStreamedUnaryMethod_SetADCRFAtten<WithStreamedUnaryMethod_GetADCRFAtten<WithStreamedUnaryMethod_SetVerifyAtten<WithStreamedUnaryMethod_GetSampleState<WithStreamedUnaryMethod_GetDemodeState<WithStreamedUnaryMethod_SetInternelDelayTick<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedService;
+  typedef WithStreamedUnaryMethod_SetTrigSour<WithStreamedUnaryMethod_SetSoftTrig<WithStreamedUnaryMethod_SetDACDDSConfig<WithStreamedUnaryMethod_GetDACDDSConfig<WithStreamedUnaryMethod_SetDACDDSConfigWithRF<WithStreamedUnaryMethod_SetDACPlayParam<WithStreamedUnaryMethod_GetDACPlayParam<WithStreamedUnaryMethod_SetDACStartStop<WithStreamedUnaryMethod_GetDACStartStop<WithStreamedUnaryMethod_SetSampleParam<WithStreamedUnaryMethod_GetSampleParam<WithStreamedUnaryMethod_SetSampleStartStop<WithStreamedUnaryMethod_GetSampleStartStop<WithStreamedUnaryMethod_SetADCConfig<WithStreamedUnaryMethod_GetADCConfig<WithStreamedUnaryMethod_SetADCPlayParam<WithStreamedUnaryMethod_GetADCPlayParam<WithStreamedUnaryMethod_SetADCStartStop<WithStreamedUnaryMethod_GetADCStartStop<WithStreamedUnaryMethod_SetDigitalAtten<WithStreamedUnaryMethod_SetDACRFAtten<WithStreamedUnaryMethod_GetDACRFAtten<WithStreamedUnaryMethod_SetADCRFAtten<WithStreamedUnaryMethod_GetADCRFAtten<WithStreamedUnaryMethod_SetVerifyAtten<WithStreamedUnaryMethod_SetAWGWaveParam<WithStreamedUnaryMethod_GetSampleState<WithStreamedUnaryMethod_GetDemodeState<WithStreamedUnaryMethod_SetInternelDelayTick<Service > > > > > > > > > > > > > > > > > > > > > > > > > > > > > StreamedService;
 };
 
 }  // namespace silicon_based

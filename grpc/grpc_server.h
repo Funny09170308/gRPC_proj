@@ -198,6 +198,9 @@ public: // QA function
     Status SetDACDDSConfig(ServerContext *context,
                            const SetDACDDSConfigRequest *request,
                            ParamResponse *response) override;
+    Status SetDACDDSConfigWithRF(ServerContext *context,
+                                 const SetDACDDSConfigWithRFRequest *request,
+                                 ParamResponse *response);
     Status GetDACDDSConfig(ServerContext *context,
                            const GetDACDDSConfigRequest *request,
                            GetDACDDSConfigResponse *response) override;
@@ -261,6 +264,9 @@ public: // QA function
     Status SetVerifyAtten(ServerContext *context,
                           const SetVerifyAttenRequest *request,
                           ParamResponse *response) override;
+    Status SetAWGWaveParam(ServerContext *context,
+                           const SetAWGWaveParamRequest *request,
+                           ParamResponse *response) override;
     Status SetInternelDelayTick(ServerContext *context,
                                 const SetInternelDelayTickRequest *request,
                                 ParamResponse *response) override;

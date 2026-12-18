@@ -687,8 +687,8 @@ Status LNAWGCMDServiceImpl::GetDDSEnable(ServerContext *context,
 }
 
 Status LNAWGCMDServiceImpl::SetStepBlockParam(ServerContext *context,
-                         const StepBlockParamSetRequest *request,
-                         ParamResponse *response)
+                                              const StepBlockParamSetRequest *request,
+                                              ParamResponse *response)
 {
     uint32_t logical_ch = request->logical_ch();
     StepWaveConfigParam_t cfg;
@@ -703,8 +703,8 @@ Status LNAWGCMDServiceImpl::SetStepBlockParam(ServerContext *context,
 }
 
 Status LNAWGCMDServiceImpl::GetStepBlockParam(ServerContext *context,
-                         const SetEmptyRequest *request,
-                         StepBlockParamGetResponse *response)
+                                              const SetEmptyRequest *request,
+                                              StepBlockParamGetResponse *response)
 {
     // P_LOG_DEBUG("Get awg ch %d step param, start_val:%lf, delta:%lf, step_length:%lf, step_count:%d",
     //             logical_ch, start_val, step_delta, step_length, setp_count);
@@ -765,6 +765,23 @@ Status QACMDServiceImpl::SetDACDDSConfig(ServerContext *context,
     DACDDSCfg.m_DAC_AMP = request->dacamp();
     P_LOG_DEBUG("SetDACDDSConfig: Set qa dac dds config...%d, %d.", ch, index);
     qa_dac_dds_config(ch, index, DACDDSCfg);
+    response->set_success(true);
+    return Status::OK;
+}
+
+Status QACMDServiceImpl::SetDACDDSConfigWithRF(ServerContext *context,
+                                               const SetDACDDSConfigWithRFRequest *request,
+                                               ParamResponse *response)
+{
+    uint32_t ch = request->logicch();
+    uint32_t index = request->index();
+    DACDDSConfig_t DACDDSCfg;
+    DACDDSCfg.m_DAC_freq = request->dacfreq();
+    DACDDSCfg.m_DAC_Phase = request->dacphase();
+    DACDDSCfg.m_DAC_AMP = request->dacamp();
+    DACDDSCfg.m_DAC_ATTEN = request->atten();
+    P_LOG_DEBUG("SetDACDDSConfigWithRF: Set qa dac dds config...%d, %d.", ch, index);
+    qa_dac_dds_config_with_rf(ch, index, DACDDSCfg);
     response->set_success(true);
     return Status::OK;
 }
@@ -1011,6 +1028,24 @@ Status QACMDServiceImpl::SetVerifyAtten(ServerContext *context,
     P_LOG_DEBUG("SetVerifyAtten: Calculated atten value...%d, %f.", ch, attenVal);
     return Status::OK;
 }
+
+Status QACMDServiceImpl::SetAWGWaveParam(ServerContext *context,
+                                         const SetAWGWaveParamRequest *request,
+                                         ParamResponse *response)
+{
+    uint32_t ch = request->logicch();
+    DACDDSConfig_t waveParam;
+
+    waveParam.m_DAC_freq = request->freqout();
+    waveParam.m_DAC_ATTEN = request->atten();
+    uint64_t awgFreqOut = 0;
+    P_LOG_DEBUG("SetAWGWaveParam: Set awg wave param...Freq:%lf, Atten:%lf.", ch, waveParam.m_DAC_freq, waveParam.m_DAC_ATTEN);
+    qa_qcs520_dac_config_rf(ch, waveParam, &awgFreqOut);
+    P_LOG_DEBUG("SetAWGWaveParam: Calculated awg freq out...Freq:%llu.", ch, awgFreqOut);
+    response->set_success(true);
+    return Status::OK;
+}
+
 Status QACMDServiceImpl::SetInternelDelayTick(ServerContext *context,
                                               const SetInternelDelayTickRequest *request,
                                               ParamResponse *response)

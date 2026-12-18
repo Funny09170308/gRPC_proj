@@ -36,6 +36,11 @@ class QACMDServiceStub(object):
                 request_serializer=qa__cmd__pb2.GetDACDDSConfigRequest.SerializeToString,
                 response_deserializer=qa__cmd__pb2.GetDACDDSConfigResponse.FromString,
                 _registered_method=True)
+        self.SetDACDDSConfigWithRF = channel.unary_unary(
+                '/silicon_based.QACMDService/SetDACDDSConfigWithRF',
+                request_serializer=qa__cmd__pb2.SetDACDDSConfigWithRFRequest.SerializeToString,
+                response_deserializer=common__cmd__pb2.ParamResponse.FromString,
+                _registered_method=True)
         self.SetDACPlayParam = channel.unary_unary(
                 '/silicon_based.QACMDService/SetDACPlayParam',
                 request_serializer=qa__cmd__pb2.SetDACPlayParamRequest.SerializeToString,
@@ -136,6 +141,11 @@ class QACMDServiceStub(object):
                 request_serializer=qa__cmd__pb2.SetVerifyAttenRequest.SerializeToString,
                 response_deserializer=common__cmd__pb2.ParamResponse.FromString,
                 _registered_method=True)
+        self.SetAWGWaveParam = channel.unary_unary(
+                '/silicon_based.QACMDService/SetAWGWaveParam',
+                request_serializer=qa__cmd__pb2.SetAWGWaveParamRequest.SerializeToString,
+                response_deserializer=common__cmd__pb2.ParamResponse.FromString,
+                _registered_method=True)
         self.GetSampleState = channel.unary_unary(
                 '/silicon_based.QACMDService/GetSampleState',
                 request_serializer=qa__cmd__pb2.GetSampleStateRequest.SerializeToString,
@@ -176,6 +186,12 @@ class QACMDServiceServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def GetDACDDSConfig(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetDACDDSConfigWithRF(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -301,6 +317,12 @@ class QACMDServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SetAWGWaveParam(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetSampleState(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -341,6 +363,11 @@ def add_QACMDServiceServicer_to_server(servicer, server):
                     servicer.GetDACDDSConfig,
                     request_deserializer=qa__cmd__pb2.GetDACDDSConfigRequest.FromString,
                     response_serializer=qa__cmd__pb2.GetDACDDSConfigResponse.SerializeToString,
+            ),
+            'SetDACDDSConfigWithRF': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetDACDDSConfigWithRF,
+                    request_deserializer=qa__cmd__pb2.SetDACDDSConfigWithRFRequest.FromString,
+                    response_serializer=common__cmd__pb2.ParamResponse.SerializeToString,
             ),
             'SetDACPlayParam': grpc.unary_unary_rpc_method_handler(
                     servicer.SetDACPlayParam,
@@ -440,6 +467,11 @@ def add_QACMDServiceServicer_to_server(servicer, server):
             'SetVerifyAtten': grpc.unary_unary_rpc_method_handler(
                     servicer.SetVerifyAtten,
                     request_deserializer=qa__cmd__pb2.SetVerifyAttenRequest.FromString,
+                    response_serializer=common__cmd__pb2.ParamResponse.SerializeToString,
+            ),
+            'SetAWGWaveParam': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetAWGWaveParam,
+                    request_deserializer=qa__cmd__pb2.SetAWGWaveParamRequest.FromString,
                     response_serializer=common__cmd__pb2.ParamResponse.SerializeToString,
             ),
             'GetSampleState': grpc.unary_unary_rpc_method_handler(
@@ -567,6 +599,33 @@ class QACMDService(object):
             '/silicon_based.QACMDService/GetDACDDSConfig',
             qa__cmd__pb2.GetDACDDSConfigRequest.SerializeToString,
             qa__cmd__pb2.GetDACDDSConfigResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetDACDDSConfigWithRF(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/silicon_based.QACMDService/SetDACDDSConfigWithRF',
+            qa__cmd__pb2.SetDACDDSConfigWithRFRequest.SerializeToString,
+            common__cmd__pb2.ParamResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -1106,6 +1165,33 @@ class QACMDService(object):
             target,
             '/silicon_based.QACMDService/SetVerifyAtten',
             qa__cmd__pb2.SetVerifyAttenRequest.SerializeToString,
+            common__cmd__pb2.ParamResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetAWGWaveParam(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/silicon_based.QACMDService/SetAWGWaveParam',
+            qa__cmd__pb2.SetAWGWaveParamRequest.SerializeToString,
             common__cmd__pb2.ParamResponse.FromString,
             options,
             channel_credentials,

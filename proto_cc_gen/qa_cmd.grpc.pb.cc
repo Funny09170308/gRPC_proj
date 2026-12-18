@@ -26,6 +26,7 @@ static const char* QACMDService_method_names[] = {
   "/silicon_based.QACMDService/SetSoftTrig",
   "/silicon_based.QACMDService/SetDACDDSConfig",
   "/silicon_based.QACMDService/GetDACDDSConfig",
+  "/silicon_based.QACMDService/SetDACDDSConfigWithRF",
   "/silicon_based.QACMDService/SetDACPlayParam",
   "/silicon_based.QACMDService/GetDACPlayParam",
   "/silicon_based.QACMDService/SetDACStartStop",
@@ -46,6 +47,7 @@ static const char* QACMDService_method_names[] = {
   "/silicon_based.QACMDService/SetADCRFAtten",
   "/silicon_based.QACMDService/GetADCRFAtten",
   "/silicon_based.QACMDService/SetVerifyAtten",
+  "/silicon_based.QACMDService/SetAWGWaveParam",
   "/silicon_based.QACMDService/GetSampleState",
   "/silicon_based.QACMDService/GetDemodeState",
   "/silicon_based.QACMDService/SetInternelDelayTick",
@@ -62,29 +64,31 @@ QACMDService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& chann
   , rpcmethod_SetSoftTrig_(QACMDService_method_names[1], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_SetDACDDSConfig_(QACMDService_method_names[2], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   , rpcmethod_GetDACDDSConfig_(QACMDService_method_names[3], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetDACPlayParam_(QACMDService_method_names[4], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDACPlayParam_(QACMDService_method_names[5], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetDACStartStop_(QACMDService_method_names[6], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDACStartStop_(QACMDService_method_names[7], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetSampleParam_(QACMDService_method_names[8], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetSampleParam_(QACMDService_method_names[9], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetSampleStartStop_(QACMDService_method_names[10], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetSampleStartStop_(QACMDService_method_names[11], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetADCConfig_(QACMDService_method_names[12], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetADCConfig_(QACMDService_method_names[13], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetADCPlayParam_(QACMDService_method_names[14], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetADCPlayParam_(QACMDService_method_names[15], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetADCStartStop_(QACMDService_method_names[16], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetADCStartStop_(QACMDService_method_names[17], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetDigitalAtten_(QACMDService_method_names[18], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetDACRFAtten_(QACMDService_method_names[19], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDACRFAtten_(QACMDService_method_names[20], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetADCRFAtten_(QACMDService_method_names[21], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetADCRFAtten_(QACMDService_method_names[22], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetVerifyAtten_(QACMDService_method_names[23], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetSampleState_(QACMDService_method_names[24], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_GetDemodeState_(QACMDService_method_names[25], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
-  , rpcmethod_SetInternelDelayTick_(QACMDService_method_names[26], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDACDDSConfigWithRF_(QACMDService_method_names[4], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDACPlayParam_(QACMDService_method_names[5], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDACPlayParam_(QACMDService_method_names[6], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDACStartStop_(QACMDService_method_names[7], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDACStartStop_(QACMDService_method_names[8], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetSampleParam_(QACMDService_method_names[9], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetSampleParam_(QACMDService_method_names[10], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetSampleStartStop_(QACMDService_method_names[11], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetSampleStartStop_(QACMDService_method_names[12], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetADCConfig_(QACMDService_method_names[13], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetADCConfig_(QACMDService_method_names[14], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetADCPlayParam_(QACMDService_method_names[15], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetADCPlayParam_(QACMDService_method_names[16], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetADCStartStop_(QACMDService_method_names[17], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetADCStartStop_(QACMDService_method_names[18], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDigitalAtten_(QACMDService_method_names[19], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetDACRFAtten_(QACMDService_method_names[20], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDACRFAtten_(QACMDService_method_names[21], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetADCRFAtten_(QACMDService_method_names[22], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetADCRFAtten_(QACMDService_method_names[23], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetVerifyAtten_(QACMDService_method_names[24], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetAWGWaveParam_(QACMDService_method_names[25], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetSampleState_(QACMDService_method_names[26], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_GetDemodeState_(QACMDService_method_names[27], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SetInternelDelayTick_(QACMDService_method_names[28], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
 ::grpc::Status QACMDService::Stub::SetTrigSour(::grpc::ClientContext* context, const ::silicon_based::SetTrigSourRequest& request, ::silicon_based::ParamResponse* response) {
@@ -175,6 +179,29 @@ void QACMDService::Stub::async::GetDACDDSConfig(::grpc::ClientContext* context, 
 ::grpc::ClientAsyncResponseReader< ::silicon_based::GetDACDDSConfigResponse>* QACMDService::Stub::AsyncGetDACDDSConfigRaw(::grpc::ClientContext* context, const ::silicon_based::GetDACDDSConfigRequest& request, ::grpc::CompletionQueue* cq) {
   auto* result =
     this->PrepareAsyncGetDACDDSConfigRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status QACMDService::Stub::SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::silicon_based::ParamResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::silicon_based::SetDACDDSConfigWithRFRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_SetDACDDSConfigWithRF_, context, request, response);
+}
+
+void QACMDService::Stub::async::SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::silicon_based::SetDACDDSConfigWithRFRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetDACDDSConfigWithRF_, context, request, response, std::move(f));
+}
+
+void QACMDService::Stub::async::SetDACDDSConfigWithRF(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetDACDDSConfigWithRF_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* QACMDService::Stub::PrepareAsyncSetDACDDSConfigWithRFRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::silicon_based::ParamResponse, ::silicon_based::SetDACDDSConfigWithRFRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_SetDACDDSConfigWithRF_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* QACMDService::Stub::AsyncSetDACDDSConfigWithRFRaw(::grpc::ClientContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncSetDACDDSConfigWithRFRaw(context, request, cq);
   result->StartCall();
   return result;
 }
@@ -639,6 +666,29 @@ void QACMDService::Stub::async::SetVerifyAtten(::grpc::ClientContext* context, c
   return result;
 }
 
+::grpc::Status QACMDService::Stub::SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::silicon_based::ParamResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::silicon_based::SetAWGWaveParamRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_SetAWGWaveParam_, context, request, response);
+}
+
+void QACMDService::Stub::async::SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::silicon_based::SetAWGWaveParamRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetAWGWaveParam_, context, request, response, std::move(f));
+}
+
+void QACMDService::Stub::async::SetAWGWaveParam(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SetAWGWaveParam_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* QACMDService::Stub::PrepareAsyncSetAWGWaveParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::silicon_based::ParamResponse, ::silicon_based::SetAWGWaveParamRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_SetAWGWaveParam_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::silicon_based::ParamResponse>* QACMDService::Stub::AsyncSetAWGWaveParamRaw(::grpc::ClientContext* context, const ::silicon_based::SetAWGWaveParamRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncSetAWGWaveParamRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
 ::grpc::Status QACMDService::Stub::GetSampleState(::grpc::ClientContext* context, const ::silicon_based::GetSampleStateRequest& request, ::silicon_based::ParamResponse* response) {
   return ::grpc::internal::BlockingUnaryCall< ::silicon_based::GetSampleStateRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_GetSampleState_, context, request, response);
 }
@@ -752,6 +802,16 @@ QACMDService::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
       QACMDService_method_names[4],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetDACDDSConfigWithRFRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](QACMDService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::silicon_based::SetDACDDSConfigWithRFRequest* req,
+             ::silicon_based::ParamResponse* resp) {
+               return service->SetDACDDSConfigWithRF(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      QACMDService_method_names[5],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetDACPlayParamRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
              ::grpc::ServerContext* ctx,
@@ -760,7 +820,7 @@ QACMDService::Service::Service() {
                return service->SetDACPlayParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[5],
+      QACMDService_method_names[6],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetDACPlayParamRequest, ::silicon_based::GetDACPlayParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -770,7 +830,7 @@ QACMDService::Service::Service() {
                return service->GetDACPlayParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[6],
+      QACMDService_method_names[7],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetDACStartStopRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -780,7 +840,7 @@ QACMDService::Service::Service() {
                return service->SetDACStartStop(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[7],
+      QACMDService_method_names[8],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetDACStartStopRequest, ::silicon_based::GetDACStartStopResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -790,7 +850,7 @@ QACMDService::Service::Service() {
                return service->GetDACStartStop(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[8],
+      QACMDService_method_names[9],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetSampleParamRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -800,7 +860,7 @@ QACMDService::Service::Service() {
                return service->SetSampleParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[9],
+      QACMDService_method_names[10],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetSampleParamRequest, ::silicon_based::GetSampleParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -810,7 +870,7 @@ QACMDService::Service::Service() {
                return service->GetSampleParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[10],
+      QACMDService_method_names[11],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetSampleStartStopRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -820,7 +880,7 @@ QACMDService::Service::Service() {
                return service->SetSampleStartStop(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[11],
+      QACMDService_method_names[12],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetSampleStartStopRequest, ::silicon_based::GetSampleStartStopResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -830,7 +890,7 @@ QACMDService::Service::Service() {
                return service->GetSampleStartStop(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[12],
+      QACMDService_method_names[13],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetADCConfigRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -840,7 +900,7 @@ QACMDService::Service::Service() {
                return service->SetADCConfig(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[13],
+      QACMDService_method_names[14],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetADCConfigRequest, ::silicon_based::GetADCConfigResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -850,7 +910,7 @@ QACMDService::Service::Service() {
                return service->GetADCConfig(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[14],
+      QACMDService_method_names[15],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetADCPlayParamRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -860,7 +920,7 @@ QACMDService::Service::Service() {
                return service->SetADCPlayParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[15],
+      QACMDService_method_names[16],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetADCPlayParamRequest, ::silicon_based::GetADCPlayParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -870,7 +930,7 @@ QACMDService::Service::Service() {
                return service->GetADCPlayParam(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[16],
+      QACMDService_method_names[17],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetADCStartStopRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -880,7 +940,7 @@ QACMDService::Service::Service() {
                return service->SetADCStartStop(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[17],
+      QACMDService_method_names[18],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetADCStartStopRequest, ::silicon_based::GetADCStartStopResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -890,7 +950,7 @@ QACMDService::Service::Service() {
                return service->GetADCStartStop(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[18],
+      QACMDService_method_names[19],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetDigitalAttenRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -900,7 +960,7 @@ QACMDService::Service::Service() {
                return service->SetDigitalAtten(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[19],
+      QACMDService_method_names[20],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetDACRFAttenRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -910,7 +970,7 @@ QACMDService::Service::Service() {
                return service->SetDACRFAtten(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[20],
+      QACMDService_method_names[21],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetDACRFAttenRequest, ::silicon_based::GetDACRFAttenResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -920,7 +980,7 @@ QACMDService::Service::Service() {
                return service->GetDACRFAtten(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[21],
+      QACMDService_method_names[22],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetADCRFAttenRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -930,7 +990,7 @@ QACMDService::Service::Service() {
                return service->SetADCRFAtten(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[22],
+      QACMDService_method_names[23],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetADCRFAttenRequest, ::silicon_based::GetADCRFAttenResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -940,7 +1000,7 @@ QACMDService::Service::Service() {
                return service->GetADCRFAtten(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[23],
+      QACMDService_method_names[24],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetVerifyAttenRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -950,7 +1010,17 @@ QACMDService::Service::Service() {
                return service->SetVerifyAtten(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[24],
+      QACMDService_method_names[25],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetAWGWaveParamRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](QACMDService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::silicon_based::SetAWGWaveParamRequest* req,
+             ::silicon_based::ParamResponse* resp) {
+               return service->SetAWGWaveParam(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      QACMDService_method_names[26],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetSampleStateRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -960,7 +1030,7 @@ QACMDService::Service::Service() {
                return service->GetSampleState(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[25],
+      QACMDService_method_names[27],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::GetDemodeStateRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -970,7 +1040,7 @@ QACMDService::Service::Service() {
                return service->GetDemodeState(ctx, req, resp);
              }, this)));
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      QACMDService_method_names[26],
+      QACMDService_method_names[28],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
       new ::grpc::internal::RpcMethodHandler< QACMDService::Service, ::silicon_based::SetInternelDelayTickRequest, ::silicon_based::ParamResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
           [](QACMDService::Service* service,
@@ -1006,6 +1076,13 @@ QACMDService::Service::~Service() {
 }
 
 ::grpc::Status QACMDService::Service::GetDACDDSConfig(::grpc::ServerContext* context, const ::silicon_based::GetDACDDSConfigRequest* request, ::silicon_based::GetDACDDSConfigResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status QACMDService::Service::SetDACDDSConfigWithRF(::grpc::ServerContext* context, const ::silicon_based::SetDACDDSConfigWithRFRequest* request, ::silicon_based::ParamResponse* response) {
   (void) context;
   (void) request;
   (void) response;
@@ -1146,6 +1223,13 @@ QACMDService::Service::~Service() {
 }
 
 ::grpc::Status QACMDService::Service::SetVerifyAtten(::grpc::ServerContext* context, const ::silicon_based::SetVerifyAttenRequest* request, ::silicon_based::ParamResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status QACMDService::Service::SetAWGWaveParam(::grpc::ServerContext* context, const ::silicon_based::SetAWGWaveParamRequest* request, ::silicon_based::ParamResponse* response) {
   (void) context;
   (void) request;
   (void) response;
